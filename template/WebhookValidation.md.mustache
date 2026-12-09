@@ -14,4 +14,9 @@ You can enable and configure webhook signatures from your Fingerprint dashboard.
 |------------|--------------|-------------------------------------------------|-------|
 | **header** | **string**   | The value of the "fpjs-event-signature" header. |       |
 | **data**   | **byte[]**   | The raw data of the incoming request.           |       |
-| **secret** | **string[]** | The secret key used to sign the request         |       | 
+| **secret** | **string**   | The secret key used to sign the request         |       |
+
+> [!WARNING]
+> #### Invalid values
+>
+> `secret` must not be `null` or empty. The call throws an `ArgumentNullException` for `null` and an `ArgumentException` for an empty string, before it checks any signature.

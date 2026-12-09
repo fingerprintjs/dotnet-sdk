@@ -1,3 +1,4 @@
+using System;
 using Xunit;
 
 namespace Fingerprint.ServerSdk.Test;
@@ -27,7 +28,33 @@ public class WebhookValidationTests
     [Fact]
     public void EmptySecretTest()
     {
-        var result = WebhookValidation.IsValidSignature("invalid", Data, "");
+        Assert.Throws<ArgumentException>(() => WebhookValidation.IsValidSignature("invalid", Data, ""));
+    }
+
+    [Fact]
+    public void EmptySecretWithValidHeaderTest()
+    {
+        Assert.Throws<ArgumentException>(() => WebhookValidation.IsValidSignature(_validHeader, Data, ""));
+    }
+
+    [Fact]
+    public void NullSecretTest()
+    {
+        Assert.Throws<ArgumentNullException>(() => WebhookValidation.IsValidSignature(_validHeader, Data, null));
+    }
+
+    [Fact]
+    public void ValidSignatureAfterInvalidV1EntryTest()
+    {
+        var result = WebhookValidation.IsValidSignature($"v1=invalid,{_validHeader}", Data, _secret);
+
+        Assert.True(result);
+    }
+
+    [Fact]
+    public void TruncatedSignatureTest()
+    {
+        var result = WebhookValidation.IsValidSignature(_validHeader[..^1], Data, _secret);
 
         Assert.False(result);
     }
