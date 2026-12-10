@@ -1,5 +1,11 @@
 # Fingerprint Server Dotnet SDK
 
+## 8.11.1
+
+### Patch Changes
+
+- **webhook**: `WebhookValidation.IsValidSignature` compares signatures in constant time. An empty `secret` now throws `ArgumentException`, and a `null` one throws `ArgumentNullException`, before any signature is checked. ([6c678f4](https://github.com/fingerprintjs/dotnet-sdk/commit/6c678f42dc5c7ef0263d920a2169b9173d918ddf))
+
 ## 8.11.0
 
 ### Minor Changes
