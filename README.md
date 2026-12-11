@@ -301,7 +301,12 @@ Class | Method | HTTP request | Description
 ------------ | ------------- | ------------- | -------------
 *FingerprintApi* | [**DeleteVisitorDataAsync**](docs/FingerprintApi.md#deletevisitordata) | **DELETE** /visitors/{visitor_id} | Delete a visitor ID
 *FingerprintApi* | [**GetEventAsync**](docs/FingerprintApi.md#getevent) | **GET** /events/{event_id} | Get an event by event ID
+*FingerprintApi* | [**GetLabelSubmissionAsync**](docs/FingerprintApi.md#getlabelsubmission) | **GET** /label-submissions/{source_id} | Get a label submission
+*FingerprintApi* | [**ListLabelSubmissionsAsync**](docs/FingerprintApi.md#listlabelsubmissions) | **GET** /label-submissions | List label submissions
 *FingerprintApi* | [**SearchEventsAsync**](docs/FingerprintApi.md#searchevents) | **GET** /events | Search events
+*FingerprintApi* | [**StartFraudLabelsUploadAsync**](docs/FingerprintApi.md#startfraudlabelsupload) | **POST** /labels/upload | Start a Fraud Labels upload
+*FingerprintApi* | [**SubmitBulkFraudLabelsAsync**](docs/FingerprintApi.md#submitbulkfraudlabels) | **POST** /labels/bulk | Submit a batch of Fraud Labels
+*FingerprintApi* | [**SubmitEventFraudLabelsAsync**](docs/FingerprintApi.md#submiteventfraudlabels) | **POST** /labels | Submit Fraud Labels for an event
 *FingerprintApi* | [**UpdateEventAsync**](docs/FingerprintApi.md#updateevent) | **PATCH** /events/{event_id} | Update an event
 
 
@@ -339,6 +344,20 @@ Class | Method | HTTP request | Description
  - [Model.IncrementalIdentificationStatus](docs/models/IncrementalIdentificationStatus.md)
  - [Model.Integration](docs/models/Integration.md)
  - [Model.IntegrationSubintegration](docs/models/IntegrationSubintegration.md)
+ - [Model.LabelSubmission](docs/models/LabelSubmission.md)
+ - [Model.LabelSubmissionBulkEvent](docs/models/LabelSubmissionBulkEvent.md)
+ - [Model.LabelSubmissionBulkOutcome](docs/models/LabelSubmissionBulkOutcome.md)
+ - [Model.LabelSubmissionBulkRequest](docs/models/LabelSubmissionBulkRequest.md)
+ - [Model.LabelSubmissionBulkResult](docs/models/LabelSubmissionBulkResult.md)
+ - [Model.LabelSubmissionError](docs/models/LabelSubmissionError.md)
+ - [Model.LabelSubmissionEventOutcome](docs/models/LabelSubmissionEventOutcome.md)
+ - [Model.LabelSubmissionEventRequest](docs/models/LabelSubmissionEventRequest.md)
+ - [Model.LabelSubmissionEventResult](docs/models/LabelSubmissionEventResult.md)
+ - [Model.LabelSubmissionLabel](docs/models/LabelSubmissionLabel.md)
+ - [Model.LabelSubmissionSearch](docs/models/LabelSubmissionSearch.md)
+ - [Model.LabelSubmissionStatus](docs/models/LabelSubmissionStatus.md)
+ - [Model.LabelSubmissionUploadDestination](docs/models/LabelSubmissionUploadDestination.md)
+ - [Model.LabelSubmissionUploadRequest](docs/models/LabelSubmissionUploadRequest.md)
  - [Model.LabelsInner](docs/models/LabelsInner.md)
  - [Model.PluginsInner](docs/models/PluginsInner.md)
  - [Model.PluginsInnerMimeTypesInner](docs/models/PluginsInnerMimeTypesInner.md)
