@@ -105,6 +105,13 @@ namespace Fingerprint.ServerSdk.Test.Api
             return File.ReadAllText(path);
         }
 
+        protected T ReadMockRequest<T>(string fileName) =>
+            JsonSerializer.Deserialize<T>(ReadMockFile(fileName), JsonOptions);
+
+        protected string Serialize<T>(T value) => JsonSerializer.Serialize(value, JsonOptions);
+
+        private JsonSerializerOptions JsonOptions => Host.Services.GetService<JsonSerializerOptions>();
+
         private async Task HandleConnection()
         {
             while (_mockServer != null)
