@@ -22,6 +22,8 @@ namespace Fingerprint.ServerSdk.Test.Api
         public EventTests() : base(Array.Empty<string>())
         {
         }
+        
+        private static readonly EventUpdate SomeEventUpdate = new EventUpdate { Suspect = false };
 
         /// <summary>
         /// Test GetEvent

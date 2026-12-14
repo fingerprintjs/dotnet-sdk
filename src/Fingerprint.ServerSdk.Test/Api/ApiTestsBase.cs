@@ -15,7 +15,6 @@ using System.Net;
 using System.Net.Http;
 using System.Text;
 using System.Text.Json;
-using System.Text.RegularExpressions;
 using System.Threading;
 using System.Threading.Tasks;
 using Microsoft.Extensions.Hosting;
@@ -165,16 +164,7 @@ namespace Fingerprint.ServerSdk.Test.Api
                 resp.Close();
             }
         }
-
-        protected static string EncodeLower(string value) =>
-            Regex.Replace(
-                WebUtility.UrlEncode(value),
-                "%[0-9A-F]{2}",
-                m => m.Value.ToLowerInvariant());
-
         #region Path parameter values
-
-        protected static readonly EventUpdate SomeEventUpdate = new EventUpdate { Suspect = false };
 
         public static TheoryData<string, string> ConfinedValues => new TheoryData<string, string>
         {

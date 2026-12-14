@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Globalization;
 using System.Linq;
 using System.Net;
+using System.Text.RegularExpressions;
 using System.Threading.Tasks;
 using Fingerprint.ServerSdk.Api;
 using Xunit;
@@ -20,6 +21,12 @@ namespace Fingerprint.ServerSdk.Test.Api
         public EventsTests() : base(Array.Empty<string>())
         {
         }
+        
+        private static string EncodeLower(string value) =>
+            Regex.Replace(
+                WebUtility.UrlEncode(value),
+                "%[0-9A-F]{2}",
+                m => m.Value.ToLowerInvariant());
 
         [Fact]
         public async Task SearchEventsAsyncTest()
