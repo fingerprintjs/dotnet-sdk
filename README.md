@@ -190,7 +190,7 @@ if (response.TryOk(out var result))
 }
 else if (response.TryUnprocessableContent(out var rejected))
 {
-    foreach (var error in rejected.Errors)
+    foreach (var error in rejected.Errors ?? [])
     {
         Console.WriteLine($"Rejected: {error.Code} - {error.Message}");
     }
