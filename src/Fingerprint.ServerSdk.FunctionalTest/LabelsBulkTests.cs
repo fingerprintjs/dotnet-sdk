@@ -12,8 +12,8 @@ public class LabelsBulkTests : ApiTestsBase
     [Fact]
     public async Task SubmitBulkFraudLabels_Returns()
     {
-        var response = await _api.SubmitBulkFraudLabelsAsync(new LabelSubmissionBulkRequest(
-            [new LabelSubmissionBulkEvent(_eventId, [new LabelSubmissionLabel("non_fraud", true)])]));
+        var response = await Api.SubmitBulkFraudLabelsAsync(new LabelSubmissionBulkRequest(
+            [new LabelSubmissionBulkEvent(EventId, [new LabelSubmissionLabel("non_fraud", true)])]));
 
         Assert.True(response.IsAccepted);
         var result = response.Accepted();

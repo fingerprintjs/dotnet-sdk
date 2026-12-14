@@ -12,7 +12,7 @@ public class LabelsTests : ApiTestsBase
     [Fact]
     public async Task SubmitEventFraudLabels_Returns()
     {
-        var response = await _api.SubmitEventFraudLabelsAsync(new LabelSubmissionEventRequest(_eventId,
+        var response = await Api.SubmitEventFraudLabelsAsync(new LabelSubmissionEventRequest(EventId,
             [new LabelSubmissionLabel("non_fraud", true)]));
 
         Assert.True(response.IsOk);
@@ -20,7 +20,7 @@ public class LabelsTests : ApiTestsBase
 
         Assert.Multiple(() =>
         {
-            Assert.Equal(_eventId, result.EventId);
+            Assert.Equal(EventId, result.EventId);
             Assert.Contains(result.Status, new[] { LabelSubmissionEventOutcome.Applied, LabelSubmissionEventOutcome.Unchanged });
             Assert.NotEmpty(result.SourceId);
         });

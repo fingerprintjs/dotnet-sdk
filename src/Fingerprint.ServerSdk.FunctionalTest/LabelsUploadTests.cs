@@ -13,7 +13,7 @@ public class LabelsUploadTests : ApiTestsBase
     [Fact]
     public async Task StartFraudLabelsUpload_Returns()
     {
-        var response = await _api.StartFraudLabelsUploadAsync(new LabelSubmissionUploadRequest("dotnet-sdk-functional-test.csv"));
+        var response = await Api.StartFraudLabelsUploadAsync(new LabelSubmissionUploadRequest("dotnet-sdk-functional-test.csv"));
 
         Assert.True(response.IsOk);
         var destination = response.Ok();

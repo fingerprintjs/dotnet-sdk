@@ -13,12 +13,12 @@ public class LabelSubmissionTests : ApiTestsBase
     [Fact]
     public async Task GetLabelSubmission_ReturnsSubmittedBulk()
     {
-        var bulkResponse = await _api.SubmitBulkFraudLabelsAsync(new LabelSubmissionBulkRequest(
-            [new LabelSubmissionBulkEvent(_eventId, [new LabelSubmissionLabel("non_fraud", true)])]));
+        var bulkResponse = await Api.SubmitBulkFraudLabelsAsync(new LabelSubmissionBulkRequest(
+            [new LabelSubmissionBulkEvent(EventId, [new LabelSubmissionLabel("non_fraud", true)])]));
         Assert.True(bulkResponse.IsAccepted);
         var sourceId = bulkResponse.Accepted().SourceId;
 
-        var response = await _api.GetLabelSubmissionAsync(sourceId);
+        var response = await Api.GetLabelSubmissionAsync(sourceId);
 
         Assert.True(response.IsOk);
         var submission = response.Ok();
@@ -32,7 +32,7 @@ public class LabelSubmissionTests : ApiTestsBase
     [Fact]
     public async Task GetLabelSubmission_WrongSourceId_Returns404()
     {
-        var response = await _api.GetLabelSubmissionAsync("1662542583652.pLBzes");
+        var response = await Api.GetLabelSubmissionAsync("1662542583652.pLBzes");
 
         Assert.Multiple(() =>
         {

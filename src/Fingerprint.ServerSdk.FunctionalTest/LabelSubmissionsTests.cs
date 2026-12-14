@@ -12,7 +12,7 @@ public class LabelSubmissionsTests : ApiTestsBase
     [Fact]
     public async Task ListLabelSubmissions_Returns()
     {
-        var response = await _api.ListLabelSubmissionsAsync(limit: 2);
+        var response = await Api.ListLabelSubmissionsAsync(limit: 2);
 
         Assert.True(response.IsOk);
         var search = response.Ok();
@@ -27,7 +27,7 @@ public class LabelSubmissionsTests : ApiTestsBase
     [Fact]
     public async Task ListLabelSubmissions_FiltersByStatus()
     {
-        var response = await _api.ListLabelSubmissionsAsync(
+        var response = await Api.ListLabelSubmissionsAsync(
             new List<LabelSubmissionStatus> { LabelSubmissionStatus.Completed }, limit: 5);
 
         Assert.True(response.IsOk);
