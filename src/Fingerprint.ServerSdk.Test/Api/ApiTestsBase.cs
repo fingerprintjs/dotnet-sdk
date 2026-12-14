@@ -20,7 +20,6 @@ using System.Threading.Tasks;
 using Microsoft.Extensions.Hosting;
 using Fingerprint.ServerSdk.Api;
 using Fingerprint.ServerSdk.Client;
-using Fingerprint.ServerSdk.Model;
 using Xunit;
 using Fingerprint.ServerSdk.Extensions;
 using Microsoft.Extensions.DependencyInjection;
