@@ -1,6 +1,7 @@
 using System;
 using System.Linq;
 using System.Net;
+using System.Text.Json.Nodes;
 using System.Threading.Tasks;
 using Xunit;
 using Fingerprint.ServerSdk.Client;
@@ -42,7 +43,7 @@ namespace Fingerprint.ServerSdk.Test.Api
                     request.Url.ToString());
                 Assert.Equal("POST", request.HttpMethod);
                 Assert.Equal("application/json", request.ContentType);
-                Assert.Equal(Serialize(bulkRequest), firstRequest.Body);
+                Assert.True(JsonNode.DeepEquals(JsonNode.Parse(ReadMockFile("labels/bulk.json")), JsonNode.Parse(firstRequest.Body)));
                 Assert.Equal(2, bulkRequest.Events.Count);
 
                 Assert.True(response.IsAccepted);

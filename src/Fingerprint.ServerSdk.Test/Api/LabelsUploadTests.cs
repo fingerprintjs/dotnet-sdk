@@ -1,6 +1,7 @@
 using System;
 using System.Linq;
 using System.Net;
+using System.Text.Json.Nodes;
 using System.Threading.Tasks;
 using Xunit;
 using Fingerprint.ServerSdk.Client;
@@ -41,7 +42,7 @@ namespace Fingerprint.ServerSdk.Test.Api
                     request.Url.ToString());
                 Assert.Equal("POST", request.HttpMethod);
                 Assert.Equal("application/json", request.ContentType);
-                Assert.Equal(Serialize(uploadRequest), firstRequest.Body);
+                Assert.True(JsonNode.DeepEquals(JsonNode.Parse(ReadMockFile("labels/upload.json")), JsonNode.Parse(firstRequest.Body)));
                 Assert.Equal("fraud-labels-2026-08-31.csv", uploadRequest.FileName);
 
                 var model = response.Ok();

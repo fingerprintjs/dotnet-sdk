@@ -107,8 +107,6 @@ namespace Fingerprint.ServerSdk.Test.Api
         protected T ReadMockRequest<T>(string fileName) =>
             JsonSerializer.Deserialize<T>(ReadMockFile(fileName), JsonOptions);
 
-        protected string Serialize<T>(T value) => JsonSerializer.Serialize(value, JsonOptions);
-
         private JsonSerializerOptions JsonOptions => Host.Services.GetService<JsonSerializerOptions>();
 
         private async Task HandleConnection()
