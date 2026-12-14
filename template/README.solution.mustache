@@ -181,6 +181,37 @@ public static IHostBuilder CreateHostBuilder(string[] args) => Host.CreateDefaul
     });
 ```
 
+## Fraud Labels
+
+Use `SubmitEventFraudLabelsAsync` to apply or remove Fraud Labels on a single event. The event must be no more than 30 days old.
+
+```csharp
+var request = new LabelSubmissionEventRequest(
+    eventId: "<event_id>",
+    labels: new List<LabelSubmissionLabel>
+    {
+        new(label: "payment_fraud", state: true),
+        new(label: "non_fraud", state: false),
+    });
+
+var response = await api.SubmitEventFraudLabelsAsync(request);
+
+if (response.TryOk(out var result))
+{
+    // `applied` or `unchanged`
+    Console.WriteLine($"Submission {result.SourceId}: {result.Status}");
+}
+else if (response.TryUnprocessableContent(out var rejected))
+{
+    foreach (var error in rejected.Errors)
+    {
+        Console.WriteLine($"Rejected: {error.Code} - {error.Message}");
+    }
+}
+```
+
+To label many events at once, use `SubmitBulkFraudLabelsAsync` or upload a CSV file with `StartFraudLabelsUploadAsync`. Both are processed asynchronously; track their progress with `GetLabelSubmissionAsync`. See [src/Fingerprint.ServerSdk.Examples/Program.cs](src/Fingerprint.ServerSdk.Examples/Program.cs) for examples.
+
 ## Sealed results
 
 This SDK provides utility methods for decoding [sealed results](https://docs.fingerprint.com/docs/sealed-client-results).
