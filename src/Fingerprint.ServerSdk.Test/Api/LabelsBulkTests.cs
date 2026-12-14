@@ -124,5 +124,11 @@ namespace Fingerprint.ServerSdk.Test.Api
                 Assert.Equal(ErrorCode.TooManyRequests, errorResponse.Error.Code);
             });
         }
+
+        [Fact]
+        public async Task SubmitBulkFraudLabelsAsyncRejectsNullRequestTest()
+        {
+            await Assert.ThrowsAsync<ArgumentNullException>(() => Api.SubmitBulkFraudLabelsAsync(null));
+        }
     }
 }

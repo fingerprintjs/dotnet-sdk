@@ -103,5 +103,11 @@ namespace Fingerprint.ServerSdk.Test.Api
                 Assert.Equal(ErrorCode.FeatureNotEnabled, errorResponse.Error.Code);
             });
         }
+
+        [Fact]
+        public async Task StartFraudLabelsUploadAsyncRejectsNullRequestTest()
+        {
+            await Assert.ThrowsAsync<ArgumentNullException>(() => Api.StartFraudLabelsUploadAsync(null));
+        }
     }
 }
