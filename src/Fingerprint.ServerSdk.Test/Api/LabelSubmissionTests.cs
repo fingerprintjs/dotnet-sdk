@@ -96,6 +96,38 @@ namespace Fingerprint.ServerSdk.Test.Api
             });
         }
 
+        [Fact]
+        public async Task GetLabelSubmissionAsync429ErrorTest()
+        {
+            SetupMockResponse("errors/429_too_many_requests.json");
+            MockResponseStatusCode = 429;
+
+            var response = await Api.GetLabelSubmissionAsync(SourceId);
+            Assert.Multiple(() =>
+            {
+                Assert.True(response.IsTooManyRequests);
+                var errorResponse = response.TooManyRequests();
+                Assert.IsType<ErrorResponse>(errorResponse);
+                Assert.Equal(ErrorCode.TooManyRequests, errorResponse.Error.Code);
+            });
+        }
+
+        [Fact]
+        public async Task GetLabelSubmissionAsync500ErrorTest()
+        {
+            SetupMockResponse("errors/500_internal_server_error.json");
+            MockResponseStatusCode = 500;
+
+            var response = await Api.GetLabelSubmissionAsync(SourceId);
+            Assert.Multiple(() =>
+            {
+                Assert.True(response.IsInternalServerError);
+                var errorResponse = response.InternalServerError();
+                Assert.IsType<ErrorResponse>(errorResponse);
+                Assert.Equal(ErrorCode.Failed, errorResponse.Error.Code);
+            });
+        }
+
         [Theory]
         [MemberData(nameof(ConfinedValues))]
         public async Task GetLabelSubmissionAsyncConfinesSourceIdTest(string sourceId, string encodedSourceId)
