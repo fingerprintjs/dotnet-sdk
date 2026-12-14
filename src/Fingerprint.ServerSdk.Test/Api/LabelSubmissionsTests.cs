@@ -93,7 +93,7 @@ namespace Fingerprint.ServerSdk.Test.Api
             MockResponseStatusCode = 400;
 
             var response = await Api.ListLabelSubmissionsAsync(
-                new List<LabelSubmissionStatus> { LabelSubmissionStatus.Failed });
+                new List<LabelSubmissionStatus> { LabelSubmissionStatus.UnsupportedValueSdkUpgradeRequired });
             Assert.Multiple(() =>
             {
                 Assert.True(response.IsBadRequest);
