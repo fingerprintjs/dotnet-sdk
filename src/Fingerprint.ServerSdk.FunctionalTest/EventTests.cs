@@ -13,9 +13,9 @@ public class EventTests : ApiTestsBase
     [Fact]
     public async Task GetEvent_ReturnsExpectedFields()
     {
-        Assert.NotNull(_eventId);
+        Assert.NotNull(EventId);
 
-        var eventResponse = await _api.GetEventAsync(_eventId);
+        var eventResponse = await Api.GetEventAsync(EventId);
         Assert.True(eventResponse.IsOk);
         var model = eventResponse.Ok();
 
@@ -23,14 +23,14 @@ public class EventTests : ApiTestsBase
         {
             Assert.NotNull(model);
             Assert.IsType<BotResult>(model.Bot);
-            Assert.Equal(_eventId, model.EventId);
+            Assert.Equal(EventId, model.EventId);
         });
     }
 
     [Fact]
     public async Task GetEvent_WrongRequestId_Throws404()
     {
-        var wrongRequest = await _api.GetEventAsync("1662542583652.pLBzes");
+        var wrongRequest = await Api.GetEventAsync("1662542583652.pLBzes");
 
         Assert.Multiple(() =>
         {

@@ -16,18 +16,18 @@ public abstract class ApiTestsBase : IAsyncLifetime
     public const string Collection = "RealApi";
 
     private readonly IHost _host;
-    protected readonly IFingerprintApi _api;
-    protected string _eventId;
-    protected readonly long _start;
-    protected readonly long _end;
-    protected string _paginationKey;
+    protected readonly IFingerprintApi Api;
+    protected string EventId;
+    protected readonly long Start;
+    protected readonly long End;
+    protected string PaginationKey;
 
     public async Task InitializeAsync()
     {
-        var eventsResponse = await _api.SearchEventsAsync(new SearchEventsRequest()
+        var eventsResponse = await Api.SearchEventsAsync(new SearchEventsRequest()
             .WithLimit(2)
-            .WithStart(_start)
-            .WithEnd(_end));
+            .WithStart(Start)
+            .WithEnd(End));
 
         Assert.True(eventsResponse.IsOk);
 
@@ -36,18 +36,18 @@ public abstract class ApiTestsBase : IAsyncLifetime
         Assert.NotEmpty(events.Events);
 
         var first = events.Events.First();
-        _eventId = first.EventId;
-        _paginationKey = events.PaginationKey;
+        EventId = first.EventId;
+        PaginationKey = events.PaginationKey;
     }
 
     protected ApiTestsBase()
     {
         _host = CreateHostBuilder().Build();
-        _api = _host.Services.GetRequiredService<IFingerprintApi>();
+        Api = _host.Services.GetRequiredService<IFingerprintApi>();
 
         var now = DateTimeOffset.UtcNow;
-        _end = now.ToUnixTimeMilliseconds();
-        _start = now.AddDays(-29).ToUnixTimeMilliseconds();
+        End = now.ToUnixTimeMilliseconds();
+        Start = now.AddDays(-29).ToUnixTimeMilliseconds();
     }
 
     private static IHostBuilder CreateHostBuilder() => Host.CreateDefaultBuilder()
