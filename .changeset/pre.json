@@ -2,7 +2,7 @@
   "mode": "pre",
   "tag": "test",
   "initialVersions": {
-    "fingerprint-server-dotnet-sdk": "8.11.0"
+    "fingerprint-server-dotnet-sdk": "8.11.1"
   },
   "changesets": []
 }
