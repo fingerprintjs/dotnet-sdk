@@ -44,7 +44,7 @@ namespace Fingerprint.ServerSdk.Test.Api
 
         protected readonly IHost Host;
 
-        protected IFingerprintApi Api => Host.Services.GetRequiredService<IFingerprintApi>();
+        protected readonly IFingerprintApi Api;
 
         private HttpListener _mockServer;
         private WebHeaderCollection _mockResponseHeaders;
@@ -58,6 +58,7 @@ namespace Fingerprint.ServerSdk.Test.Api
         protected ApiTestsBase(string[] args)
         {
             Host = CreateHostBuilder(args).Build();
+            Api = Host.Services.GetRequiredService<IFingerprintApi>();
             StartServer();
         }
 
