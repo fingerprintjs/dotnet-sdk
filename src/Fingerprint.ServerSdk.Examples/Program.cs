@@ -35,6 +35,7 @@ public static class Program
         {
             await DeleteVisitorDataExample(api, visitorId);
         }
+
         var labelEventId = Environment.GetEnvironmentVariable("LABEL_EVENT_ID");
         var fraudLabel = Environment.GetEnvironmentVariable("FRAUD_LABEL");
         if (!string.IsNullOrWhiteSpace(labelEventId) && !string.IsNullOrWhiteSpace(fraudLabel))
