@@ -1,6 +1,4 @@
-using System.Net;
 using Fingerprint.ServerSdk.Api;
-using Fingerprint.ServerSdk.Model;
 using Xunit;
 
 namespace Fingerprint.ServerSdk.FunctionalTest;
