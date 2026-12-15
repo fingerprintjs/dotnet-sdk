@@ -131,6 +131,12 @@ namespace Fingerprint.ServerSdk.Client
                 return EventSourceValueConverter.ToJsonValue(eventSource);
             if (obj is IncrementalIdentificationStatus incrementalIdentificationStatus)
                 return IncrementalIdentificationStatusValueConverter.ToJsonValue(incrementalIdentificationStatus);
+            if (obj is LabelSubmissionBulkOutcome labelSubmissionBulkOutcome)
+                return LabelSubmissionBulkOutcomeValueConverter.ToJsonValue(labelSubmissionBulkOutcome);
+            if (obj is LabelSubmissionEventOutcome labelSubmissionEventOutcome)
+                return LabelSubmissionEventOutcomeValueConverter.ToJsonValue(labelSubmissionEventOutcome);
+            if (obj is LabelSubmissionStatus labelSubmissionStatus)
+                return LabelSubmissionStatusValueConverter.ToJsonValue(labelSubmissionStatus);
             if (obj is Proximity.PrecisionRadiusEnum proximityPrecisionRadiusEnum)
                 return Proximity.PrecisionRadiusEnumToJsonValue(proximityPrecisionRadiusEnum).ToString();
             if (obj is ProxyConfidence proxyConfidence)

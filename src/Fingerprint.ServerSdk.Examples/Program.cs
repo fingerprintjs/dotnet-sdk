@@ -35,6 +35,17 @@ public static class Program
         {
             await DeleteVisitorDataExample(api, visitorId);
         }
+
+        var labelEventId = Environment.GetEnvironmentVariable("LABEL_EVENT_ID");
+        var fraudLabel = Environment.GetEnvironmentVariable("FRAUD_LABEL");
+        if (!string.IsNullOrWhiteSpace(labelEventId) && !string.IsNullOrWhiteSpace(fraudLabel))
+        {
+            await SubmitEventFraudLabelsExample(api, labelEventId, fraudLabel);
+            var sourceId = await SubmitBulkFraudLabelsExample(api, labelEventId, fraudLabel);
+            await GetLabelSubmissionExample(api, sourceId);
+            await StartFraudLabelsUploadExample(api, labelEventId, fraudLabel);
+            await ListLabelSubmissionsExample(api);
+        }
     }
 
     private static IHostBuilder CreateHostBuilder(string[] args) => Host.CreateDefaultBuilder(args)
@@ -132,5 +143,99 @@ public static class Program
         }
 
         Console.WriteLine("Scheduled visitor data removal");
+    }
+
+    private static async Task SubmitEventFraudLabelsExample(IFingerprintApi api, string eventId, string label)
+    {
+        var request = new LabelSubmissionEventRequest(
+            eventId: eventId,
+            labels: [new LabelSubmissionLabel(label: label, state: true)]);
+        var response = await api.SubmitEventFraudLabelsAsync(request);
+
+        if (response.TryUnprocessableContent(out var rejected))
+        {
+            Console.WriteLine($"SubmitEventFraudLabelsAsync rejected: {JsonSerializer.Serialize(rejected.Errors)}");
+            return;
+        }
+
+        if (!response.IsOk)
+        {
+            throw new ExampleException("SubmitEventFraudLabelsAsync failed", response);
+        }
+
+        Console.WriteLine($"SubmitEventFraudLabelsAsync result: {response.Ok().Status}");
+    }
+
+    private static async Task<string> SubmitBulkFraudLabelsExample(IFingerprintApi api, string eventId, string label)
+    {
+        var request = new LabelSubmissionBulkRequest(
+            events: [new LabelSubmissionBulkEvent(eventId: eventId, labels: [new LabelSubmissionLabel(label: label, state: true)])]);
+        var response = await api.SubmitBulkFraudLabelsAsync(request);
+
+        if (!response.IsAccepted)
+        {
+            throw new ExampleException("SubmitBulkFraudLabelsAsync failed", response);
+        }
+
+        var result = response.Accepted();
+        Console.WriteLine($"SubmitBulkFraudLabelsAsync queued submission: {result.SourceId}");
+        return result.SourceId;
+    }
+
+    private static async Task GetLabelSubmissionExample(IFingerprintApi api, string sourceId)
+    {
+        var response = await api.GetLabelSubmissionAsync(sourceId: sourceId);
+
+        if (!response.IsOk)
+        {
+            throw new ExampleException("GetLabelSubmissionAsync failed", response);
+        }
+
+        Console.WriteLine("GetLabelSubmissionAsync result:");
+        Console.WriteLine(JsonSerializer.Serialize(response.Ok()));
+    }
+
+    private static async Task StartFraudLabelsUploadExample(IFingerprintApi api, string eventId, string label)
+    {
+        var response = await api.StartFraudLabelsUploadAsync(new LabelSubmissionUploadRequest(fileName: "fraud-labels.csv"));
+
+        if (!response.IsOk)
+        {
+            throw new ExampleException("StartFraudLabelsUploadAsync failed", response);
+        }
+
+        var destination = response.Ok();
+
+        // The CSV must have an `event_id` column and a `non_fraud` column.
+        var csv = $"event_id,{label},non_fraud\n{eventId},true,false\n";
+        using var request = new HttpRequestMessage(HttpMethod.Put, destination.UploadUrl);
+        request.Content = new StringContent(csv);
+        foreach (var (name, values) in destination.UploadHeaders)
+        {
+            if (!request.Headers.TryAddWithoutValidation(name, values))
+            {
+                request.Content.Headers.Remove(name);
+                request.Content.Headers.TryAddWithoutValidation(name, values);
+            }
+        }
+
+        using var httpClient = new HttpClient();
+        var upload = await httpClient.SendAsync(request);
+        upload.EnsureSuccessStatusCode();
+
+        Console.WriteLine($"Uploaded fraud labels file, submission: {destination.SourceId}");
+    }
+
+    private static async Task ListLabelSubmissionsExample(IFingerprintApi api)
+    {
+        var response = await api.ListLabelSubmissionsAsync(limit: 5);
+
+        if (!response.IsOk)
+        {
+            throw new ExampleException("ListLabelSubmissionsAsync failed", response);
+        }
+
+        Console.WriteLine("ListLabelSubmissionsAsync result:");
+        Console.WriteLine(JsonSerializer.Serialize(response.Ok()));
     }
 }

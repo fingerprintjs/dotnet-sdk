@@ -82,6 +82,56 @@ namespace Fingerprint.ServerSdk.Api
         Task<IGetEventApiResponse> GetEventOrDefaultAsync(string eventId, Option<string> rulesetId = default, System.Threading.CancellationToken cancellationToken = default);
 
         /// <summary>
+        /// Get a label submission
+        /// </summary>
+        /// <remarks>
+        /// Gets the status of an async label submission, made through `POST /labels/bulk`, `POST /labels/upload` or the Dashboard. Submission details are retained for 30 days.  Poll until `status` is `completed` or `failed`. While the submission is `queued` or `running`, the totals and `errors` reflect the batches processed so far.  `errors` maps an event ID to the problems found with that event. Problems not tied to a single event, such as an invalid file header or a row whose event ID couldn't be read, are listed in `submission_errors`. At most 25 errors are kept for each error code, across both fields.  Error codes for events and rows: - `invalid_event_id` - the event ID isn't a valid Fingerprint event ID. - `malformed_event_id` - the event ID can't be looked up. - `unknown_event_id` - no event with this ID exists in the workspace. - `event_too_old` - the event is older than the submission allows. - `duplicate_event_id` - the event appears more than once in the submission. - `duplicate_label` - a label is set more than once for the same event, or a CSV label column appears twice. - `unsupported_client_type` - the event is from a platform Fraud Score doesn't support.  Error codes for CSV uploads only: - `file_too_large`, `too_many_rows` - the file exceeds the size or row limit. - `empty_file`, `invalid_header`, `unsupported_encoding`, `unsupported_file_format` - the file can't be read. - `unreadable_row`, `wrong_column_count`, `invalid_label_value`, `row_too_large` - a row can't be processed.  Error code for the submission as a whole: - `events_not_written` - the submission failed before all its events were written. Submit them again.  Fraud Score can also reject an event with its own error code. 
+        /// </remarks>
+        /// <exception cref="ApiException">Thrown when fails to make API call</exception>
+        /// <param name="sourceId">The submission's ID, the `source_id` returned when it was submitted through `POST /labels/bulk` or `POST /labels/upload`, or listed by `GET /label-submissions`.</param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns><see cref="Task"/>&lt;<see cref="IGetLabelSubmissionApiResponse"/>&gt;</returns>
+        Task<IGetLabelSubmissionApiResponse> GetLabelSubmissionAsync(string sourceId, System.Threading.CancellationToken cancellationToken = default);
+
+        /// <summary>
+        /// Get a label submission
+        /// </summary>
+        /// <remarks>
+        /// Gets the status of an async label submission, made through `POST /labels/bulk`, `POST /labels/upload` or the Dashboard. Submission details are retained for 30 days.  Poll until `status` is `completed` or `failed`. While the submission is `queued` or `running`, the totals and `errors` reflect the batches processed so far.  `errors` maps an event ID to the problems found with that event. Problems not tied to a single event, such as an invalid file header or a row whose event ID couldn't be read, are listed in `submission_errors`. At most 25 errors are kept for each error code, across both fields.  Error codes for events and rows: - `invalid_event_id` - the event ID isn't a valid Fingerprint event ID. - `malformed_event_id` - the event ID can't be looked up. - `unknown_event_id` - no event with this ID exists in the workspace. - `event_too_old` - the event is older than the submission allows. - `duplicate_event_id` - the event appears more than once in the submission. - `duplicate_label` - a label is set more than once for the same event, or a CSV label column appears twice. - `unsupported_client_type` - the event is from a platform Fraud Score doesn't support.  Error codes for CSV uploads only: - `file_too_large`, `too_many_rows` - the file exceeds the size or row limit. - `empty_file`, `invalid_header`, `unsupported_encoding`, `unsupported_file_format` - the file can't be read. - `unreadable_row`, `wrong_column_count`, `invalid_label_value`, `row_too_large` - a row can't be processed.  Error code for the submission as a whole: - `events_not_written` - the submission failed before all its events were written. Submit them again.  Fraud Score can also reject an event with its own error code. 
+        /// </remarks>
+        /// <param name="sourceId">The submission's ID, the `source_id` returned when it was submitted through `POST /labels/bulk` or `POST /labels/upload`, or listed by `GET /label-submissions`.</param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns><see cref="Task"/>&lt;<see cref="IGetLabelSubmissionApiResponse"/>&gt;</returns>
+        Task<IGetLabelSubmissionApiResponse> GetLabelSubmissionOrDefaultAsync(string sourceId, System.Threading.CancellationToken cancellationToken = default);
+
+        /// <summary>
+        /// List label submissions
+        /// </summary>
+        /// <remarks>
+        /// Retrieves a collection of async label submissions, made through `POST /labels/bulk`, `POST /labels/upload` or the Dashboard. Submissions made through `POST /labels` are processed synchronously and aren't listed. Submission details are retained for 30 days.  The list omits `errors`, and omits the totals for submissions that are still `queued` or `running`. Get a single submission by `source_id` for its in-progress totals and errors. 
+        /// </remarks>
+        /// <exception cref="ApiException">Thrown when fails to make API call</exception>
+        /// <param name="status">Only include submissions with one of these statuses. Omit to include every status.  Multiple statuses can be provided using the repeated keys syntax. For example, `status=queued&status=running` will match submissions that are `queued` or `running`, and `status=completed&status=failed` the ones that have finished. Other notations like comma-separated or bracket notation are not supported.  (optional)</param>
+        /// <param name="limit">The maximum number of results returned. Defaults to 10, and must be no more than 100. (optional)</param>
+        /// <param name="paginationKey">The opaque pagination key from a previous response, to get the next page of results.  (optional)</param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns><see cref="Task"/>&lt;<see cref="IListLabelSubmissionsApiResponse"/>&gt;</returns>
+        Task<IListLabelSubmissionsApiResponse> ListLabelSubmissionsAsync(Option<List<LabelSubmissionStatus>> status = default, Option<int> limit = default, Option<string> paginationKey = default, System.Threading.CancellationToken cancellationToken = default);
+
+        /// <summary>
+        /// List label submissions
+        /// </summary>
+        /// <remarks>
+        /// Retrieves a collection of async label submissions, made through `POST /labels/bulk`, `POST /labels/upload` or the Dashboard. Submissions made through `POST /labels` are processed synchronously and aren't listed. Submission details are retained for 30 days.  The list omits `errors`, and omits the totals for submissions that are still `queued` or `running`. Get a single submission by `source_id` for its in-progress totals and errors. 
+        /// </remarks>
+        /// <param name="status">Only include submissions with one of these statuses. Omit to include every status.  Multiple statuses can be provided using the repeated keys syntax. For example, `status=queued&status=running` will match submissions that are `queued` or `running`, and `status=completed&status=failed` the ones that have finished. Other notations like comma-separated or bracket notation are not supported.  (optional)</param>
+        /// <param name="limit">The maximum number of results returned. Defaults to 10, and must be no more than 100. (optional)</param>
+        /// <param name="paginationKey">The opaque pagination key from a previous response, to get the next page of results.  (optional)</param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns><see cref="Task"/>&lt;<see cref="IListLabelSubmissionsApiResponse"/>&gt;</returns>
+        Task<IListLabelSubmissionsApiResponse> ListLabelSubmissionsOrDefaultAsync(Option<List<LabelSubmissionStatus>> status = default, Option<int> limit = default, Option<string> paginationKey = default, System.Threading.CancellationToken cancellationToken = default);
+
+        /// <summary>
         /// Search events
         /// </summary>
         /// <remarks>
@@ -105,10 +155,79 @@ namespace Fingerprint.ServerSdk.Api
         Task<ISearchEventsApiResponse> SearchEventsOrDefaultAsync(SearchEventsRequest request, System.Threading.CancellationToken cancellationToken = default);
 
         /// <summary>
+        /// Start a Fraud Labels upload
+        /// </summary>
+        /// <remarks>
+        /// Starts an asynchronous upload of Fraud Labels from a CSV file. The response contains an S3 presigned URL and the HTTP headers to send with it. Upload the file with a `PUT` request to `upload_url`, including every header in `upload_headers`. The URL is valid for 30 minutes and accepts exactly one file.  After the upload, the file is processed asynchronously. Track its progress and results with `GET /label-submissions/{source_id}`, using the `source_id` from this response.  The CSV file must be: - UTF-8 encoded and comma-separated, up to 100 MB. A larger file is deleted without being parsed, and the   submission fails with `file_too_large`. - At most 2,000,000 data rows, not counting the header. Rows beyond the limit are discarded and reported with   `too_many_rows`. - A header row whose first column is exactly `event_id`, followed by one or more label columns. Each label column   header is a label slug, for example `payment_fraud`. One of the label columns must be `non_fraud`, the confirmed   non-fraud label; a file without it fails with `invalid_header`. A label column can appear only once. - One row per event. Each label cell must be `1`, `true` or `yes` to apply the label, or `0`, `false` or `no` to   remove it, in any case. Empty cells are not allowed, and every row must set `non_fraud`.  Events can be up to 180 days old. Rows with problems are skipped and counted in `total_unprocessable`; the rest of the file is still processed. 
+        /// </remarks>
+        /// <exception cref="ApiException">Thrown when fails to make API call</exception>
+        /// <param name="labelSubmissionUploadRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns><see cref="Task"/>&lt;<see cref="IStartFraudLabelsUploadApiResponse"/>&gt;</returns>
+        Task<IStartFraudLabelsUploadApiResponse> StartFraudLabelsUploadAsync(LabelSubmissionUploadRequest labelSubmissionUploadRequest, System.Threading.CancellationToken cancellationToken = default);
+
+        /// <summary>
+        /// Start a Fraud Labels upload
+        /// </summary>
+        /// <remarks>
+        /// Starts an asynchronous upload of Fraud Labels from a CSV file. The response contains an S3 presigned URL and the HTTP headers to send with it. Upload the file with a `PUT` request to `upload_url`, including every header in `upload_headers`. The URL is valid for 30 minutes and accepts exactly one file.  After the upload, the file is processed asynchronously. Track its progress and results with `GET /label-submissions/{source_id}`, using the `source_id` from this response.  The CSV file must be: - UTF-8 encoded and comma-separated, up to 100 MB. A larger file is deleted without being parsed, and the   submission fails with `file_too_large`. - At most 2,000,000 data rows, not counting the header. Rows beyond the limit are discarded and reported with   `too_many_rows`. - A header row whose first column is exactly `event_id`, followed by one or more label columns. Each label column   header is a label slug, for example `payment_fraud`. One of the label columns must be `non_fraud`, the confirmed   non-fraud label; a file without it fails with `invalid_header`. A label column can appear only once. - One row per event. Each label cell must be `1`, `true` or `yes` to apply the label, or `0`, `false` or `no` to   remove it, in any case. Empty cells are not allowed, and every row must set `non_fraud`.  Events can be up to 180 days old. Rows with problems are skipped and counted in `total_unprocessable`; the rest of the file is still processed. 
+        /// </remarks>
+        /// <param name="labelSubmissionUploadRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns><see cref="Task"/>&lt;<see cref="IStartFraudLabelsUploadApiResponse"/>&gt;</returns>
+        Task<IStartFraudLabelsUploadApiResponse> StartFraudLabelsUploadOrDefaultAsync(LabelSubmissionUploadRequest labelSubmissionUploadRequest, System.Threading.CancellationToken cancellationToken = default);
+
+        /// <summary>
+        /// Submit a batch of Fraud Labels
+        /// </summary>
+        /// <remarks>
+        /// Submits a batch of label updates. Accepts event IDs up to six months old, and a maximum of 1,000 events at a time. The submission is processed asynchronously — a `202` response indicates the submitted data passed structural and semantic validation (fields are typed correctly, required fields are present, events are not too old). A `422` with `status: rejected` means nothing in the submission was queued; see `errors`.  Track the queued submission's progress and per-event results with `GET /label-submissions/{source_id}`, using the `source_id` from the `202` response.  The six-month limit is longer than the 30 days that `POST /labels` accepts, because bulk submissions look events up asynchronously in long-term storage instead of recent event storage. To label events older than 30 days, use this endpoint or a CSV upload. 
+        /// </remarks>
+        /// <exception cref="ApiException">Thrown when fails to make API call</exception>
+        /// <param name="labelSubmissionBulkRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns><see cref="Task"/>&lt;<see cref="ISubmitBulkFraudLabelsApiResponse"/>&gt;</returns>
+        Task<ISubmitBulkFraudLabelsApiResponse> SubmitBulkFraudLabelsAsync(LabelSubmissionBulkRequest labelSubmissionBulkRequest, System.Threading.CancellationToken cancellationToken = default);
+
+        /// <summary>
+        /// Submit a batch of Fraud Labels
+        /// </summary>
+        /// <remarks>
+        /// Submits a batch of label updates. Accepts event IDs up to six months old, and a maximum of 1,000 events at a time. The submission is processed asynchronously — a `202` response indicates the submitted data passed structural and semantic validation (fields are typed correctly, required fields are present, events are not too old). A `422` with `status: rejected` means nothing in the submission was queued; see `errors`.  Track the queued submission's progress and per-event results with `GET /label-submissions/{source_id}`, using the `source_id` from the `202` response.  The six-month limit is longer than the 30 days that `POST /labels` accepts, because bulk submissions look events up asynchronously in long-term storage instead of recent event storage. To label events older than 30 days, use this endpoint or a CSV upload. 
+        /// </remarks>
+        /// <param name="labelSubmissionBulkRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns><see cref="Task"/>&lt;<see cref="ISubmitBulkFraudLabelsApiResponse"/>&gt;</returns>
+        Task<ISubmitBulkFraudLabelsApiResponse> SubmitBulkFraudLabelsOrDefaultAsync(LabelSubmissionBulkRequest labelSubmissionBulkRequest, System.Threading.CancellationToken cancellationToken = default);
+
+        /// <summary>
+        /// Submit Fraud Labels for an event
+        /// </summary>
+        /// <remarks>
+        /// Submits labels for a single event, no more than 30 days old. The submission is processed synchronously — a `200` response means the labels were stored (`status: applied`), or that the event already had them (`status: unchanged`). A `422` with `status: rejected` means the labels were not stored; see `errors`. 
+        /// </remarks>
+        /// <exception cref="ApiException">Thrown when fails to make API call</exception>
+        /// <param name="labelSubmissionEventRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns><see cref="Task"/>&lt;<see cref="ISubmitEventFraudLabelsApiResponse"/>&gt;</returns>
+        Task<ISubmitEventFraudLabelsApiResponse> SubmitEventFraudLabelsAsync(LabelSubmissionEventRequest labelSubmissionEventRequest, System.Threading.CancellationToken cancellationToken = default);
+
+        /// <summary>
+        /// Submit Fraud Labels for an event
+        /// </summary>
+        /// <remarks>
+        /// Submits labels for a single event, no more than 30 days old. The submission is processed synchronously — a `200` response means the labels were stored (`status: applied`), or that the event already had them (`status: unchanged`). A `422` with `status: rejected` means the labels were not stored; see `errors`. 
+        /// </remarks>
+        /// <param name="labelSubmissionEventRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns><see cref="Task"/>&lt;<see cref="ISubmitEventFraudLabelsApiResponse"/>&gt;</returns>
+        Task<ISubmitEventFraudLabelsApiResponse> SubmitEventFraudLabelsOrDefaultAsync(LabelSubmissionEventRequest labelSubmissionEventRequest, System.Threading.CancellationToken cancellationToken = default);
+
+        /// <summary>
         /// Update an event
         /// </summary>
         /// <remarks>
-        /// Change information in existing events specified by `event_id` or *flag suspicious events*.  When an event is created, it can be assigned `linked_id` and `tags` submitted through the JS agent parameters.  This information might not have been available on the client initially, so the Server API permits updating these attributes after the fact.  **Warning** You can only update events created within the last 10 days. Updating an older event returns HTTP 400 with the message `event is too old to be updated (> 10 days)`, even if your plan retains events for longer.  **Warning** Events created by the Automation Intelligence API (`POST /edge`) cannot be updated. Updating them returns HTTP 400.  **Warning** Trying to update an event immediately after creation may temporarily result in an  error (HTTP 409 Conflict. The event is not mutable yet.) as the event is fully propagated across our systems. In such a case, simply retry the request. 
+        /// Change information in existing events specified by `event_id` or *flag suspicious events*.  When an event is created, it can be assigned `linked_id` and `tags` submitted through the JavaScript agent parameters. This information might not have been available on the client initially, so the Server API permits updating these attributes after the fact.  **Warning** You can only update events created within the last 10 days. Updating an older event returns HTTP 400 with the message `event is too old to be updated (> 10 days)`, even if your plan retains events for longer.  **Warning** Events created by the Automation Intelligence API (`POST /edge`) cannot be updated. Updating them returns HTTP 400.  **Warning** Trying to update an event immediately after creation may temporarily result in an  error (HTTP 409 Conflict. The event is not mutable yet.) as the event is fully propagated across our systems. In such a case, simply retry the request. 
         /// </remarks>
         /// <exception cref="ApiException">Thrown when fails to make API call</exception>
         /// <param name="eventId">The unique event [identifier](https://docs.fingerprint.com/reference/js-agent-get-function#event_id).</param>
@@ -121,7 +240,7 @@ namespace Fingerprint.ServerSdk.Api
         /// Update an event
         /// </summary>
         /// <remarks>
-        /// Change information in existing events specified by `event_id` or *flag suspicious events*.  When an event is created, it can be assigned `linked_id` and `tags` submitted through the JS agent parameters.  This information might not have been available on the client initially, so the Server API permits updating these attributes after the fact.  **Warning** You can only update events created within the last 10 days. Updating an older event returns HTTP 400 with the message `event is too old to be updated (> 10 days)`, even if your plan retains events for longer.  **Warning** Events created by the Automation Intelligence API (`POST /edge`) cannot be updated. Updating them returns HTTP 400.  **Warning** Trying to update an event immediately after creation may temporarily result in an  error (HTTP 409 Conflict. The event is not mutable yet.) as the event is fully propagated across our systems. In such a case, simply retry the request. 
+        /// Change information in existing events specified by `event_id` or *flag suspicious events*.  When an event is created, it can be assigned `linked_id` and `tags` submitted through the JavaScript agent parameters. This information might not have been available on the client initially, so the Server API permits updating these attributes after the fact.  **Warning** You can only update events created within the last 10 days. Updating an older event returns HTTP 400 with the message `event is too old to be updated (> 10 days)`, even if your plan retains events for longer.  **Warning** Events created by the Automation Intelligence API (`POST /edge`) cannot be updated. Updating them returns HTTP 400.  **Warning** Trying to update an event immediately after creation may temporarily result in an  error (HTTP 409 Conflict. The event is not mutable yet.) as the event is fully propagated across our systems. In such a case, simply retry the request. 
         /// </remarks>
         /// <param name="eventId">The unique event [identifier](https://docs.fingerprint.com/reference/js-agent-get-function#event_id).</param>
         /// <param name="eventUpdate"></param>
@@ -218,6 +337,78 @@ namespace Fingerprint.ServerSdk.Api
         /// </summary>
         /// <returns></returns>
         bool IsGatewayTimeout { get; }
+    }
+
+    /// <summary>
+    /// The <see cref="IGetLabelSubmissionApiResponse"/>
+    /// </summary>
+    public interface IGetLabelSubmissionApiResponse : Fingerprint.ServerSdk.Client.IApiResponse, IOk<Fingerprint.ServerSdk.Model.LabelSubmission>, IForbidden<Fingerprint.ServerSdk.Model.ErrorResponse>, INotFound<Fingerprint.ServerSdk.Model.ErrorResponse>, ITooManyRequests<Fingerprint.ServerSdk.Model.ErrorResponse>, IInternalServerError<Fingerprint.ServerSdk.Model.ErrorResponse>
+    {
+        /// <summary>
+        /// Returns true if the response is 200 Ok
+        /// </summary>
+        /// <returns></returns>
+        bool IsOk { get; }
+
+        /// <summary>
+        /// Returns true if the response is 403 Forbidden
+        /// </summary>
+        /// <returns></returns>
+        bool IsForbidden { get; }
+
+        /// <summary>
+        /// Returns true if the response is 404 NotFound
+        /// </summary>
+        /// <returns></returns>
+        bool IsNotFound { get; }
+
+        /// <summary>
+        /// Returns true if the response is 429 TooManyRequests
+        /// </summary>
+        /// <returns></returns>
+        bool IsTooManyRequests { get; }
+
+        /// <summary>
+        /// Returns true if the response is 500 InternalServerError
+        /// </summary>
+        /// <returns></returns>
+        bool IsInternalServerError { get; }
+    }
+
+    /// <summary>
+    /// The <see cref="IListLabelSubmissionsApiResponse"/>
+    /// </summary>
+    public interface IListLabelSubmissionsApiResponse : Fingerprint.ServerSdk.Client.IApiResponse, IOk<Fingerprint.ServerSdk.Model.LabelSubmissionSearch>, IBadRequest<Fingerprint.ServerSdk.Model.ErrorResponse>, IForbidden<Fingerprint.ServerSdk.Model.ErrorResponse>, ITooManyRequests<Fingerprint.ServerSdk.Model.ErrorResponse>, IInternalServerError<Fingerprint.ServerSdk.Model.ErrorResponse>
+    {
+        /// <summary>
+        /// Returns true if the response is 200 Ok
+        /// </summary>
+        /// <returns></returns>
+        bool IsOk { get; }
+
+        /// <summary>
+        /// Returns true if the response is 400 BadRequest
+        /// </summary>
+        /// <returns></returns>
+        bool IsBadRequest { get; }
+
+        /// <summary>
+        /// Returns true if the response is 403 Forbidden
+        /// </summary>
+        /// <returns></returns>
+        bool IsForbidden { get; }
+
+        /// <summary>
+        /// Returns true if the response is 429 TooManyRequests
+        /// </summary>
+        /// <returns></returns>
+        bool IsTooManyRequests { get; }
+
+        /// <summary>
+        /// Returns true if the response is 500 InternalServerError
+        /// </summary>
+        /// <returns></returns>
+        bool IsInternalServerError { get; }
     }
 
     /// <summary>
@@ -1238,6 +1429,150 @@ namespace Fingerprint.ServerSdk.Api
     }
 
     /// <summary>
+    /// The <see cref="IStartFraudLabelsUploadApiResponse"/>
+    /// </summary>
+    public interface IStartFraudLabelsUploadApiResponse : Fingerprint.ServerSdk.Client.IApiResponse, IOk<Fingerprint.ServerSdk.Model.LabelSubmissionUploadDestination>, IBadRequest<Fingerprint.ServerSdk.Model.ErrorResponse>, IForbidden<Fingerprint.ServerSdk.Model.ErrorResponse>, IContentTooLarge<Fingerprint.ServerSdk.Model.ErrorResponse>, ITooManyRequests<Fingerprint.ServerSdk.Model.ErrorResponse>, IInternalServerError<Fingerprint.ServerSdk.Model.ErrorResponse>
+    {
+        /// <summary>
+        /// Returns true if the response is 200 Ok
+        /// </summary>
+        /// <returns></returns>
+        bool IsOk { get; }
+
+        /// <summary>
+        /// Returns true if the response is 400 BadRequest
+        /// </summary>
+        /// <returns></returns>
+        bool IsBadRequest { get; }
+
+        /// <summary>
+        /// Returns true if the response is 403 Forbidden
+        /// </summary>
+        /// <returns></returns>
+        bool IsForbidden { get; }
+
+        /// <summary>
+        /// Returns true if the response is 413 ContentTooLarge
+        /// </summary>
+        /// <returns></returns>
+        bool IsContentTooLarge { get; }
+
+        /// <summary>
+        /// Returns true if the response is 429 TooManyRequests
+        /// </summary>
+        /// <returns></returns>
+        bool IsTooManyRequests { get; }
+
+        /// <summary>
+        /// Returns true if the response is 500 InternalServerError
+        /// </summary>
+        /// <returns></returns>
+        bool IsInternalServerError { get; }
+    }
+
+    /// <summary>
+    /// The <see cref="ISubmitBulkFraudLabelsApiResponse"/>
+    /// </summary>
+    public interface ISubmitBulkFraudLabelsApiResponse : Fingerprint.ServerSdk.Client.IApiResponse, IAccepted<Fingerprint.ServerSdk.Model.LabelSubmissionBulkResult>, IBadRequest<Fingerprint.ServerSdk.Model.ErrorResponse>, IForbidden<Fingerprint.ServerSdk.Model.ErrorResponse>, IContentTooLarge<Fingerprint.ServerSdk.Model.ErrorResponse>, IUnprocessableContent<Fingerprint.ServerSdk.Model.LabelSubmissionBulkResult>, ITooManyRequests<Fingerprint.ServerSdk.Model.ErrorResponse>, IInternalServerError<Fingerprint.ServerSdk.Model.ErrorResponse>
+    {
+        /// <summary>
+        /// Returns true if the response is 202 Accepted
+        /// </summary>
+        /// <returns></returns>
+        bool IsAccepted { get; }
+
+        /// <summary>
+        /// Returns true if the response is 400 BadRequest
+        /// </summary>
+        /// <returns></returns>
+        bool IsBadRequest { get; }
+
+        /// <summary>
+        /// Returns true if the response is 403 Forbidden
+        /// </summary>
+        /// <returns></returns>
+        bool IsForbidden { get; }
+
+        /// <summary>
+        /// Returns true if the response is 413 ContentTooLarge
+        /// </summary>
+        /// <returns></returns>
+        bool IsContentTooLarge { get; }
+
+        /// <summary>
+        /// Returns true if the response is 422 UnprocessableContent
+        /// </summary>
+        /// <returns></returns>
+        bool IsUnprocessableContent { get; }
+
+        /// <summary>
+        /// Returns true if the response is 429 TooManyRequests
+        /// </summary>
+        /// <returns></returns>
+        bool IsTooManyRequests { get; }
+
+        /// <summary>
+        /// Returns true if the response is 500 InternalServerError
+        /// </summary>
+        /// <returns></returns>
+        bool IsInternalServerError { get; }
+    }
+
+    /// <summary>
+    /// The <see cref="ISubmitEventFraudLabelsApiResponse"/>
+    /// </summary>
+    public interface ISubmitEventFraudLabelsApiResponse : Fingerprint.ServerSdk.Client.IApiResponse, IOk<Fingerprint.ServerSdk.Model.LabelSubmissionEventResult>, IBadRequest<Fingerprint.ServerSdk.Model.ErrorResponse>, IForbidden<Fingerprint.ServerSdk.Model.ErrorResponse>, IContentTooLarge<Fingerprint.ServerSdk.Model.ErrorResponse>, IUnprocessableContent<Fingerprint.ServerSdk.Model.LabelSubmissionEventResult>, ITooManyRequests<Fingerprint.ServerSdk.Model.ErrorResponse>, IInternalServerError<Fingerprint.ServerSdk.Model.ErrorResponse>, IServiceUnavailable<Fingerprint.ServerSdk.Model.ErrorResponse>
+    {
+        /// <summary>
+        /// Returns true if the response is 200 Ok
+        /// </summary>
+        /// <returns></returns>
+        bool IsOk { get; }
+
+        /// <summary>
+        /// Returns true if the response is 400 BadRequest
+        /// </summary>
+        /// <returns></returns>
+        bool IsBadRequest { get; }
+
+        /// <summary>
+        /// Returns true if the response is 403 Forbidden
+        /// </summary>
+        /// <returns></returns>
+        bool IsForbidden { get; }
+
+        /// <summary>
+        /// Returns true if the response is 413 ContentTooLarge
+        /// </summary>
+        /// <returns></returns>
+        bool IsContentTooLarge { get; }
+
+        /// <summary>
+        /// Returns true if the response is 422 UnprocessableContent
+        /// </summary>
+        /// <returns></returns>
+        bool IsUnprocessableContent { get; }
+
+        /// <summary>
+        /// Returns true if the response is 429 TooManyRequests
+        /// </summary>
+        /// <returns></returns>
+        bool IsTooManyRequests { get; }
+
+        /// <summary>
+        /// Returns true if the response is 500 InternalServerError
+        /// </summary>
+        /// <returns></returns>
+        bool IsInternalServerError { get; }
+
+        /// <summary>
+        /// Returns true if the response is 503 ServiceUnavailable
+        /// </summary>
+        /// <returns></returns>
+        bool IsServiceUnavailable { get; }
+    }
+
+    /// <summary>
     /// The <see cref="IUpdateEventApiResponse"/>
     /// </summary>
     public interface IUpdateEventApiResponse : Fingerprint.ServerSdk.Client.IApiResponse, IBadRequest<Fingerprint.ServerSdk.Model.ErrorResponse>, IForbidden<Fingerprint.ServerSdk.Model.ErrorResponse>, INotFound<Fingerprint.ServerSdk.Model.ErrorResponse>, IConflict<Fingerprint.ServerSdk.Model.ErrorResponse>
@@ -1321,6 +1656,46 @@ namespace Fingerprint.ServerSdk.Api
         /// <summary>
         /// The event raised after the server response
         /// </summary>
+        public event EventHandler<ApiResponseEventArgs> OnGetLabelSubmission;
+
+        /// <summary>
+        /// The event raised after an error querying the server
+        /// </summary>
+        public event EventHandler<ExceptionEventArgs> OnErrorGetLabelSubmission;
+
+        internal void ExecuteOnGetLabelSubmission(FingerprintApi.GetLabelSubmissionApiResponse apiResponse)
+        {
+            OnGetLabelSubmission?.Invoke(this, new ApiResponseEventArgs(apiResponse));
+        }
+
+        internal void ExecuteOnErrorGetLabelSubmission(Exception exception)
+        {
+            OnErrorGetLabelSubmission?.Invoke(this, new ExceptionEventArgs(exception));
+        }
+
+        /// <summary>
+        /// The event raised after the server response
+        /// </summary>
+        public event EventHandler<ApiResponseEventArgs> OnListLabelSubmissions;
+
+        /// <summary>
+        /// The event raised after an error querying the server
+        /// </summary>
+        public event EventHandler<ExceptionEventArgs> OnErrorListLabelSubmissions;
+
+        internal void ExecuteOnListLabelSubmissions(FingerprintApi.ListLabelSubmissionsApiResponse apiResponse)
+        {
+            OnListLabelSubmissions?.Invoke(this, new ApiResponseEventArgs(apiResponse));
+        }
+
+        internal void ExecuteOnErrorListLabelSubmissions(Exception exception)
+        {
+            OnErrorListLabelSubmissions?.Invoke(this, new ExceptionEventArgs(exception));
+        }
+
+        /// <summary>
+        /// The event raised after the server response
+        /// </summary>
         public event EventHandler<ApiResponseEventArgs> OnSearchEvents;
 
         /// <summary>
@@ -1336,6 +1711,66 @@ namespace Fingerprint.ServerSdk.Api
         internal void ExecuteOnErrorSearchEvents(Exception exception)
         {
             OnErrorSearchEvents?.Invoke(this, new ExceptionEventArgs(exception));
+        }
+
+        /// <summary>
+        /// The event raised after the server response
+        /// </summary>
+        public event EventHandler<ApiResponseEventArgs> OnStartFraudLabelsUpload;
+
+        /// <summary>
+        /// The event raised after an error querying the server
+        /// </summary>
+        public event EventHandler<ExceptionEventArgs> OnErrorStartFraudLabelsUpload;
+
+        internal void ExecuteOnStartFraudLabelsUpload(FingerprintApi.StartFraudLabelsUploadApiResponse apiResponse)
+        {
+            OnStartFraudLabelsUpload?.Invoke(this, new ApiResponseEventArgs(apiResponse));
+        }
+
+        internal void ExecuteOnErrorStartFraudLabelsUpload(Exception exception)
+        {
+            OnErrorStartFraudLabelsUpload?.Invoke(this, new ExceptionEventArgs(exception));
+        }
+
+        /// <summary>
+        /// The event raised after the server response
+        /// </summary>
+        public event EventHandler<ApiResponseEventArgs> OnSubmitBulkFraudLabels;
+
+        /// <summary>
+        /// The event raised after an error querying the server
+        /// </summary>
+        public event EventHandler<ExceptionEventArgs> OnErrorSubmitBulkFraudLabels;
+
+        internal void ExecuteOnSubmitBulkFraudLabels(FingerprintApi.SubmitBulkFraudLabelsApiResponse apiResponse)
+        {
+            OnSubmitBulkFraudLabels?.Invoke(this, new ApiResponseEventArgs(apiResponse));
+        }
+
+        internal void ExecuteOnErrorSubmitBulkFraudLabels(Exception exception)
+        {
+            OnErrorSubmitBulkFraudLabels?.Invoke(this, new ExceptionEventArgs(exception));
+        }
+
+        /// <summary>
+        /// The event raised after the server response
+        /// </summary>
+        public event EventHandler<ApiResponseEventArgs> OnSubmitEventFraudLabels;
+
+        /// <summary>
+        /// The event raised after an error querying the server
+        /// </summary>
+        public event EventHandler<ExceptionEventArgs> OnErrorSubmitEventFraudLabels;
+
+        internal void ExecuteOnSubmitEventFraudLabels(FingerprintApi.SubmitEventFraudLabelsApiResponse apiResponse)
+        {
+            OnSubmitEventFraudLabels?.Invoke(this, new ApiResponseEventArgs(apiResponse));
+        }
+
+        internal void ExecuteOnErrorSubmitEventFraudLabels(Exception exception)
+        {
+            OnErrorSubmitEventFraudLabels?.Invoke(this, new ExceptionEventArgs(exception));
         }
 
         /// <summary>
@@ -2325,6 +2760,872 @@ namespace Fingerprint.ServerSdk.Api
                 catch (Exception e)
                 {
                     OnDeserializationErrorDefaultImplementation(e, (HttpStatusCode)504);
+                }
+
+                return result != null;
+            }
+
+            private void OnDeserializationErrorDefaultImplementation(Exception exception, HttpStatusCode httpStatusCode)
+            {
+                bool suppressDefaultLog = false;
+                OnDeserializationError(ref suppressDefaultLog, exception, httpStatusCode);
+                if (!suppressDefaultLog)
+                    Logger.LogError(exception, "An error occurred while deserializing the {code} response.", httpStatusCode);
+            }
+
+            partial void OnDeserializationError(ref bool suppressDefaultLog, Exception exception, HttpStatusCode httpStatusCode);
+        }
+
+        partial void FormatGetLabelSubmission(ref string sourceId);
+
+        /// <summary>
+        /// Validates the request parameters
+        /// </summary>
+        /// <param name="sourceId"></param>
+        /// <returns></returns>
+        private void ValidateGetLabelSubmission(string sourceId)
+        {
+            if (sourceId == null)
+                throw new ArgumentNullException(nameof(sourceId));
+        }
+
+        /// <summary>
+        /// Processes the server response
+        /// </summary>
+        /// <param name="apiResponseLocalVar"></param>
+        /// <param name="sourceId"></param>
+        private void AfterGetLabelSubmissionDefaultImplementation(IGetLabelSubmissionApiResponse apiResponseLocalVar, string sourceId)
+        {
+            bool suppressDefaultLog = false;
+            AfterGetLabelSubmission(ref suppressDefaultLog, apiResponseLocalVar, sourceId);
+            if (!suppressDefaultLog)
+                Logger.LogInformation("{0,-9} | {1} | {2}", (apiResponseLocalVar.DownloadedAt - apiResponseLocalVar.RequestedAt).TotalSeconds, apiResponseLocalVar.StatusCode, apiResponseLocalVar.Path);
+        }
+
+        /// <summary>
+        /// Processes the server response
+        /// </summary>
+        /// <param name="suppressDefaultLog"></param>
+        /// <param name="apiResponseLocalVar"></param>
+        /// <param name="sourceId"></param>
+        partial void AfterGetLabelSubmission(ref bool suppressDefaultLog, IGetLabelSubmissionApiResponse apiResponseLocalVar, string sourceId);
+
+        /// <summary>
+        /// Logs exceptions that occur while retrieving the server response
+        /// </summary>
+        /// <param name="exceptionLocalVar"></param>
+        /// <param name="pathFormatLocalVar"></param>
+        /// <param name="pathLocalVar"></param>
+        /// <param name="sourceId"></param>
+        private void OnErrorGetLabelSubmissionDefaultImplementation(Exception exceptionLocalVar, string pathFormatLocalVar, string pathLocalVar, string sourceId)
+        {
+            bool suppressDefaultLogLocalVar = false;
+            OnErrorGetLabelSubmission(ref suppressDefaultLogLocalVar, exceptionLocalVar, pathFormatLocalVar, pathLocalVar, sourceId);
+            if (!suppressDefaultLogLocalVar)
+                Logger.LogError(exceptionLocalVar, "An error occurred while sending the request to the server.");
+        }
+
+        /// <summary>
+        /// A partial method that gives developers a way to provide customized exception handling
+        /// </summary>
+        /// <param name="suppressDefaultLogLocalVar"></param>
+        /// <param name="exceptionLocalVar"></param>
+        /// <param name="pathFormatLocalVar"></param>
+        /// <param name="pathLocalVar"></param>
+        /// <param name="sourceId"></param>
+        partial void OnErrorGetLabelSubmission(ref bool suppressDefaultLogLocalVar, Exception exceptionLocalVar, string pathFormatLocalVar, string pathLocalVar, string sourceId);
+
+        /// <summary>
+        /// Get a label submission Gets the status of an async label submission, made through `POST /labels/bulk`, `POST /labels/upload` or the Dashboard. Submission details are retained for 30 days.  Poll until `status` is `completed` or `failed`. While the submission is `queued` or `running`, the totals and `errors` reflect the batches processed so far.  `errors` maps an event ID to the problems found with that event. Problems not tied to a single event, such as an invalid file header or a row whose event ID couldn't be read, are listed in `submission_errors`. At most 25 errors are kept for each error code, across both fields.  Error codes for events and rows: - `invalid_event_id` - the event ID isn't a valid Fingerprint event ID. - `malformed_event_id` - the event ID can't be looked up. - `unknown_event_id` - no event with this ID exists in the workspace. - `event_too_old` - the event is older than the submission allows. - `duplicate_event_id` - the event appears more than once in the submission. - `duplicate_label` - a label is set more than once for the same event, or a CSV label column appears twice. - `unsupported_client_type` - the event is from a platform Fraud Score doesn't support.  Error codes for CSV uploads only: - `file_too_large`, `too_many_rows` - the file exceeds the size or row limit. - `empty_file`, `invalid_header`, `unsupported_encoding`, `unsupported_file_format` - the file can't be read. - `unreadable_row`, `wrong_column_count`, `invalid_label_value`, `row_too_large` - a row can't be processed.  Error code for the submission as a whole: - `events_not_written` - the submission failed before all its events were written. Submit them again.  Fraud Score can also reject an event with its own error code. 
+        /// </summary>
+        /// <param name="sourceId">The submission's ID, the `source_id` returned when it was submitted through `POST /labels/bulk` or `POST /labels/upload`, or listed by `GET /label-submissions`.</param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns><see cref="Task"/>&lt;<see cref="IGetLabelSubmissionApiResponse"/>&gt;</returns>
+        public async Task<IGetLabelSubmissionApiResponse> GetLabelSubmissionOrDefaultAsync(string sourceId, System.Threading.CancellationToken cancellationToken = default)
+        {
+            try
+            {
+                return await GetLabelSubmissionAsync(sourceId, cancellationToken).ConfigureAwait(false);
+            }
+            catch (Exception)
+            {
+                return null;
+            }
+        }
+
+        /// <summary>
+        /// Get a label submission
+        /// </summary>
+        /// <remarks>
+        /// Gets the status of an async label submission, made through `POST /labels/bulk`, `POST /labels/upload` or the Dashboard. Submission details are retained for 30 days.  Poll until `status` is `completed` or `failed`. While the submission is `queued` or `running`, the totals and `errors` reflect the batches processed so far.  `errors` maps an event ID to the problems found with that event. Problems not tied to a single event, such as an invalid file header or a row whose event ID couldn't be read, are listed in `submission_errors`. At most 25 errors are kept for each error code, across both fields.  Error codes for events and rows: - `invalid_event_id` - the event ID isn't a valid Fingerprint event ID. - `malformed_event_id` - the event ID can't be looked up. - `unknown_event_id` - no event with this ID exists in the workspace. - `event_too_old` - the event is older than the submission allows. - `duplicate_event_id` - the event appears more than once in the submission. - `duplicate_label` - a label is set more than once for the same event, or a CSV label column appears twice. - `unsupported_client_type` - the event is from a platform Fraud Score doesn't support.  Error codes for CSV uploads only: - `file_too_large`, `too_many_rows` - the file exceeds the size or row limit. - `empty_file`, `invalid_header`, `unsupported_encoding`, `unsupported_file_format` - the file can't be read. - `unreadable_row`, `wrong_column_count`, `invalid_label_value`, `row_too_large` - a row can't be processed.  Error code for the submission as a whole: - `events_not_written` - the submission failed before all its events were written. Submit them again.  Fraud Score can also reject an event with its own error code. 
+        /// </remarks>
+        /// <exception cref="ApiException">Thrown when fails to make API call</exception>
+        /// <param name="sourceId">The submission's ID, the `source_id` returned when it was submitted through `POST /labels/bulk` or `POST /labels/upload`, or listed by `GET /label-submissions`.</param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns><see cref="Task"/>&lt;<see cref="IGetLabelSubmissionApiResponse"/>&gt;</returns>
+        public async Task<IGetLabelSubmissionApiResponse> GetLabelSubmissionAsync(string sourceId, System.Threading.CancellationToken cancellationToken = default)
+        {
+            UriBuilder uriBuilderLocalVar = new UriBuilder();
+
+            try
+            {
+                ValidateGetLabelSubmission(sourceId);
+
+                FormatGetLabelSubmission(ref sourceId);
+
+                using (HttpRequestMessage httpRequestMessageLocalVar = new HttpRequestMessage())
+                {
+                    uriBuilderLocalVar.Host = HttpClient.BaseAddress.Host;
+                    uriBuilderLocalVar.Port = HttpClient.BaseAddress.Port;
+                    uriBuilderLocalVar.Scheme = HttpClient.BaseAddress.Scheme;
+                    uriBuilderLocalVar.Path = HttpClient.BaseAddress.AbsolutePath == "/"
+                        ? "/label-submissions/{source_id}"
+                        : string.Concat(HttpClient.BaseAddress.AbsolutePath, "/label-submissions/{source_id}");
+                    ClientUtils.ValidatePathParameter(sourceId.ToString(), nameof(sourceId));
+                    uriBuilderLocalVar.Path = uriBuilderLocalVar.Path.Replace("%7Bsource_id%7D", Uri.EscapeDataString(sourceId.ToString()));
+
+                    System.Collections.Specialized.NameValueCollection parseQueryStringLocalVar = System.Web.HttpUtility.ParseQueryString(string.Empty);
+                    parseQueryStringLocalVar["ii"] = $"fingerprint-pro-server-api-dotnet-sdk/{ClientUtils.ClientVersion}";
+
+                    uriBuilderLocalVar.Query = parseQueryStringLocalVar.ToString();
+                    List<TokenBase> tokenBaseLocalVars = new List<TokenBase>();
+                    httpRequestMessageLocalVar.RequestUri = uriBuilderLocalVar.Uri;
+
+                    BearerToken bearerTokenLocalVar1 = await BearerTokenProvider.GetAsync(cancellation: cancellationToken).ConfigureAwait(false);
+
+                    tokenBaseLocalVars.Add(bearerTokenLocalVar1);
+
+                    bearerTokenLocalVar1.UseInHeader(httpRequestMessageLocalVar, "");
+
+                    string[] acceptLocalVars = new string[] {
+                        "application/json"
+                    };
+
+                    string acceptLocalVar = ClientUtils.SelectHeaderAccept(acceptLocalVars);
+
+                    if (acceptLocalVar != null)
+                        httpRequestMessageLocalVar.Headers.Accept.Add(new MediaTypeWithQualityHeaderValue(acceptLocalVar));
+                    httpRequestMessageLocalVar.Method = new HttpMethod("GET");
+
+                    DateTime requestedAtLocalVar = DateTime.UtcNow;
+
+                    using (HttpResponseMessage httpResponseMessageLocalVar = await HttpClient.SendAsync(httpRequestMessageLocalVar, cancellationToken).ConfigureAwait(false))
+                    {
+                        ILogger<GetLabelSubmissionApiResponse> apiResponseLoggerLocalVar = LoggerFactory.CreateLogger<GetLabelSubmissionApiResponse>();
+                        GetLabelSubmissionApiResponse apiResponseLocalVar;
+
+                        switch ((int)httpResponseMessageLocalVar.StatusCode)
+                        {
+                            default:
+                                {
+                                    string responseContentLocalVar = await httpResponseMessageLocalVar.Content.ReadAsStringAsync().ConfigureAwait(false);
+                                    apiResponseLocalVar = new GetLabelSubmissionApiResponse(apiResponseLoggerLocalVar, httpRequestMessageLocalVar, httpResponseMessageLocalVar, responseContentLocalVar, "/label-submissions/{source_id}", requestedAtLocalVar, _jsonSerializerOptions);
+
+                                    break;
+                                }
+                        }
+
+                        AfterGetLabelSubmissionDefaultImplementation(apiResponseLocalVar, sourceId);
+
+                        Events.ExecuteOnGetLabelSubmission(apiResponseLocalVar);
+
+                        if (apiResponseLocalVar.StatusCode == (HttpStatusCode)429)
+                            foreach (TokenBase tokenBaseLocalVar in tokenBaseLocalVars)
+                                tokenBaseLocalVar.BeginRateLimit();
+
+                        return apiResponseLocalVar;
+                    }
+                }
+            }
+            catch (Exception e)
+            {
+                OnErrorGetLabelSubmissionDefaultImplementation(e, "/label-submissions/{source_id}", uriBuilderLocalVar.Path, sourceId);
+                Events.ExecuteOnErrorGetLabelSubmission(e);
+                throw;
+            }
+        }
+
+        /// <summary>
+        /// The <see cref="GetLabelSubmissionApiResponse"/>
+        /// </summary>
+        public partial class GetLabelSubmissionApiResponse : Fingerprint.ServerSdk.Client.ApiResponse, IGetLabelSubmissionApiResponse
+        {
+            /// <summary>
+            /// The logger
+            /// </summary>
+            public ILogger<GetLabelSubmissionApiResponse> Logger { get; }
+
+            /// <summary>
+            /// The <see cref="GetLabelSubmissionApiResponse"/>
+            /// </summary>
+            /// <param name="logger"></param>
+            /// <param name="httpRequestMessage"></param>
+            /// <param name="httpResponseMessage"></param>
+            /// <param name="rawContent"></param>
+            /// <param name="path"></param>
+            /// <param name="requestedAt"></param>
+            /// <param name="jsonSerializerOptions"></param>
+            public GetLabelSubmissionApiResponse(ILogger<GetLabelSubmissionApiResponse> logger, System.Net.Http.HttpRequestMessage httpRequestMessage, System.Net.Http.HttpResponseMessage httpResponseMessage, string rawContent, string path, DateTime requestedAt, System.Text.Json.JsonSerializerOptions jsonSerializerOptions) : base(httpRequestMessage, httpResponseMessage, rawContent, path, requestedAt, jsonSerializerOptions)
+            {
+                Logger = logger;
+                OnCreated(httpRequestMessage, httpResponseMessage);
+            }
+
+            /// <summary>
+            /// The <see cref="GetLabelSubmissionApiResponse"/>
+            /// </summary>
+            /// <param name="logger"></param>
+            /// <param name="httpRequestMessage"></param>
+            /// <param name="httpResponseMessage"></param>
+            /// <param name="contentStream"></param>
+            /// <param name="path"></param>
+            /// <param name="requestedAt"></param>
+            /// <param name="jsonSerializerOptions"></param>
+            public GetLabelSubmissionApiResponse(ILogger<GetLabelSubmissionApiResponse> logger, System.Net.Http.HttpRequestMessage httpRequestMessage, System.Net.Http.HttpResponseMessage httpResponseMessage, System.IO.Stream contentStream, string path, DateTime requestedAt, System.Text.Json.JsonSerializerOptions jsonSerializerOptions) : base(httpRequestMessage, httpResponseMessage, contentStream, path, requestedAt, jsonSerializerOptions)
+            {
+                Logger = logger;
+                OnCreated(httpRequestMessage, httpResponseMessage);
+            }
+
+            partial void OnCreated(global::System.Net.Http.HttpRequestMessage httpRequestMessage, System.Net.Http.HttpResponseMessage httpResponseMessage);
+
+            /// <summary>
+            /// Returns true if the response is 200 Ok
+            /// </summary>
+            /// <returns></returns>
+            public bool IsOk => 200 == (int)StatusCode;
+
+            /// <summary>
+            /// Deserializes the response if the response is 200 Ok
+            /// </summary>
+            /// <returns></returns>
+            public Fingerprint.ServerSdk.Model.LabelSubmission Ok()
+            {
+                // This logic may be modified with the AsModel.mustache template
+                return IsOk
+                    ? System.Text.Json.JsonSerializer.Deserialize<Fingerprint.ServerSdk.Model.LabelSubmission>(RawContent, _jsonSerializerOptions)
+                    : default;
+            }
+
+            /// <summary>
+            /// Returns true if the response is 200 Ok and the deserialized response is not null
+            /// </summary>
+            /// <param name="result"></param>
+            /// <returns></returns>
+            public bool TryOk(out Fingerprint.ServerSdk.Model.LabelSubmission result)
+            {
+                result = null;
+
+                try
+                {
+                    result = Ok();
+                }
+                catch (Exception e)
+                {
+                    OnDeserializationErrorDefaultImplementation(e, (HttpStatusCode)200);
+                }
+
+                return result != null;
+            }
+
+            /// <summary>
+            /// Returns true if the response is 403 Forbidden
+            /// </summary>
+            /// <returns></returns>
+            public bool IsForbidden => 403 == (int)StatusCode;
+
+            /// <summary>
+            /// Deserializes the response if the response is 403 Forbidden
+            /// </summary>
+            /// <returns></returns>
+            public Fingerprint.ServerSdk.Model.ErrorResponse Forbidden()
+            {
+                // This logic may be modified with the AsModel.mustache template
+                return IsForbidden
+                    ? System.Text.Json.JsonSerializer.Deserialize<Fingerprint.ServerSdk.Model.ErrorResponse>(RawContent, _jsonSerializerOptions)
+                    : default;
+            }
+
+            /// <summary>
+            /// Returns true if the response is 403 Forbidden and the deserialized response is not null
+            /// </summary>
+            /// <param name="result"></param>
+            /// <returns></returns>
+            public bool TryForbidden(out Fingerprint.ServerSdk.Model.ErrorResponse result)
+            {
+                result = null;
+
+                try
+                {
+                    result = Forbidden();
+                }
+                catch (Exception e)
+                {
+                    OnDeserializationErrorDefaultImplementation(e, (HttpStatusCode)403);
+                }
+
+                return result != null;
+            }
+
+            /// <summary>
+            /// Returns true if the response is 404 NotFound
+            /// </summary>
+            /// <returns></returns>
+            public bool IsNotFound => 404 == (int)StatusCode;
+
+            /// <summary>
+            /// Deserializes the response if the response is 404 NotFound
+            /// </summary>
+            /// <returns></returns>
+            public Fingerprint.ServerSdk.Model.ErrorResponse NotFound()
+            {
+                // This logic may be modified with the AsModel.mustache template
+                return IsNotFound
+                    ? System.Text.Json.JsonSerializer.Deserialize<Fingerprint.ServerSdk.Model.ErrorResponse>(RawContent, _jsonSerializerOptions)
+                    : default;
+            }
+
+            /// <summary>
+            /// Returns true if the response is 404 NotFound and the deserialized response is not null
+            /// </summary>
+            /// <param name="result"></param>
+            /// <returns></returns>
+            public bool TryNotFound(out Fingerprint.ServerSdk.Model.ErrorResponse result)
+            {
+                result = null;
+
+                try
+                {
+                    result = NotFound();
+                }
+                catch (Exception e)
+                {
+                    OnDeserializationErrorDefaultImplementation(e, (HttpStatusCode)404);
+                }
+
+                return result != null;
+            }
+
+            /// <summary>
+            /// Returns true if the response is 429 TooManyRequests
+            /// </summary>
+            /// <returns></returns>
+            public bool IsTooManyRequests => 429 == (int)StatusCode;
+
+            /// <summary>
+            /// Deserializes the response if the response is 429 TooManyRequests
+            /// </summary>
+            /// <returns></returns>
+            public Fingerprint.ServerSdk.Model.ErrorResponse TooManyRequests()
+            {
+                // This logic may be modified with the AsModel.mustache template
+                return IsTooManyRequests
+                    ? System.Text.Json.JsonSerializer.Deserialize<Fingerprint.ServerSdk.Model.ErrorResponse>(RawContent, _jsonSerializerOptions)
+                    : default;
+            }
+
+            /// <summary>
+            /// Returns true if the response is 429 TooManyRequests and the deserialized response is not null
+            /// </summary>
+            /// <param name="result"></param>
+            /// <returns></returns>
+            public bool TryTooManyRequests(out Fingerprint.ServerSdk.Model.ErrorResponse result)
+            {
+                result = null;
+
+                try
+                {
+                    result = TooManyRequests();
+                }
+                catch (Exception e)
+                {
+                    OnDeserializationErrorDefaultImplementation(e, (HttpStatusCode)429);
+                }
+
+                return result != null;
+            }
+
+            /// <summary>
+            /// Returns true if the response is 500 InternalServerError
+            /// </summary>
+            /// <returns></returns>
+            public bool IsInternalServerError => 500 == (int)StatusCode;
+
+            /// <summary>
+            /// Deserializes the response if the response is 500 InternalServerError
+            /// </summary>
+            /// <returns></returns>
+            public Fingerprint.ServerSdk.Model.ErrorResponse InternalServerError()
+            {
+                // This logic may be modified with the AsModel.mustache template
+                return IsInternalServerError
+                    ? System.Text.Json.JsonSerializer.Deserialize<Fingerprint.ServerSdk.Model.ErrorResponse>(RawContent, _jsonSerializerOptions)
+                    : default;
+            }
+
+            /// <summary>
+            /// Returns true if the response is 500 InternalServerError and the deserialized response is not null
+            /// </summary>
+            /// <param name="result"></param>
+            /// <returns></returns>
+            public bool TryInternalServerError(out Fingerprint.ServerSdk.Model.ErrorResponse result)
+            {
+                result = null;
+
+                try
+                {
+                    result = InternalServerError();
+                }
+                catch (Exception e)
+                {
+                    OnDeserializationErrorDefaultImplementation(e, (HttpStatusCode)500);
+                }
+
+                return result != null;
+            }
+
+            private void OnDeserializationErrorDefaultImplementation(Exception exception, HttpStatusCode httpStatusCode)
+            {
+                bool suppressDefaultLog = false;
+                OnDeserializationError(ref suppressDefaultLog, exception, httpStatusCode);
+                if (!suppressDefaultLog)
+                    Logger.LogError(exception, "An error occurred while deserializing the {code} response.", httpStatusCode);
+            }
+
+            partial void OnDeserializationError(ref bool suppressDefaultLog, Exception exception, HttpStatusCode httpStatusCode);
+        }
+
+        partial void FormatListLabelSubmissions(Option<List<LabelSubmissionStatus>> status, ref Option<int> limit, ref Option<string> paginationKey);
+
+        /// <summary>
+        /// Validates the request parameters
+        /// </summary>
+        /// <param name="status"></param>
+        /// <param name="paginationKey"></param>
+        /// <returns></returns>
+        private void ValidateListLabelSubmissions(Option<List<LabelSubmissionStatus>> status, Option<string> paginationKey)
+        {
+            if (status.IsSet && status.Value == null)
+                throw new ArgumentNullException(nameof(status));
+
+            if (paginationKey.IsSet && paginationKey.Value == null)
+                throw new ArgumentNullException(nameof(paginationKey));
+        }
+
+        /// <summary>
+        /// Processes the server response
+        /// </summary>
+        /// <param name="apiResponseLocalVar"></param>
+        /// <param name="status"></param>
+        /// <param name="limit"></param>
+        /// <param name="paginationKey"></param>
+        private void AfterListLabelSubmissionsDefaultImplementation(IListLabelSubmissionsApiResponse apiResponseLocalVar, Option<List<LabelSubmissionStatus>> status, Option<int> limit, Option<string> paginationKey)
+        {
+            bool suppressDefaultLog = false;
+            AfterListLabelSubmissions(ref suppressDefaultLog, apiResponseLocalVar, status, limit, paginationKey);
+            if (!suppressDefaultLog)
+                Logger.LogInformation("{0,-9} | {1} | {2}", (apiResponseLocalVar.DownloadedAt - apiResponseLocalVar.RequestedAt).TotalSeconds, apiResponseLocalVar.StatusCode, apiResponseLocalVar.Path);
+        }
+
+        /// <summary>
+        /// Processes the server response
+        /// </summary>
+        /// <param name="suppressDefaultLog"></param>
+        /// <param name="apiResponseLocalVar"></param>
+        /// <param name="status"></param>
+        /// <param name="limit"></param>
+        /// <param name="paginationKey"></param>
+        partial void AfterListLabelSubmissions(ref bool suppressDefaultLog, IListLabelSubmissionsApiResponse apiResponseLocalVar, Option<List<LabelSubmissionStatus>> status, Option<int> limit, Option<string> paginationKey);
+
+        /// <summary>
+        /// Logs exceptions that occur while retrieving the server response
+        /// </summary>
+        /// <param name="exceptionLocalVar"></param>
+        /// <param name="pathFormatLocalVar"></param>
+        /// <param name="pathLocalVar"></param>
+        /// <param name="status"></param>
+        /// <param name="limit"></param>
+        /// <param name="paginationKey"></param>
+        private void OnErrorListLabelSubmissionsDefaultImplementation(Exception exceptionLocalVar, string pathFormatLocalVar, string pathLocalVar, Option<List<LabelSubmissionStatus>> status, Option<int> limit, Option<string> paginationKey)
+        {
+            bool suppressDefaultLogLocalVar = false;
+            OnErrorListLabelSubmissions(ref suppressDefaultLogLocalVar, exceptionLocalVar, pathFormatLocalVar, pathLocalVar, status, limit, paginationKey);
+            if (!suppressDefaultLogLocalVar)
+                Logger.LogError(exceptionLocalVar, "An error occurred while sending the request to the server.");
+        }
+
+        /// <summary>
+        /// A partial method that gives developers a way to provide customized exception handling
+        /// </summary>
+        /// <param name="suppressDefaultLogLocalVar"></param>
+        /// <param name="exceptionLocalVar"></param>
+        /// <param name="pathFormatLocalVar"></param>
+        /// <param name="pathLocalVar"></param>
+        /// <param name="status"></param>
+        /// <param name="limit"></param>
+        /// <param name="paginationKey"></param>
+        partial void OnErrorListLabelSubmissions(ref bool suppressDefaultLogLocalVar, Exception exceptionLocalVar, string pathFormatLocalVar, string pathLocalVar, Option<List<LabelSubmissionStatus>> status, Option<int> limit, Option<string> paginationKey);
+
+        /// <summary>
+        /// List label submissions Retrieves a collection of async label submissions, made through `POST /labels/bulk`, `POST /labels/upload` or the Dashboard. Submissions made through `POST /labels` are processed synchronously and aren't listed. Submission details are retained for 30 days.  The list omits `errors`, and omits the totals for submissions that are still `queued` or `running`. Get a single submission by `source_id` for its in-progress totals and errors. 
+        /// </summary>
+        /// <param name="status">Only include submissions with one of these statuses. Omit to include every status.  Multiple statuses can be provided using the repeated keys syntax. For example, `status=queued&status=running` will match submissions that are `queued` or `running`, and `status=completed&status=failed` the ones that have finished. Other notations like comma-separated or bracket notation are not supported.  (optional)</param>
+        /// <param name="limit">The maximum number of results returned. Defaults to 10, and must be no more than 100. (optional)</param>
+        /// <param name="paginationKey">The opaque pagination key from a previous response, to get the next page of results.  (optional)</param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns><see cref="Task"/>&lt;<see cref="IListLabelSubmissionsApiResponse"/>&gt;</returns>
+        public async Task<IListLabelSubmissionsApiResponse> ListLabelSubmissionsOrDefaultAsync(Option<List<LabelSubmissionStatus>> status = default, Option<int> limit = default, Option<string> paginationKey = default, System.Threading.CancellationToken cancellationToken = default)
+        {
+            try
+            {
+                return await ListLabelSubmissionsAsync(status, limit, paginationKey, cancellationToken).ConfigureAwait(false);
+            }
+            catch (Exception)
+            {
+                return null;
+            }
+        }
+
+        /// <summary>
+        /// List label submissions
+        /// </summary>
+        /// <remarks>
+        /// Retrieves a collection of async label submissions, made through `POST /labels/bulk`, `POST /labels/upload` or the Dashboard. Submissions made through `POST /labels` are processed synchronously and aren't listed. Submission details are retained for 30 days.  The list omits `errors`, and omits the totals for submissions that are still `queued` or `running`. Get a single submission by `source_id` for its in-progress totals and errors. 
+        /// </remarks>
+        /// <exception cref="ApiException">Thrown when fails to make API call</exception>
+        /// <param name="status">Only include submissions with one of these statuses. Omit to include every status.  Multiple statuses can be provided using the repeated keys syntax. For example, `status=queued&status=running` will match submissions that are `queued` or `running`, and `status=completed&status=failed` the ones that have finished. Other notations like comma-separated or bracket notation are not supported.  (optional)</param>
+        /// <param name="limit">The maximum number of results returned. Defaults to 10, and must be no more than 100. (optional)</param>
+        /// <param name="paginationKey">The opaque pagination key from a previous response, to get the next page of results.  (optional)</param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns><see cref="Task"/>&lt;<see cref="IListLabelSubmissionsApiResponse"/>&gt;</returns>
+        public async Task<IListLabelSubmissionsApiResponse> ListLabelSubmissionsAsync(Option<List<LabelSubmissionStatus>> status = default, Option<int> limit = default, Option<string> paginationKey = default, System.Threading.CancellationToken cancellationToken = default)
+        {
+            UriBuilder uriBuilderLocalVar = new UriBuilder();
+
+            try
+            {
+                ValidateListLabelSubmissions(status, paginationKey);
+
+                FormatListLabelSubmissions(status, ref limit, ref paginationKey);
+
+                using (HttpRequestMessage httpRequestMessageLocalVar = new HttpRequestMessage())
+                {
+                    uriBuilderLocalVar.Host = HttpClient.BaseAddress.Host;
+                    uriBuilderLocalVar.Port = HttpClient.BaseAddress.Port;
+                    uriBuilderLocalVar.Scheme = HttpClient.BaseAddress.Scheme;
+                    uriBuilderLocalVar.Path = HttpClient.BaseAddress.AbsolutePath == "/"
+                        ? "/label-submissions"
+                        : string.Concat(HttpClient.BaseAddress.AbsolutePath, "/label-submissions");
+
+                    System.Collections.Specialized.NameValueCollection parseQueryStringLocalVar = System.Web.HttpUtility.ParseQueryString(string.Empty);
+                    parseQueryStringLocalVar["ii"] = $"fingerprint-pro-server-api-dotnet-sdk/{ClientUtils.ClientVersion}";
+
+                    if (status.IsSet)
+                    {
+                        foreach (var item in status.Value)
+                        {
+                            parseQueryStringLocalVar.Add("status", ClientUtils.ParameterToString(item));
+                        }
+                    }
+
+                    if (limit.IsSet)
+                        parseQueryStringLocalVar["limit"] = ClientUtils.ParameterToString(limit.Value);
+
+                    if (paginationKey.IsSet)
+                        parseQueryStringLocalVar["pagination_key"] = ClientUtils.ParameterToString(paginationKey.Value);
+
+                    uriBuilderLocalVar.Query = parseQueryStringLocalVar.ToString();
+                    List<TokenBase> tokenBaseLocalVars = new List<TokenBase>();
+                    httpRequestMessageLocalVar.RequestUri = uriBuilderLocalVar.Uri;
+
+                    BearerToken bearerTokenLocalVar1 = await BearerTokenProvider.GetAsync(cancellation: cancellationToken).ConfigureAwait(false);
+
+                    tokenBaseLocalVars.Add(bearerTokenLocalVar1);
+
+                    bearerTokenLocalVar1.UseInHeader(httpRequestMessageLocalVar, "");
+
+                    string[] acceptLocalVars = new string[] {
+                        "application/json"
+                    };
+
+                    string acceptLocalVar = ClientUtils.SelectHeaderAccept(acceptLocalVars);
+
+                    if (acceptLocalVar != null)
+                        httpRequestMessageLocalVar.Headers.Accept.Add(new MediaTypeWithQualityHeaderValue(acceptLocalVar));
+                    httpRequestMessageLocalVar.Method = new HttpMethod("GET");
+
+                    DateTime requestedAtLocalVar = DateTime.UtcNow;
+
+                    using (HttpResponseMessage httpResponseMessageLocalVar = await HttpClient.SendAsync(httpRequestMessageLocalVar, cancellationToken).ConfigureAwait(false))
+                    {
+                        ILogger<ListLabelSubmissionsApiResponse> apiResponseLoggerLocalVar = LoggerFactory.CreateLogger<ListLabelSubmissionsApiResponse>();
+                        ListLabelSubmissionsApiResponse apiResponseLocalVar;
+
+                        switch ((int)httpResponseMessageLocalVar.StatusCode)
+                        {
+                            default:
+                                {
+                                    string responseContentLocalVar = await httpResponseMessageLocalVar.Content.ReadAsStringAsync().ConfigureAwait(false);
+                                    apiResponseLocalVar = new ListLabelSubmissionsApiResponse(apiResponseLoggerLocalVar, httpRequestMessageLocalVar, httpResponseMessageLocalVar, responseContentLocalVar, "/label-submissions", requestedAtLocalVar, _jsonSerializerOptions);
+
+                                    break;
+                                }
+                        }
+
+                        AfterListLabelSubmissionsDefaultImplementation(apiResponseLocalVar, status, limit, paginationKey);
+
+                        Events.ExecuteOnListLabelSubmissions(apiResponseLocalVar);
+
+                        if (apiResponseLocalVar.StatusCode == (HttpStatusCode)429)
+                            foreach (TokenBase tokenBaseLocalVar in tokenBaseLocalVars)
+                                tokenBaseLocalVar.BeginRateLimit();
+
+                        return apiResponseLocalVar;
+                    }
+                }
+            }
+            catch (Exception e)
+            {
+                OnErrorListLabelSubmissionsDefaultImplementation(e, "/label-submissions", uriBuilderLocalVar.Path, status, limit, paginationKey);
+                Events.ExecuteOnErrorListLabelSubmissions(e);
+                throw;
+            }
+        }
+
+        /// <summary>
+        /// The <see cref="ListLabelSubmissionsApiResponse"/>
+        /// </summary>
+        public partial class ListLabelSubmissionsApiResponse : Fingerprint.ServerSdk.Client.ApiResponse, IListLabelSubmissionsApiResponse
+        {
+            /// <summary>
+            /// The logger
+            /// </summary>
+            public ILogger<ListLabelSubmissionsApiResponse> Logger { get; }
+
+            /// <summary>
+            /// The <see cref="ListLabelSubmissionsApiResponse"/>
+            /// </summary>
+            /// <param name="logger"></param>
+            /// <param name="httpRequestMessage"></param>
+            /// <param name="httpResponseMessage"></param>
+            /// <param name="rawContent"></param>
+            /// <param name="path"></param>
+            /// <param name="requestedAt"></param>
+            /// <param name="jsonSerializerOptions"></param>
+            public ListLabelSubmissionsApiResponse(ILogger<ListLabelSubmissionsApiResponse> logger, System.Net.Http.HttpRequestMessage httpRequestMessage, System.Net.Http.HttpResponseMessage httpResponseMessage, string rawContent, string path, DateTime requestedAt, System.Text.Json.JsonSerializerOptions jsonSerializerOptions) : base(httpRequestMessage, httpResponseMessage, rawContent, path, requestedAt, jsonSerializerOptions)
+            {
+                Logger = logger;
+                OnCreated(httpRequestMessage, httpResponseMessage);
+            }
+
+            /// <summary>
+            /// The <see cref="ListLabelSubmissionsApiResponse"/>
+            /// </summary>
+            /// <param name="logger"></param>
+            /// <param name="httpRequestMessage"></param>
+            /// <param name="httpResponseMessage"></param>
+            /// <param name="contentStream"></param>
+            /// <param name="path"></param>
+            /// <param name="requestedAt"></param>
+            /// <param name="jsonSerializerOptions"></param>
+            public ListLabelSubmissionsApiResponse(ILogger<ListLabelSubmissionsApiResponse> logger, System.Net.Http.HttpRequestMessage httpRequestMessage, System.Net.Http.HttpResponseMessage httpResponseMessage, System.IO.Stream contentStream, string path, DateTime requestedAt, System.Text.Json.JsonSerializerOptions jsonSerializerOptions) : base(httpRequestMessage, httpResponseMessage, contentStream, path, requestedAt, jsonSerializerOptions)
+            {
+                Logger = logger;
+                OnCreated(httpRequestMessage, httpResponseMessage);
+            }
+
+            partial void OnCreated(global::System.Net.Http.HttpRequestMessage httpRequestMessage, System.Net.Http.HttpResponseMessage httpResponseMessage);
+
+            /// <summary>
+            /// Returns true if the response is 200 Ok
+            /// </summary>
+            /// <returns></returns>
+            public bool IsOk => 200 == (int)StatusCode;
+
+            /// <summary>
+            /// Deserializes the response if the response is 200 Ok
+            /// </summary>
+            /// <returns></returns>
+            public Fingerprint.ServerSdk.Model.LabelSubmissionSearch Ok()
+            {
+                // This logic may be modified with the AsModel.mustache template
+                return IsOk
+                    ? System.Text.Json.JsonSerializer.Deserialize<Fingerprint.ServerSdk.Model.LabelSubmissionSearch>(RawContent, _jsonSerializerOptions)
+                    : default;
+            }
+
+            /// <summary>
+            /// Returns true if the response is 200 Ok and the deserialized response is not null
+            /// </summary>
+            /// <param name="result"></param>
+            /// <returns></returns>
+            public bool TryOk(out Fingerprint.ServerSdk.Model.LabelSubmissionSearch result)
+            {
+                result = null;
+
+                try
+                {
+                    result = Ok();
+                }
+                catch (Exception e)
+                {
+                    OnDeserializationErrorDefaultImplementation(e, (HttpStatusCode)200);
+                }
+
+                return result != null;
+            }
+
+            /// <summary>
+            /// Returns true if the response is 400 BadRequest
+            /// </summary>
+            /// <returns></returns>
+            public bool IsBadRequest => 400 == (int)StatusCode;
+
+            /// <summary>
+            /// Deserializes the response if the response is 400 BadRequest
+            /// </summary>
+            /// <returns></returns>
+            public Fingerprint.ServerSdk.Model.ErrorResponse BadRequest()
+            {
+                // This logic may be modified with the AsModel.mustache template
+                return IsBadRequest
+                    ? System.Text.Json.JsonSerializer.Deserialize<Fingerprint.ServerSdk.Model.ErrorResponse>(RawContent, _jsonSerializerOptions)
+                    : default;
+            }
+
+            /// <summary>
+            /// Returns true if the response is 400 BadRequest and the deserialized response is not null
+            /// </summary>
+            /// <param name="result"></param>
+            /// <returns></returns>
+            public bool TryBadRequest(out Fingerprint.ServerSdk.Model.ErrorResponse result)
+            {
+                result = null;
+
+                try
+                {
+                    result = BadRequest();
+                }
+                catch (Exception e)
+                {
+                    OnDeserializationErrorDefaultImplementation(e, (HttpStatusCode)400);
+                }
+
+                return result != null;
+            }
+
+            /// <summary>
+            /// Returns true if the response is 403 Forbidden
+            /// </summary>
+            /// <returns></returns>
+            public bool IsForbidden => 403 == (int)StatusCode;
+
+            /// <summary>
+            /// Deserializes the response if the response is 403 Forbidden
+            /// </summary>
+            /// <returns></returns>
+            public Fingerprint.ServerSdk.Model.ErrorResponse Forbidden()
+            {
+                // This logic may be modified with the AsModel.mustache template
+                return IsForbidden
+                    ? System.Text.Json.JsonSerializer.Deserialize<Fingerprint.ServerSdk.Model.ErrorResponse>(RawContent, _jsonSerializerOptions)
+                    : default;
+            }
+
+            /// <summary>
+            /// Returns true if the response is 403 Forbidden and the deserialized response is not null
+            /// </summary>
+            /// <param name="result"></param>
+            /// <returns></returns>
+            public bool TryForbidden(out Fingerprint.ServerSdk.Model.ErrorResponse result)
+            {
+                result = null;
+
+                try
+                {
+                    result = Forbidden();
+                }
+                catch (Exception e)
+                {
+                    OnDeserializationErrorDefaultImplementation(e, (HttpStatusCode)403);
+                }
+
+                return result != null;
+            }
+
+            /// <summary>
+            /// Returns true if the response is 429 TooManyRequests
+            /// </summary>
+            /// <returns></returns>
+            public bool IsTooManyRequests => 429 == (int)StatusCode;
+
+            /// <summary>
+            /// Deserializes the response if the response is 429 TooManyRequests
+            /// </summary>
+            /// <returns></returns>
+            public Fingerprint.ServerSdk.Model.ErrorResponse TooManyRequests()
+            {
+                // This logic may be modified with the AsModel.mustache template
+                return IsTooManyRequests
+                    ? System.Text.Json.JsonSerializer.Deserialize<Fingerprint.ServerSdk.Model.ErrorResponse>(RawContent, _jsonSerializerOptions)
+                    : default;
+            }
+
+            /// <summary>
+            /// Returns true if the response is 429 TooManyRequests and the deserialized response is not null
+            /// </summary>
+            /// <param name="result"></param>
+            /// <returns></returns>
+            public bool TryTooManyRequests(out Fingerprint.ServerSdk.Model.ErrorResponse result)
+            {
+                result = null;
+
+                try
+                {
+                    result = TooManyRequests();
+                }
+                catch (Exception e)
+                {
+                    OnDeserializationErrorDefaultImplementation(e, (HttpStatusCode)429);
+                }
+
+                return result != null;
+            }
+
+            /// <summary>
+            /// Returns true if the response is 500 InternalServerError
+            /// </summary>
+            /// <returns></returns>
+            public bool IsInternalServerError => 500 == (int)StatusCode;
+
+            /// <summary>
+            /// Deserializes the response if the response is 500 InternalServerError
+            /// </summary>
+            /// <returns></returns>
+            public Fingerprint.ServerSdk.Model.ErrorResponse InternalServerError()
+            {
+                // This logic may be modified with the AsModel.mustache template
+                return IsInternalServerError
+                    ? System.Text.Json.JsonSerializer.Deserialize<Fingerprint.ServerSdk.Model.ErrorResponse>(RawContent, _jsonSerializerOptions)
+                    : default;
+            }
+
+            /// <summary>
+            /// Returns true if the response is 500 InternalServerError and the deserialized response is not null
+            /// </summary>
+            /// <param name="result"></param>
+            /// <returns></returns>
+            public bool TryInternalServerError(out Fingerprint.ServerSdk.Model.ErrorResponse result)
+            {
+                result = null;
+
+                try
+                {
+                    result = InternalServerError();
+                }
+                catch (Exception e)
+                {
+                    OnDeserializationErrorDefaultImplementation(e, (HttpStatusCode)500);
                 }
 
                 return result != null;
@@ -3420,6 +4721,1530 @@ namespace Fingerprint.ServerSdk.Api
             partial void OnDeserializationError(ref bool suppressDefaultLog, Exception exception, HttpStatusCode httpStatusCode);
         }
 
+        partial void FormatStartFraudLabelsUpload(LabelSubmissionUploadRequest labelSubmissionUploadRequest);
+
+        /// <summary>
+        /// Validates the request parameters
+        /// </summary>
+        /// <param name="labelSubmissionUploadRequest"></param>
+        /// <returns></returns>
+        private void ValidateStartFraudLabelsUpload(LabelSubmissionUploadRequest labelSubmissionUploadRequest)
+        {
+            if (labelSubmissionUploadRequest == null)
+                throw new ArgumentNullException(nameof(labelSubmissionUploadRequest));
+        }
+
+        /// <summary>
+        /// Processes the server response
+        /// </summary>
+        /// <param name="apiResponseLocalVar"></param>
+        /// <param name="labelSubmissionUploadRequest"></param>
+        private void AfterStartFraudLabelsUploadDefaultImplementation(IStartFraudLabelsUploadApiResponse apiResponseLocalVar, LabelSubmissionUploadRequest labelSubmissionUploadRequest)
+        {
+            bool suppressDefaultLog = false;
+            AfterStartFraudLabelsUpload(ref suppressDefaultLog, apiResponseLocalVar, labelSubmissionUploadRequest);
+            if (!suppressDefaultLog)
+                Logger.LogInformation("{0,-9} | {1} | {2}", (apiResponseLocalVar.DownloadedAt - apiResponseLocalVar.RequestedAt).TotalSeconds, apiResponseLocalVar.StatusCode, apiResponseLocalVar.Path);
+        }
+
+        /// <summary>
+        /// Processes the server response
+        /// </summary>
+        /// <param name="suppressDefaultLog"></param>
+        /// <param name="apiResponseLocalVar"></param>
+        /// <param name="labelSubmissionUploadRequest"></param>
+        partial void AfterStartFraudLabelsUpload(ref bool suppressDefaultLog, IStartFraudLabelsUploadApiResponse apiResponseLocalVar, LabelSubmissionUploadRequest labelSubmissionUploadRequest);
+
+        /// <summary>
+        /// Logs exceptions that occur while retrieving the server response
+        /// </summary>
+        /// <param name="exceptionLocalVar"></param>
+        /// <param name="pathFormatLocalVar"></param>
+        /// <param name="pathLocalVar"></param>
+        /// <param name="labelSubmissionUploadRequest"></param>
+        private void OnErrorStartFraudLabelsUploadDefaultImplementation(Exception exceptionLocalVar, string pathFormatLocalVar, string pathLocalVar, LabelSubmissionUploadRequest labelSubmissionUploadRequest)
+        {
+            bool suppressDefaultLogLocalVar = false;
+            OnErrorStartFraudLabelsUpload(ref suppressDefaultLogLocalVar, exceptionLocalVar, pathFormatLocalVar, pathLocalVar, labelSubmissionUploadRequest);
+            if (!suppressDefaultLogLocalVar)
+                Logger.LogError(exceptionLocalVar, "An error occurred while sending the request to the server.");
+        }
+
+        /// <summary>
+        /// A partial method that gives developers a way to provide customized exception handling
+        /// </summary>
+        /// <param name="suppressDefaultLogLocalVar"></param>
+        /// <param name="exceptionLocalVar"></param>
+        /// <param name="pathFormatLocalVar"></param>
+        /// <param name="pathLocalVar"></param>
+        /// <param name="labelSubmissionUploadRequest"></param>
+        partial void OnErrorStartFraudLabelsUpload(ref bool suppressDefaultLogLocalVar, Exception exceptionLocalVar, string pathFormatLocalVar, string pathLocalVar, LabelSubmissionUploadRequest labelSubmissionUploadRequest);
+
+        /// <summary>
+        /// Start a Fraud Labels upload Starts an asynchronous upload of Fraud Labels from a CSV file. The response contains an S3 presigned URL and the HTTP headers to send with it. Upload the file with a `PUT` request to `upload_url`, including every header in `upload_headers`. The URL is valid for 30 minutes and accepts exactly one file.  After the upload, the file is processed asynchronously. Track its progress and results with `GET /label-submissions/{source_id}`, using the `source_id` from this response.  The CSV file must be: - UTF-8 encoded and comma-separated, up to 100 MB. A larger file is deleted without being parsed, and the   submission fails with `file_too_large`. - At most 2,000,000 data rows, not counting the header. Rows beyond the limit are discarded and reported with   `too_many_rows`. - A header row whose first column is exactly `event_id`, followed by one or more label columns. Each label column   header is a label slug, for example `payment_fraud`. One of the label columns must be `non_fraud`, the confirmed   non-fraud label; a file without it fails with `invalid_header`. A label column can appear only once. - One row per event. Each label cell must be `1`, `true` or `yes` to apply the label, or `0`, `false` or `no` to   remove it, in any case. Empty cells are not allowed, and every row must set `non_fraud`.  Events can be up to 180 days old. Rows with problems are skipped and counted in `total_unprocessable`; the rest of the file is still processed. 
+        /// </summary>
+        /// <param name="labelSubmissionUploadRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns><see cref="Task"/>&lt;<see cref="IStartFraudLabelsUploadApiResponse"/>&gt;</returns>
+        public async Task<IStartFraudLabelsUploadApiResponse> StartFraudLabelsUploadOrDefaultAsync(LabelSubmissionUploadRequest labelSubmissionUploadRequest, System.Threading.CancellationToken cancellationToken = default)
+        {
+            try
+            {
+                return await StartFraudLabelsUploadAsync(labelSubmissionUploadRequest, cancellationToken).ConfigureAwait(false);
+            }
+            catch (Exception)
+            {
+                return null;
+            }
+        }
+
+        /// <summary>
+        /// Start a Fraud Labels upload
+        /// </summary>
+        /// <remarks>
+        /// Starts an asynchronous upload of Fraud Labels from a CSV file. The response contains an S3 presigned URL and the HTTP headers to send with it. Upload the file with a `PUT` request to `upload_url`, including every header in `upload_headers`. The URL is valid for 30 minutes and accepts exactly one file.  After the upload, the file is processed asynchronously. Track its progress and results with `GET /label-submissions/{source_id}`, using the `source_id` from this response.  The CSV file must be: - UTF-8 encoded and comma-separated, up to 100 MB. A larger file is deleted without being parsed, and the   submission fails with `file_too_large`. - At most 2,000,000 data rows, not counting the header. Rows beyond the limit are discarded and reported with   `too_many_rows`. - A header row whose first column is exactly `event_id`, followed by one or more label columns. Each label column   header is a label slug, for example `payment_fraud`. One of the label columns must be `non_fraud`, the confirmed   non-fraud label; a file without it fails with `invalid_header`. A label column can appear only once. - One row per event. Each label cell must be `1`, `true` or `yes` to apply the label, or `0`, `false` or `no` to   remove it, in any case. Empty cells are not allowed, and every row must set `non_fraud`.  Events can be up to 180 days old. Rows with problems are skipped and counted in `total_unprocessable`; the rest of the file is still processed. 
+        /// </remarks>
+        /// <exception cref="ApiException">Thrown when fails to make API call</exception>
+        /// <param name="labelSubmissionUploadRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns><see cref="Task"/>&lt;<see cref="IStartFraudLabelsUploadApiResponse"/>&gt;</returns>
+        public async Task<IStartFraudLabelsUploadApiResponse> StartFraudLabelsUploadAsync(LabelSubmissionUploadRequest labelSubmissionUploadRequest, System.Threading.CancellationToken cancellationToken = default)
+        {
+            UriBuilder uriBuilderLocalVar = new UriBuilder();
+
+            try
+            {
+                ValidateStartFraudLabelsUpload(labelSubmissionUploadRequest);
+
+                FormatStartFraudLabelsUpload(labelSubmissionUploadRequest);
+
+                using (HttpRequestMessage httpRequestMessageLocalVar = new HttpRequestMessage())
+                {
+                    uriBuilderLocalVar.Host = HttpClient.BaseAddress.Host;
+                    uriBuilderLocalVar.Port = HttpClient.BaseAddress.Port;
+                    uriBuilderLocalVar.Scheme = HttpClient.BaseAddress.Scheme;
+                    uriBuilderLocalVar.Path = HttpClient.BaseAddress.AbsolutePath == "/"
+                        ? "/labels/upload"
+                        : string.Concat(HttpClient.BaseAddress.AbsolutePath, "/labels/upload");
+
+                    System.Collections.Specialized.NameValueCollection parseQueryStringLocalVar = System.Web.HttpUtility.ParseQueryString(string.Empty);
+                    parseQueryStringLocalVar["ii"] = $"fingerprint-pro-server-api-dotnet-sdk/{ClientUtils.ClientVersion}";
+
+                    uriBuilderLocalVar.Query = parseQueryStringLocalVar.ToString();
+                    httpRequestMessageLocalVar.Content = (labelSubmissionUploadRequest as object) is System.IO.Stream stream
+                        ? httpRequestMessageLocalVar.Content = new StreamContent(stream)
+                        : httpRequestMessageLocalVar.Content = new StringContent(JsonSerializer.Serialize(labelSubmissionUploadRequest, _jsonSerializerOptions));
+
+                    List<TokenBase> tokenBaseLocalVars = new List<TokenBase>();
+                    httpRequestMessageLocalVar.RequestUri = uriBuilderLocalVar.Uri;
+
+                    BearerToken bearerTokenLocalVar1 = await BearerTokenProvider.GetAsync(cancellation: cancellationToken).ConfigureAwait(false);
+
+                    tokenBaseLocalVars.Add(bearerTokenLocalVar1);
+
+                    bearerTokenLocalVar1.UseInHeader(httpRequestMessageLocalVar, "");
+
+                    string[] contentTypes = new string[] {
+                        "application/json"
+                    };
+
+                    string contentTypeLocalVar = ClientUtils.SelectHeaderContentType(contentTypes);
+
+                    if (contentTypeLocalVar != null && httpRequestMessageLocalVar.Content != null)
+                        httpRequestMessageLocalVar.Content.Headers.ContentType = new MediaTypeHeaderValue(contentTypeLocalVar);
+
+                    string[] acceptLocalVars = new string[] {
+                        "application/json"
+                    };
+
+                    string acceptLocalVar = ClientUtils.SelectHeaderAccept(acceptLocalVars);
+
+                    if (acceptLocalVar != null)
+                        httpRequestMessageLocalVar.Headers.Accept.Add(new MediaTypeWithQualityHeaderValue(acceptLocalVar));
+                    httpRequestMessageLocalVar.Method = new HttpMethod("POST");
+
+                    DateTime requestedAtLocalVar = DateTime.UtcNow;
+
+                    using (HttpResponseMessage httpResponseMessageLocalVar = await HttpClient.SendAsync(httpRequestMessageLocalVar, cancellationToken).ConfigureAwait(false))
+                    {
+                        ILogger<StartFraudLabelsUploadApiResponse> apiResponseLoggerLocalVar = LoggerFactory.CreateLogger<StartFraudLabelsUploadApiResponse>();
+                        StartFraudLabelsUploadApiResponse apiResponseLocalVar;
+
+                        switch ((int)httpResponseMessageLocalVar.StatusCode)
+                        {
+                            default:
+                                {
+                                    string responseContentLocalVar = await httpResponseMessageLocalVar.Content.ReadAsStringAsync().ConfigureAwait(false);
+                                    apiResponseLocalVar = new StartFraudLabelsUploadApiResponse(apiResponseLoggerLocalVar, httpRequestMessageLocalVar, httpResponseMessageLocalVar, responseContentLocalVar, "/labels/upload", requestedAtLocalVar, _jsonSerializerOptions);
+
+                                    break;
+                                }
+                        }
+
+                        AfterStartFraudLabelsUploadDefaultImplementation(apiResponseLocalVar, labelSubmissionUploadRequest);
+
+                        Events.ExecuteOnStartFraudLabelsUpload(apiResponseLocalVar);
+
+                        if (apiResponseLocalVar.StatusCode == (HttpStatusCode)429)
+                            foreach (TokenBase tokenBaseLocalVar in tokenBaseLocalVars)
+                                tokenBaseLocalVar.BeginRateLimit();
+
+                        return apiResponseLocalVar;
+                    }
+                }
+            }
+            catch (Exception e)
+            {
+                OnErrorStartFraudLabelsUploadDefaultImplementation(e, "/labels/upload", uriBuilderLocalVar.Path, labelSubmissionUploadRequest);
+                Events.ExecuteOnErrorStartFraudLabelsUpload(e);
+                throw;
+            }
+        }
+
+        /// <summary>
+        /// The <see cref="StartFraudLabelsUploadApiResponse"/>
+        /// </summary>
+        public partial class StartFraudLabelsUploadApiResponse : Fingerprint.ServerSdk.Client.ApiResponse, IStartFraudLabelsUploadApiResponse
+        {
+            /// <summary>
+            /// The logger
+            /// </summary>
+            public ILogger<StartFraudLabelsUploadApiResponse> Logger { get; }
+
+            /// <summary>
+            /// The <see cref="StartFraudLabelsUploadApiResponse"/>
+            /// </summary>
+            /// <param name="logger"></param>
+            /// <param name="httpRequestMessage"></param>
+            /// <param name="httpResponseMessage"></param>
+            /// <param name="rawContent"></param>
+            /// <param name="path"></param>
+            /// <param name="requestedAt"></param>
+            /// <param name="jsonSerializerOptions"></param>
+            public StartFraudLabelsUploadApiResponse(ILogger<StartFraudLabelsUploadApiResponse> logger, System.Net.Http.HttpRequestMessage httpRequestMessage, System.Net.Http.HttpResponseMessage httpResponseMessage, string rawContent, string path, DateTime requestedAt, System.Text.Json.JsonSerializerOptions jsonSerializerOptions) : base(httpRequestMessage, httpResponseMessage, rawContent, path, requestedAt, jsonSerializerOptions)
+            {
+                Logger = logger;
+                OnCreated(httpRequestMessage, httpResponseMessage);
+            }
+
+            /// <summary>
+            /// The <see cref="StartFraudLabelsUploadApiResponse"/>
+            /// </summary>
+            /// <param name="logger"></param>
+            /// <param name="httpRequestMessage"></param>
+            /// <param name="httpResponseMessage"></param>
+            /// <param name="contentStream"></param>
+            /// <param name="path"></param>
+            /// <param name="requestedAt"></param>
+            /// <param name="jsonSerializerOptions"></param>
+            public StartFraudLabelsUploadApiResponse(ILogger<StartFraudLabelsUploadApiResponse> logger, System.Net.Http.HttpRequestMessage httpRequestMessage, System.Net.Http.HttpResponseMessage httpResponseMessage, System.IO.Stream contentStream, string path, DateTime requestedAt, System.Text.Json.JsonSerializerOptions jsonSerializerOptions) : base(httpRequestMessage, httpResponseMessage, contentStream, path, requestedAt, jsonSerializerOptions)
+            {
+                Logger = logger;
+                OnCreated(httpRequestMessage, httpResponseMessage);
+            }
+
+            partial void OnCreated(global::System.Net.Http.HttpRequestMessage httpRequestMessage, System.Net.Http.HttpResponseMessage httpResponseMessage);
+
+            /// <summary>
+            /// Returns true if the response is 200 Ok
+            /// </summary>
+            /// <returns></returns>
+            public bool IsOk => 200 == (int)StatusCode;
+
+            /// <summary>
+            /// Deserializes the response if the response is 200 Ok
+            /// </summary>
+            /// <returns></returns>
+            public Fingerprint.ServerSdk.Model.LabelSubmissionUploadDestination Ok()
+            {
+                // This logic may be modified with the AsModel.mustache template
+                return IsOk
+                    ? System.Text.Json.JsonSerializer.Deserialize<Fingerprint.ServerSdk.Model.LabelSubmissionUploadDestination>(RawContent, _jsonSerializerOptions)
+                    : default;
+            }
+
+            /// <summary>
+            /// Returns true if the response is 200 Ok and the deserialized response is not null
+            /// </summary>
+            /// <param name="result"></param>
+            /// <returns></returns>
+            public bool TryOk(out Fingerprint.ServerSdk.Model.LabelSubmissionUploadDestination result)
+            {
+                result = null;
+
+                try
+                {
+                    result = Ok();
+                }
+                catch (Exception e)
+                {
+                    OnDeserializationErrorDefaultImplementation(e, (HttpStatusCode)200);
+                }
+
+                return result != null;
+            }
+
+            /// <summary>
+            /// Returns true if the response is 400 BadRequest
+            /// </summary>
+            /// <returns></returns>
+            public bool IsBadRequest => 400 == (int)StatusCode;
+
+            /// <summary>
+            /// Deserializes the response if the response is 400 BadRequest
+            /// </summary>
+            /// <returns></returns>
+            public Fingerprint.ServerSdk.Model.ErrorResponse BadRequest()
+            {
+                // This logic may be modified with the AsModel.mustache template
+                return IsBadRequest
+                    ? System.Text.Json.JsonSerializer.Deserialize<Fingerprint.ServerSdk.Model.ErrorResponse>(RawContent, _jsonSerializerOptions)
+                    : default;
+            }
+
+            /// <summary>
+            /// Returns true if the response is 400 BadRequest and the deserialized response is not null
+            /// </summary>
+            /// <param name="result"></param>
+            /// <returns></returns>
+            public bool TryBadRequest(out Fingerprint.ServerSdk.Model.ErrorResponse result)
+            {
+                result = null;
+
+                try
+                {
+                    result = BadRequest();
+                }
+                catch (Exception e)
+                {
+                    OnDeserializationErrorDefaultImplementation(e, (HttpStatusCode)400);
+                }
+
+                return result != null;
+            }
+
+            /// <summary>
+            /// Returns true if the response is 403 Forbidden
+            /// </summary>
+            /// <returns></returns>
+            public bool IsForbidden => 403 == (int)StatusCode;
+
+            /// <summary>
+            /// Deserializes the response if the response is 403 Forbidden
+            /// </summary>
+            /// <returns></returns>
+            public Fingerprint.ServerSdk.Model.ErrorResponse Forbidden()
+            {
+                // This logic may be modified with the AsModel.mustache template
+                return IsForbidden
+                    ? System.Text.Json.JsonSerializer.Deserialize<Fingerprint.ServerSdk.Model.ErrorResponse>(RawContent, _jsonSerializerOptions)
+                    : default;
+            }
+
+            /// <summary>
+            /// Returns true if the response is 403 Forbidden and the deserialized response is not null
+            /// </summary>
+            /// <param name="result"></param>
+            /// <returns></returns>
+            public bool TryForbidden(out Fingerprint.ServerSdk.Model.ErrorResponse result)
+            {
+                result = null;
+
+                try
+                {
+                    result = Forbidden();
+                }
+                catch (Exception e)
+                {
+                    OnDeserializationErrorDefaultImplementation(e, (HttpStatusCode)403);
+                }
+
+                return result != null;
+            }
+
+            /// <summary>
+            /// Returns true if the response is 413 ContentTooLarge
+            /// </summary>
+            /// <returns></returns>
+            public bool IsContentTooLarge => 413 == (int)StatusCode;
+
+            /// <summary>
+            /// Deserializes the response if the response is 413 ContentTooLarge
+            /// </summary>
+            /// <returns></returns>
+            public Fingerprint.ServerSdk.Model.ErrorResponse ContentTooLarge()
+            {
+                // This logic may be modified with the AsModel.mustache template
+                return IsContentTooLarge
+                    ? System.Text.Json.JsonSerializer.Deserialize<Fingerprint.ServerSdk.Model.ErrorResponse>(RawContent, _jsonSerializerOptions)
+                    : default;
+            }
+
+            /// <summary>
+            /// Returns true if the response is 413 ContentTooLarge and the deserialized response is not null
+            /// </summary>
+            /// <param name="result"></param>
+            /// <returns></returns>
+            public bool TryContentTooLarge(out Fingerprint.ServerSdk.Model.ErrorResponse result)
+            {
+                result = null;
+
+                try
+                {
+                    result = ContentTooLarge();
+                }
+                catch (Exception e)
+                {
+                    OnDeserializationErrorDefaultImplementation(e, (HttpStatusCode)413);
+                }
+
+                return result != null;
+            }
+
+            /// <summary>
+            /// Returns true if the response is 429 TooManyRequests
+            /// </summary>
+            /// <returns></returns>
+            public bool IsTooManyRequests => 429 == (int)StatusCode;
+
+            /// <summary>
+            /// Deserializes the response if the response is 429 TooManyRequests
+            /// </summary>
+            /// <returns></returns>
+            public Fingerprint.ServerSdk.Model.ErrorResponse TooManyRequests()
+            {
+                // This logic may be modified with the AsModel.mustache template
+                return IsTooManyRequests
+                    ? System.Text.Json.JsonSerializer.Deserialize<Fingerprint.ServerSdk.Model.ErrorResponse>(RawContent, _jsonSerializerOptions)
+                    : default;
+            }
+
+            /// <summary>
+            /// Returns true if the response is 429 TooManyRequests and the deserialized response is not null
+            /// </summary>
+            /// <param name="result"></param>
+            /// <returns></returns>
+            public bool TryTooManyRequests(out Fingerprint.ServerSdk.Model.ErrorResponse result)
+            {
+                result = null;
+
+                try
+                {
+                    result = TooManyRequests();
+                }
+                catch (Exception e)
+                {
+                    OnDeserializationErrorDefaultImplementation(e, (HttpStatusCode)429);
+                }
+
+                return result != null;
+            }
+
+            /// <summary>
+            /// Returns true if the response is 500 InternalServerError
+            /// </summary>
+            /// <returns></returns>
+            public bool IsInternalServerError => 500 == (int)StatusCode;
+
+            /// <summary>
+            /// Deserializes the response if the response is 500 InternalServerError
+            /// </summary>
+            /// <returns></returns>
+            public Fingerprint.ServerSdk.Model.ErrorResponse InternalServerError()
+            {
+                // This logic may be modified with the AsModel.mustache template
+                return IsInternalServerError
+                    ? System.Text.Json.JsonSerializer.Deserialize<Fingerprint.ServerSdk.Model.ErrorResponse>(RawContent, _jsonSerializerOptions)
+                    : default;
+            }
+
+            /// <summary>
+            /// Returns true if the response is 500 InternalServerError and the deserialized response is not null
+            /// </summary>
+            /// <param name="result"></param>
+            /// <returns></returns>
+            public bool TryInternalServerError(out Fingerprint.ServerSdk.Model.ErrorResponse result)
+            {
+                result = null;
+
+                try
+                {
+                    result = InternalServerError();
+                }
+                catch (Exception e)
+                {
+                    OnDeserializationErrorDefaultImplementation(e, (HttpStatusCode)500);
+                }
+
+                return result != null;
+            }
+
+            private void OnDeserializationErrorDefaultImplementation(Exception exception, HttpStatusCode httpStatusCode)
+            {
+                bool suppressDefaultLog = false;
+                OnDeserializationError(ref suppressDefaultLog, exception, httpStatusCode);
+                if (!suppressDefaultLog)
+                    Logger.LogError(exception, "An error occurred while deserializing the {code} response.", httpStatusCode);
+            }
+
+            partial void OnDeserializationError(ref bool suppressDefaultLog, Exception exception, HttpStatusCode httpStatusCode);
+        }
+
+        partial void FormatSubmitBulkFraudLabels(LabelSubmissionBulkRequest labelSubmissionBulkRequest);
+
+        /// <summary>
+        /// Validates the request parameters
+        /// </summary>
+        /// <param name="labelSubmissionBulkRequest"></param>
+        /// <returns></returns>
+        private void ValidateSubmitBulkFraudLabels(LabelSubmissionBulkRequest labelSubmissionBulkRequest)
+        {
+            if (labelSubmissionBulkRequest == null)
+                throw new ArgumentNullException(nameof(labelSubmissionBulkRequest));
+        }
+
+        /// <summary>
+        /// Processes the server response
+        /// </summary>
+        /// <param name="apiResponseLocalVar"></param>
+        /// <param name="labelSubmissionBulkRequest"></param>
+        private void AfterSubmitBulkFraudLabelsDefaultImplementation(ISubmitBulkFraudLabelsApiResponse apiResponseLocalVar, LabelSubmissionBulkRequest labelSubmissionBulkRequest)
+        {
+            bool suppressDefaultLog = false;
+            AfterSubmitBulkFraudLabels(ref suppressDefaultLog, apiResponseLocalVar, labelSubmissionBulkRequest);
+            if (!suppressDefaultLog)
+                Logger.LogInformation("{0,-9} | {1} | {2}", (apiResponseLocalVar.DownloadedAt - apiResponseLocalVar.RequestedAt).TotalSeconds, apiResponseLocalVar.StatusCode, apiResponseLocalVar.Path);
+        }
+
+        /// <summary>
+        /// Processes the server response
+        /// </summary>
+        /// <param name="suppressDefaultLog"></param>
+        /// <param name="apiResponseLocalVar"></param>
+        /// <param name="labelSubmissionBulkRequest"></param>
+        partial void AfterSubmitBulkFraudLabels(ref bool suppressDefaultLog, ISubmitBulkFraudLabelsApiResponse apiResponseLocalVar, LabelSubmissionBulkRequest labelSubmissionBulkRequest);
+
+        /// <summary>
+        /// Logs exceptions that occur while retrieving the server response
+        /// </summary>
+        /// <param name="exceptionLocalVar"></param>
+        /// <param name="pathFormatLocalVar"></param>
+        /// <param name="pathLocalVar"></param>
+        /// <param name="labelSubmissionBulkRequest"></param>
+        private void OnErrorSubmitBulkFraudLabelsDefaultImplementation(Exception exceptionLocalVar, string pathFormatLocalVar, string pathLocalVar, LabelSubmissionBulkRequest labelSubmissionBulkRequest)
+        {
+            bool suppressDefaultLogLocalVar = false;
+            OnErrorSubmitBulkFraudLabels(ref suppressDefaultLogLocalVar, exceptionLocalVar, pathFormatLocalVar, pathLocalVar, labelSubmissionBulkRequest);
+            if (!suppressDefaultLogLocalVar)
+                Logger.LogError(exceptionLocalVar, "An error occurred while sending the request to the server.");
+        }
+
+        /// <summary>
+        /// A partial method that gives developers a way to provide customized exception handling
+        /// </summary>
+        /// <param name="suppressDefaultLogLocalVar"></param>
+        /// <param name="exceptionLocalVar"></param>
+        /// <param name="pathFormatLocalVar"></param>
+        /// <param name="pathLocalVar"></param>
+        /// <param name="labelSubmissionBulkRequest"></param>
+        partial void OnErrorSubmitBulkFraudLabels(ref bool suppressDefaultLogLocalVar, Exception exceptionLocalVar, string pathFormatLocalVar, string pathLocalVar, LabelSubmissionBulkRequest labelSubmissionBulkRequest);
+
+        /// <summary>
+        /// Submit a batch of Fraud Labels Submits a batch of label updates. Accepts event IDs up to six months old, and a maximum of 1,000 events at a time. The submission is processed asynchronously — a `202` response indicates the submitted data passed structural and semantic validation (fields are typed correctly, required fields are present, events are not too old). A `422` with `status: rejected` means nothing in the submission was queued; see `errors`.  Track the queued submission's progress and per-event results with `GET /label-submissions/{source_id}`, using the `source_id` from the `202` response.  The six-month limit is longer than the 30 days that `POST /labels` accepts, because bulk submissions look events up asynchronously in long-term storage instead of recent event storage. To label events older than 30 days, use this endpoint or a CSV upload. 
+        /// </summary>
+        /// <param name="labelSubmissionBulkRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns><see cref="Task"/>&lt;<see cref="ISubmitBulkFraudLabelsApiResponse"/>&gt;</returns>
+        public async Task<ISubmitBulkFraudLabelsApiResponse> SubmitBulkFraudLabelsOrDefaultAsync(LabelSubmissionBulkRequest labelSubmissionBulkRequest, System.Threading.CancellationToken cancellationToken = default)
+        {
+            try
+            {
+                return await SubmitBulkFraudLabelsAsync(labelSubmissionBulkRequest, cancellationToken).ConfigureAwait(false);
+            }
+            catch (Exception)
+            {
+                return null;
+            }
+        }
+
+        /// <summary>
+        /// Submit a batch of Fraud Labels
+        /// </summary>
+        /// <remarks>
+        /// Submits a batch of label updates. Accepts event IDs up to six months old, and a maximum of 1,000 events at a time. The submission is processed asynchronously — a `202` response indicates the submitted data passed structural and semantic validation (fields are typed correctly, required fields are present, events are not too old). A `422` with `status: rejected` means nothing in the submission was queued; see `errors`.  Track the queued submission's progress and per-event results with `GET /label-submissions/{source_id}`, using the `source_id` from the `202` response.  The six-month limit is longer than the 30 days that `POST /labels` accepts, because bulk submissions look events up asynchronously in long-term storage instead of recent event storage. To label events older than 30 days, use this endpoint or a CSV upload. 
+        /// </remarks>
+        /// <exception cref="ApiException">Thrown when fails to make API call</exception>
+        /// <param name="labelSubmissionBulkRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns><see cref="Task"/>&lt;<see cref="ISubmitBulkFraudLabelsApiResponse"/>&gt;</returns>
+        public async Task<ISubmitBulkFraudLabelsApiResponse> SubmitBulkFraudLabelsAsync(LabelSubmissionBulkRequest labelSubmissionBulkRequest, System.Threading.CancellationToken cancellationToken = default)
+        {
+            UriBuilder uriBuilderLocalVar = new UriBuilder();
+
+            try
+            {
+                ValidateSubmitBulkFraudLabels(labelSubmissionBulkRequest);
+
+                FormatSubmitBulkFraudLabels(labelSubmissionBulkRequest);
+
+                using (HttpRequestMessage httpRequestMessageLocalVar = new HttpRequestMessage())
+                {
+                    uriBuilderLocalVar.Host = HttpClient.BaseAddress.Host;
+                    uriBuilderLocalVar.Port = HttpClient.BaseAddress.Port;
+                    uriBuilderLocalVar.Scheme = HttpClient.BaseAddress.Scheme;
+                    uriBuilderLocalVar.Path = HttpClient.BaseAddress.AbsolutePath == "/"
+                        ? "/labels/bulk"
+                        : string.Concat(HttpClient.BaseAddress.AbsolutePath, "/labels/bulk");
+
+                    System.Collections.Specialized.NameValueCollection parseQueryStringLocalVar = System.Web.HttpUtility.ParseQueryString(string.Empty);
+                    parseQueryStringLocalVar["ii"] = $"fingerprint-pro-server-api-dotnet-sdk/{ClientUtils.ClientVersion}";
+
+                    uriBuilderLocalVar.Query = parseQueryStringLocalVar.ToString();
+                    httpRequestMessageLocalVar.Content = (labelSubmissionBulkRequest as object) is System.IO.Stream stream
+                        ? httpRequestMessageLocalVar.Content = new StreamContent(stream)
+                        : httpRequestMessageLocalVar.Content = new StringContent(JsonSerializer.Serialize(labelSubmissionBulkRequest, _jsonSerializerOptions));
+
+                    List<TokenBase> tokenBaseLocalVars = new List<TokenBase>();
+                    httpRequestMessageLocalVar.RequestUri = uriBuilderLocalVar.Uri;
+
+                    BearerToken bearerTokenLocalVar1 = await BearerTokenProvider.GetAsync(cancellation: cancellationToken).ConfigureAwait(false);
+
+                    tokenBaseLocalVars.Add(bearerTokenLocalVar1);
+
+                    bearerTokenLocalVar1.UseInHeader(httpRequestMessageLocalVar, "");
+
+                    string[] contentTypes = new string[] {
+                        "application/json"
+                    };
+
+                    string contentTypeLocalVar = ClientUtils.SelectHeaderContentType(contentTypes);
+
+                    if (contentTypeLocalVar != null && httpRequestMessageLocalVar.Content != null)
+                        httpRequestMessageLocalVar.Content.Headers.ContentType = new MediaTypeHeaderValue(contentTypeLocalVar);
+
+                    string[] acceptLocalVars = new string[] {
+                        "application/json"
+                    };
+
+                    string acceptLocalVar = ClientUtils.SelectHeaderAccept(acceptLocalVars);
+
+                    if (acceptLocalVar != null)
+                        httpRequestMessageLocalVar.Headers.Accept.Add(new MediaTypeWithQualityHeaderValue(acceptLocalVar));
+                    httpRequestMessageLocalVar.Method = new HttpMethod("POST");
+
+                    DateTime requestedAtLocalVar = DateTime.UtcNow;
+
+                    using (HttpResponseMessage httpResponseMessageLocalVar = await HttpClient.SendAsync(httpRequestMessageLocalVar, cancellationToken).ConfigureAwait(false))
+                    {
+                        ILogger<SubmitBulkFraudLabelsApiResponse> apiResponseLoggerLocalVar = LoggerFactory.CreateLogger<SubmitBulkFraudLabelsApiResponse>();
+                        SubmitBulkFraudLabelsApiResponse apiResponseLocalVar;
+
+                        switch ((int)httpResponseMessageLocalVar.StatusCode)
+                        {
+                            default:
+                                {
+                                    string responseContentLocalVar = await httpResponseMessageLocalVar.Content.ReadAsStringAsync().ConfigureAwait(false);
+                                    apiResponseLocalVar = new SubmitBulkFraudLabelsApiResponse(apiResponseLoggerLocalVar, httpRequestMessageLocalVar, httpResponseMessageLocalVar, responseContentLocalVar, "/labels/bulk", requestedAtLocalVar, _jsonSerializerOptions);
+
+                                    break;
+                                }
+                        }
+
+                        AfterSubmitBulkFraudLabelsDefaultImplementation(apiResponseLocalVar, labelSubmissionBulkRequest);
+
+                        Events.ExecuteOnSubmitBulkFraudLabels(apiResponseLocalVar);
+
+                        if (apiResponseLocalVar.StatusCode == (HttpStatusCode)429)
+                            foreach (TokenBase tokenBaseLocalVar in tokenBaseLocalVars)
+                                tokenBaseLocalVar.BeginRateLimit();
+
+                        return apiResponseLocalVar;
+                    }
+                }
+            }
+            catch (Exception e)
+            {
+                OnErrorSubmitBulkFraudLabelsDefaultImplementation(e, "/labels/bulk", uriBuilderLocalVar.Path, labelSubmissionBulkRequest);
+                Events.ExecuteOnErrorSubmitBulkFraudLabels(e);
+                throw;
+            }
+        }
+
+        /// <summary>
+        /// The <see cref="SubmitBulkFraudLabelsApiResponse"/>
+        /// </summary>
+        public partial class SubmitBulkFraudLabelsApiResponse : Fingerprint.ServerSdk.Client.ApiResponse, ISubmitBulkFraudLabelsApiResponse
+        {
+            /// <summary>
+            /// The logger
+            /// </summary>
+            public ILogger<SubmitBulkFraudLabelsApiResponse> Logger { get; }
+
+            /// <summary>
+            /// The <see cref="SubmitBulkFraudLabelsApiResponse"/>
+            /// </summary>
+            /// <param name="logger"></param>
+            /// <param name="httpRequestMessage"></param>
+            /// <param name="httpResponseMessage"></param>
+            /// <param name="rawContent"></param>
+            /// <param name="path"></param>
+            /// <param name="requestedAt"></param>
+            /// <param name="jsonSerializerOptions"></param>
+            public SubmitBulkFraudLabelsApiResponse(ILogger<SubmitBulkFraudLabelsApiResponse> logger, System.Net.Http.HttpRequestMessage httpRequestMessage, System.Net.Http.HttpResponseMessage httpResponseMessage, string rawContent, string path, DateTime requestedAt, System.Text.Json.JsonSerializerOptions jsonSerializerOptions) : base(httpRequestMessage, httpResponseMessage, rawContent, path, requestedAt, jsonSerializerOptions)
+            {
+                Logger = logger;
+                OnCreated(httpRequestMessage, httpResponseMessage);
+            }
+
+            /// <summary>
+            /// The <see cref="SubmitBulkFraudLabelsApiResponse"/>
+            /// </summary>
+            /// <param name="logger"></param>
+            /// <param name="httpRequestMessage"></param>
+            /// <param name="httpResponseMessage"></param>
+            /// <param name="contentStream"></param>
+            /// <param name="path"></param>
+            /// <param name="requestedAt"></param>
+            /// <param name="jsonSerializerOptions"></param>
+            public SubmitBulkFraudLabelsApiResponse(ILogger<SubmitBulkFraudLabelsApiResponse> logger, System.Net.Http.HttpRequestMessage httpRequestMessage, System.Net.Http.HttpResponseMessage httpResponseMessage, System.IO.Stream contentStream, string path, DateTime requestedAt, System.Text.Json.JsonSerializerOptions jsonSerializerOptions) : base(httpRequestMessage, httpResponseMessage, contentStream, path, requestedAt, jsonSerializerOptions)
+            {
+                Logger = logger;
+                OnCreated(httpRequestMessage, httpResponseMessage);
+            }
+
+            partial void OnCreated(global::System.Net.Http.HttpRequestMessage httpRequestMessage, System.Net.Http.HttpResponseMessage httpResponseMessage);
+
+            /// <summary>
+            /// Returns true if the response is 202 Accepted
+            /// </summary>
+            /// <returns></returns>
+            public bool IsAccepted => 202 == (int)StatusCode;
+
+            /// <summary>
+            /// Deserializes the response if the response is 202 Accepted
+            /// </summary>
+            /// <returns></returns>
+            public Fingerprint.ServerSdk.Model.LabelSubmissionBulkResult Accepted()
+            {
+                // This logic may be modified with the AsModel.mustache template
+                return IsAccepted
+                    ? System.Text.Json.JsonSerializer.Deserialize<Fingerprint.ServerSdk.Model.LabelSubmissionBulkResult>(RawContent, _jsonSerializerOptions)
+                    : default;
+            }
+
+            /// <summary>
+            /// Returns true if the response is 202 Accepted and the deserialized response is not null
+            /// </summary>
+            /// <param name="result"></param>
+            /// <returns></returns>
+            public bool TryAccepted(out Fingerprint.ServerSdk.Model.LabelSubmissionBulkResult result)
+            {
+                result = null;
+
+                try
+                {
+                    result = Accepted();
+                }
+                catch (Exception e)
+                {
+                    OnDeserializationErrorDefaultImplementation(e, (HttpStatusCode)202);
+                }
+
+                return result != null;
+            }
+
+            /// <summary>
+            /// Returns true if the response is 400 BadRequest
+            /// </summary>
+            /// <returns></returns>
+            public bool IsBadRequest => 400 == (int)StatusCode;
+
+            /// <summary>
+            /// Deserializes the response if the response is 400 BadRequest
+            /// </summary>
+            /// <returns></returns>
+            public Fingerprint.ServerSdk.Model.ErrorResponse BadRequest()
+            {
+                // This logic may be modified with the AsModel.mustache template
+                return IsBadRequest
+                    ? System.Text.Json.JsonSerializer.Deserialize<Fingerprint.ServerSdk.Model.ErrorResponse>(RawContent, _jsonSerializerOptions)
+                    : default;
+            }
+
+            /// <summary>
+            /// Returns true if the response is 400 BadRequest and the deserialized response is not null
+            /// </summary>
+            /// <param name="result"></param>
+            /// <returns></returns>
+            public bool TryBadRequest(out Fingerprint.ServerSdk.Model.ErrorResponse result)
+            {
+                result = null;
+
+                try
+                {
+                    result = BadRequest();
+                }
+                catch (Exception e)
+                {
+                    OnDeserializationErrorDefaultImplementation(e, (HttpStatusCode)400);
+                }
+
+                return result != null;
+            }
+
+            /// <summary>
+            /// Returns true if the response is 403 Forbidden
+            /// </summary>
+            /// <returns></returns>
+            public bool IsForbidden => 403 == (int)StatusCode;
+
+            /// <summary>
+            /// Deserializes the response if the response is 403 Forbidden
+            /// </summary>
+            /// <returns></returns>
+            public Fingerprint.ServerSdk.Model.ErrorResponse Forbidden()
+            {
+                // This logic may be modified with the AsModel.mustache template
+                return IsForbidden
+                    ? System.Text.Json.JsonSerializer.Deserialize<Fingerprint.ServerSdk.Model.ErrorResponse>(RawContent, _jsonSerializerOptions)
+                    : default;
+            }
+
+            /// <summary>
+            /// Returns true if the response is 403 Forbidden and the deserialized response is not null
+            /// </summary>
+            /// <param name="result"></param>
+            /// <returns></returns>
+            public bool TryForbidden(out Fingerprint.ServerSdk.Model.ErrorResponse result)
+            {
+                result = null;
+
+                try
+                {
+                    result = Forbidden();
+                }
+                catch (Exception e)
+                {
+                    OnDeserializationErrorDefaultImplementation(e, (HttpStatusCode)403);
+                }
+
+                return result != null;
+            }
+
+            /// <summary>
+            /// Returns true if the response is 413 ContentTooLarge
+            /// </summary>
+            /// <returns></returns>
+            public bool IsContentTooLarge => 413 == (int)StatusCode;
+
+            /// <summary>
+            /// Deserializes the response if the response is 413 ContentTooLarge
+            /// </summary>
+            /// <returns></returns>
+            public Fingerprint.ServerSdk.Model.ErrorResponse ContentTooLarge()
+            {
+                // This logic may be modified with the AsModel.mustache template
+                return IsContentTooLarge
+                    ? System.Text.Json.JsonSerializer.Deserialize<Fingerprint.ServerSdk.Model.ErrorResponse>(RawContent, _jsonSerializerOptions)
+                    : default;
+            }
+
+            /// <summary>
+            /// Returns true if the response is 413 ContentTooLarge and the deserialized response is not null
+            /// </summary>
+            /// <param name="result"></param>
+            /// <returns></returns>
+            public bool TryContentTooLarge(out Fingerprint.ServerSdk.Model.ErrorResponse result)
+            {
+                result = null;
+
+                try
+                {
+                    result = ContentTooLarge();
+                }
+                catch (Exception e)
+                {
+                    OnDeserializationErrorDefaultImplementation(e, (HttpStatusCode)413);
+                }
+
+                return result != null;
+            }
+
+            /// <summary>
+            /// Returns true if the response is 422 UnprocessableContent
+            /// </summary>
+            /// <returns></returns>
+            public bool IsUnprocessableContent => 422 == (int)StatusCode;
+
+            /// <summary>
+            /// Deserializes the response if the response is 422 UnprocessableContent
+            /// </summary>
+            /// <returns></returns>
+            public Fingerprint.ServerSdk.Model.LabelSubmissionBulkResult UnprocessableContent()
+            {
+                // This logic may be modified with the AsModel.mustache template
+                return IsUnprocessableContent
+                    ? System.Text.Json.JsonSerializer.Deserialize<Fingerprint.ServerSdk.Model.LabelSubmissionBulkResult>(RawContent, _jsonSerializerOptions)
+                    : default;
+            }
+
+            /// <summary>
+            /// Returns true if the response is 422 UnprocessableContent and the deserialized response is not null
+            /// </summary>
+            /// <param name="result"></param>
+            /// <returns></returns>
+            public bool TryUnprocessableContent(out Fingerprint.ServerSdk.Model.LabelSubmissionBulkResult result)
+            {
+                result = null;
+
+                try
+                {
+                    result = UnprocessableContent();
+                }
+                catch (Exception e)
+                {
+                    OnDeserializationErrorDefaultImplementation(e, (HttpStatusCode)422);
+                }
+
+                return result != null;
+            }
+
+            /// <summary>
+            /// Returns true if the response is 429 TooManyRequests
+            /// </summary>
+            /// <returns></returns>
+            public bool IsTooManyRequests => 429 == (int)StatusCode;
+
+            /// <summary>
+            /// Deserializes the response if the response is 429 TooManyRequests
+            /// </summary>
+            /// <returns></returns>
+            public Fingerprint.ServerSdk.Model.ErrorResponse TooManyRequests()
+            {
+                // This logic may be modified with the AsModel.mustache template
+                return IsTooManyRequests
+                    ? System.Text.Json.JsonSerializer.Deserialize<Fingerprint.ServerSdk.Model.ErrorResponse>(RawContent, _jsonSerializerOptions)
+                    : default;
+            }
+
+            /// <summary>
+            /// Returns true if the response is 429 TooManyRequests and the deserialized response is not null
+            /// </summary>
+            /// <param name="result"></param>
+            /// <returns></returns>
+            public bool TryTooManyRequests(out Fingerprint.ServerSdk.Model.ErrorResponse result)
+            {
+                result = null;
+
+                try
+                {
+                    result = TooManyRequests();
+                }
+                catch (Exception e)
+                {
+                    OnDeserializationErrorDefaultImplementation(e, (HttpStatusCode)429);
+                }
+
+                return result != null;
+            }
+
+            /// <summary>
+            /// Returns true if the response is 500 InternalServerError
+            /// </summary>
+            /// <returns></returns>
+            public bool IsInternalServerError => 500 == (int)StatusCode;
+
+            /// <summary>
+            /// Deserializes the response if the response is 500 InternalServerError
+            /// </summary>
+            /// <returns></returns>
+            public Fingerprint.ServerSdk.Model.ErrorResponse InternalServerError()
+            {
+                // This logic may be modified with the AsModel.mustache template
+                return IsInternalServerError
+                    ? System.Text.Json.JsonSerializer.Deserialize<Fingerprint.ServerSdk.Model.ErrorResponse>(RawContent, _jsonSerializerOptions)
+                    : default;
+            }
+
+            /// <summary>
+            /// Returns true if the response is 500 InternalServerError and the deserialized response is not null
+            /// </summary>
+            /// <param name="result"></param>
+            /// <returns></returns>
+            public bool TryInternalServerError(out Fingerprint.ServerSdk.Model.ErrorResponse result)
+            {
+                result = null;
+
+                try
+                {
+                    result = InternalServerError();
+                }
+                catch (Exception e)
+                {
+                    OnDeserializationErrorDefaultImplementation(e, (HttpStatusCode)500);
+                }
+
+                return result != null;
+            }
+
+            private void OnDeserializationErrorDefaultImplementation(Exception exception, HttpStatusCode httpStatusCode)
+            {
+                bool suppressDefaultLog = false;
+                OnDeserializationError(ref suppressDefaultLog, exception, httpStatusCode);
+                if (!suppressDefaultLog)
+                    Logger.LogError(exception, "An error occurred while deserializing the {code} response.", httpStatusCode);
+            }
+
+            partial void OnDeserializationError(ref bool suppressDefaultLog, Exception exception, HttpStatusCode httpStatusCode);
+        }
+
+        partial void FormatSubmitEventFraudLabels(LabelSubmissionEventRequest labelSubmissionEventRequest);
+
+        /// <summary>
+        /// Validates the request parameters
+        /// </summary>
+        /// <param name="labelSubmissionEventRequest"></param>
+        /// <returns></returns>
+        private void ValidateSubmitEventFraudLabels(LabelSubmissionEventRequest labelSubmissionEventRequest)
+        {
+            if (labelSubmissionEventRequest == null)
+                throw new ArgumentNullException(nameof(labelSubmissionEventRequest));
+        }
+
+        /// <summary>
+        /// Processes the server response
+        /// </summary>
+        /// <param name="apiResponseLocalVar"></param>
+        /// <param name="labelSubmissionEventRequest"></param>
+        private void AfterSubmitEventFraudLabelsDefaultImplementation(ISubmitEventFraudLabelsApiResponse apiResponseLocalVar, LabelSubmissionEventRequest labelSubmissionEventRequest)
+        {
+            bool suppressDefaultLog = false;
+            AfterSubmitEventFraudLabels(ref suppressDefaultLog, apiResponseLocalVar, labelSubmissionEventRequest);
+            if (!suppressDefaultLog)
+                Logger.LogInformation("{0,-9} | {1} | {2}", (apiResponseLocalVar.DownloadedAt - apiResponseLocalVar.RequestedAt).TotalSeconds, apiResponseLocalVar.StatusCode, apiResponseLocalVar.Path);
+        }
+
+        /// <summary>
+        /// Processes the server response
+        /// </summary>
+        /// <param name="suppressDefaultLog"></param>
+        /// <param name="apiResponseLocalVar"></param>
+        /// <param name="labelSubmissionEventRequest"></param>
+        partial void AfterSubmitEventFraudLabels(ref bool suppressDefaultLog, ISubmitEventFraudLabelsApiResponse apiResponseLocalVar, LabelSubmissionEventRequest labelSubmissionEventRequest);
+
+        /// <summary>
+        /// Logs exceptions that occur while retrieving the server response
+        /// </summary>
+        /// <param name="exceptionLocalVar"></param>
+        /// <param name="pathFormatLocalVar"></param>
+        /// <param name="pathLocalVar"></param>
+        /// <param name="labelSubmissionEventRequest"></param>
+        private void OnErrorSubmitEventFraudLabelsDefaultImplementation(Exception exceptionLocalVar, string pathFormatLocalVar, string pathLocalVar, LabelSubmissionEventRequest labelSubmissionEventRequest)
+        {
+            bool suppressDefaultLogLocalVar = false;
+            OnErrorSubmitEventFraudLabels(ref suppressDefaultLogLocalVar, exceptionLocalVar, pathFormatLocalVar, pathLocalVar, labelSubmissionEventRequest);
+            if (!suppressDefaultLogLocalVar)
+                Logger.LogError(exceptionLocalVar, "An error occurred while sending the request to the server.");
+        }
+
+        /// <summary>
+        /// A partial method that gives developers a way to provide customized exception handling
+        /// </summary>
+        /// <param name="suppressDefaultLogLocalVar"></param>
+        /// <param name="exceptionLocalVar"></param>
+        /// <param name="pathFormatLocalVar"></param>
+        /// <param name="pathLocalVar"></param>
+        /// <param name="labelSubmissionEventRequest"></param>
+        partial void OnErrorSubmitEventFraudLabels(ref bool suppressDefaultLogLocalVar, Exception exceptionLocalVar, string pathFormatLocalVar, string pathLocalVar, LabelSubmissionEventRequest labelSubmissionEventRequest);
+
+        /// <summary>
+        /// Submit Fraud Labels for an event Submits labels for a single event, no more than 30 days old. The submission is processed synchronously — a `200` response means the labels were stored (`status: applied`), or that the event already had them (`status: unchanged`). A `422` with `status: rejected` means the labels were not stored; see `errors`. 
+        /// </summary>
+        /// <param name="labelSubmissionEventRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns><see cref="Task"/>&lt;<see cref="ISubmitEventFraudLabelsApiResponse"/>&gt;</returns>
+        public async Task<ISubmitEventFraudLabelsApiResponse> SubmitEventFraudLabelsOrDefaultAsync(LabelSubmissionEventRequest labelSubmissionEventRequest, System.Threading.CancellationToken cancellationToken = default)
+        {
+            try
+            {
+                return await SubmitEventFraudLabelsAsync(labelSubmissionEventRequest, cancellationToken).ConfigureAwait(false);
+            }
+            catch (Exception)
+            {
+                return null;
+            }
+        }
+
+        /// <summary>
+        /// Submit Fraud Labels for an event
+        /// </summary>
+        /// <remarks>
+        /// Submits labels for a single event, no more than 30 days old. The submission is processed synchronously — a `200` response means the labels were stored (`status: applied`), or that the event already had them (`status: unchanged`). A `422` with `status: rejected` means the labels were not stored; see `errors`. 
+        /// </remarks>
+        /// <exception cref="ApiException">Thrown when fails to make API call</exception>
+        /// <param name="labelSubmissionEventRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns><see cref="Task"/>&lt;<see cref="ISubmitEventFraudLabelsApiResponse"/>&gt;</returns>
+        public async Task<ISubmitEventFraudLabelsApiResponse> SubmitEventFraudLabelsAsync(LabelSubmissionEventRequest labelSubmissionEventRequest, System.Threading.CancellationToken cancellationToken = default)
+        {
+            UriBuilder uriBuilderLocalVar = new UriBuilder();
+
+            try
+            {
+                ValidateSubmitEventFraudLabels(labelSubmissionEventRequest);
+
+                FormatSubmitEventFraudLabels(labelSubmissionEventRequest);
+
+                using (HttpRequestMessage httpRequestMessageLocalVar = new HttpRequestMessage())
+                {
+                    uriBuilderLocalVar.Host = HttpClient.BaseAddress.Host;
+                    uriBuilderLocalVar.Port = HttpClient.BaseAddress.Port;
+                    uriBuilderLocalVar.Scheme = HttpClient.BaseAddress.Scheme;
+                    uriBuilderLocalVar.Path = HttpClient.BaseAddress.AbsolutePath == "/"
+                        ? "/labels"
+                        : string.Concat(HttpClient.BaseAddress.AbsolutePath, "/labels");
+
+                    System.Collections.Specialized.NameValueCollection parseQueryStringLocalVar = System.Web.HttpUtility.ParseQueryString(string.Empty);
+                    parseQueryStringLocalVar["ii"] = $"fingerprint-pro-server-api-dotnet-sdk/{ClientUtils.ClientVersion}";
+
+                    uriBuilderLocalVar.Query = parseQueryStringLocalVar.ToString();
+                    httpRequestMessageLocalVar.Content = (labelSubmissionEventRequest as object) is System.IO.Stream stream
+                        ? httpRequestMessageLocalVar.Content = new StreamContent(stream)
+                        : httpRequestMessageLocalVar.Content = new StringContent(JsonSerializer.Serialize(labelSubmissionEventRequest, _jsonSerializerOptions));
+
+                    List<TokenBase> tokenBaseLocalVars = new List<TokenBase>();
+                    httpRequestMessageLocalVar.RequestUri = uriBuilderLocalVar.Uri;
+
+                    BearerToken bearerTokenLocalVar1 = await BearerTokenProvider.GetAsync(cancellation: cancellationToken).ConfigureAwait(false);
+
+                    tokenBaseLocalVars.Add(bearerTokenLocalVar1);
+
+                    bearerTokenLocalVar1.UseInHeader(httpRequestMessageLocalVar, "");
+
+                    string[] contentTypes = new string[] {
+                        "application/json"
+                    };
+
+                    string contentTypeLocalVar = ClientUtils.SelectHeaderContentType(contentTypes);
+
+                    if (contentTypeLocalVar != null && httpRequestMessageLocalVar.Content != null)
+                        httpRequestMessageLocalVar.Content.Headers.ContentType = new MediaTypeHeaderValue(contentTypeLocalVar);
+
+                    string[] acceptLocalVars = new string[] {
+                        "application/json"
+                    };
+
+                    string acceptLocalVar = ClientUtils.SelectHeaderAccept(acceptLocalVars);
+
+                    if (acceptLocalVar != null)
+                        httpRequestMessageLocalVar.Headers.Accept.Add(new MediaTypeWithQualityHeaderValue(acceptLocalVar));
+                    httpRequestMessageLocalVar.Method = new HttpMethod("POST");
+
+                    DateTime requestedAtLocalVar = DateTime.UtcNow;
+
+                    using (HttpResponseMessage httpResponseMessageLocalVar = await HttpClient.SendAsync(httpRequestMessageLocalVar, cancellationToken).ConfigureAwait(false))
+                    {
+                        ILogger<SubmitEventFraudLabelsApiResponse> apiResponseLoggerLocalVar = LoggerFactory.CreateLogger<SubmitEventFraudLabelsApiResponse>();
+                        SubmitEventFraudLabelsApiResponse apiResponseLocalVar;
+
+                        switch ((int)httpResponseMessageLocalVar.StatusCode)
+                        {
+                            default:
+                                {
+                                    string responseContentLocalVar = await httpResponseMessageLocalVar.Content.ReadAsStringAsync().ConfigureAwait(false);
+                                    apiResponseLocalVar = new SubmitEventFraudLabelsApiResponse(apiResponseLoggerLocalVar, httpRequestMessageLocalVar, httpResponseMessageLocalVar, responseContentLocalVar, "/labels", requestedAtLocalVar, _jsonSerializerOptions);
+
+                                    break;
+                                }
+                        }
+
+                        AfterSubmitEventFraudLabelsDefaultImplementation(apiResponseLocalVar, labelSubmissionEventRequest);
+
+                        Events.ExecuteOnSubmitEventFraudLabels(apiResponseLocalVar);
+
+                        if (apiResponseLocalVar.StatusCode == (HttpStatusCode)429)
+                            foreach (TokenBase tokenBaseLocalVar in tokenBaseLocalVars)
+                                tokenBaseLocalVar.BeginRateLimit();
+
+                        return apiResponseLocalVar;
+                    }
+                }
+            }
+            catch (Exception e)
+            {
+                OnErrorSubmitEventFraudLabelsDefaultImplementation(e, "/labels", uriBuilderLocalVar.Path, labelSubmissionEventRequest);
+                Events.ExecuteOnErrorSubmitEventFraudLabels(e);
+                throw;
+            }
+        }
+
+        /// <summary>
+        /// The <see cref="SubmitEventFraudLabelsApiResponse"/>
+        /// </summary>
+        public partial class SubmitEventFraudLabelsApiResponse : Fingerprint.ServerSdk.Client.ApiResponse, ISubmitEventFraudLabelsApiResponse
+        {
+            /// <summary>
+            /// The logger
+            /// </summary>
+            public ILogger<SubmitEventFraudLabelsApiResponse> Logger { get; }
+
+            /// <summary>
+            /// The <see cref="SubmitEventFraudLabelsApiResponse"/>
+            /// </summary>
+            /// <param name="logger"></param>
+            /// <param name="httpRequestMessage"></param>
+            /// <param name="httpResponseMessage"></param>
+            /// <param name="rawContent"></param>
+            /// <param name="path"></param>
+            /// <param name="requestedAt"></param>
+            /// <param name="jsonSerializerOptions"></param>
+            public SubmitEventFraudLabelsApiResponse(ILogger<SubmitEventFraudLabelsApiResponse> logger, System.Net.Http.HttpRequestMessage httpRequestMessage, System.Net.Http.HttpResponseMessage httpResponseMessage, string rawContent, string path, DateTime requestedAt, System.Text.Json.JsonSerializerOptions jsonSerializerOptions) : base(httpRequestMessage, httpResponseMessage, rawContent, path, requestedAt, jsonSerializerOptions)
+            {
+                Logger = logger;
+                OnCreated(httpRequestMessage, httpResponseMessage);
+            }
+
+            /// <summary>
+            /// The <see cref="SubmitEventFraudLabelsApiResponse"/>
+            /// </summary>
+            /// <param name="logger"></param>
+            /// <param name="httpRequestMessage"></param>
+            /// <param name="httpResponseMessage"></param>
+            /// <param name="contentStream"></param>
+            /// <param name="path"></param>
+            /// <param name="requestedAt"></param>
+            /// <param name="jsonSerializerOptions"></param>
+            public SubmitEventFraudLabelsApiResponse(ILogger<SubmitEventFraudLabelsApiResponse> logger, System.Net.Http.HttpRequestMessage httpRequestMessage, System.Net.Http.HttpResponseMessage httpResponseMessage, System.IO.Stream contentStream, string path, DateTime requestedAt, System.Text.Json.JsonSerializerOptions jsonSerializerOptions) : base(httpRequestMessage, httpResponseMessage, contentStream, path, requestedAt, jsonSerializerOptions)
+            {
+                Logger = logger;
+                OnCreated(httpRequestMessage, httpResponseMessage);
+            }
+
+            partial void OnCreated(global::System.Net.Http.HttpRequestMessage httpRequestMessage, System.Net.Http.HttpResponseMessage httpResponseMessage);
+
+            /// <summary>
+            /// Returns true if the response is 200 Ok
+            /// </summary>
+            /// <returns></returns>
+            public bool IsOk => 200 == (int)StatusCode;
+
+            /// <summary>
+            /// Deserializes the response if the response is 200 Ok
+            /// </summary>
+            /// <returns></returns>
+            public Fingerprint.ServerSdk.Model.LabelSubmissionEventResult Ok()
+            {
+                // This logic may be modified with the AsModel.mustache template
+                return IsOk
+                    ? System.Text.Json.JsonSerializer.Deserialize<Fingerprint.ServerSdk.Model.LabelSubmissionEventResult>(RawContent, _jsonSerializerOptions)
+                    : default;
+            }
+
+            /// <summary>
+            /// Returns true if the response is 200 Ok and the deserialized response is not null
+            /// </summary>
+            /// <param name="result"></param>
+            /// <returns></returns>
+            public bool TryOk(out Fingerprint.ServerSdk.Model.LabelSubmissionEventResult result)
+            {
+                result = null;
+
+                try
+                {
+                    result = Ok();
+                }
+                catch (Exception e)
+                {
+                    OnDeserializationErrorDefaultImplementation(e, (HttpStatusCode)200);
+                }
+
+                return result != null;
+            }
+
+            /// <summary>
+            /// Returns true if the response is 400 BadRequest
+            /// </summary>
+            /// <returns></returns>
+            public bool IsBadRequest => 400 == (int)StatusCode;
+
+            /// <summary>
+            /// Deserializes the response if the response is 400 BadRequest
+            /// </summary>
+            /// <returns></returns>
+            public Fingerprint.ServerSdk.Model.ErrorResponse BadRequest()
+            {
+                // This logic may be modified with the AsModel.mustache template
+                return IsBadRequest
+                    ? System.Text.Json.JsonSerializer.Deserialize<Fingerprint.ServerSdk.Model.ErrorResponse>(RawContent, _jsonSerializerOptions)
+                    : default;
+            }
+
+            /// <summary>
+            /// Returns true if the response is 400 BadRequest and the deserialized response is not null
+            /// </summary>
+            /// <param name="result"></param>
+            /// <returns></returns>
+            public bool TryBadRequest(out Fingerprint.ServerSdk.Model.ErrorResponse result)
+            {
+                result = null;
+
+                try
+                {
+                    result = BadRequest();
+                }
+                catch (Exception e)
+                {
+                    OnDeserializationErrorDefaultImplementation(e, (HttpStatusCode)400);
+                }
+
+                return result != null;
+            }
+
+            /// <summary>
+            /// Returns true if the response is 403 Forbidden
+            /// </summary>
+            /// <returns></returns>
+            public bool IsForbidden => 403 == (int)StatusCode;
+
+            /// <summary>
+            /// Deserializes the response if the response is 403 Forbidden
+            /// </summary>
+            /// <returns></returns>
+            public Fingerprint.ServerSdk.Model.ErrorResponse Forbidden()
+            {
+                // This logic may be modified with the AsModel.mustache template
+                return IsForbidden
+                    ? System.Text.Json.JsonSerializer.Deserialize<Fingerprint.ServerSdk.Model.ErrorResponse>(RawContent, _jsonSerializerOptions)
+                    : default;
+            }
+
+            /// <summary>
+            /// Returns true if the response is 403 Forbidden and the deserialized response is not null
+            /// </summary>
+            /// <param name="result"></param>
+            /// <returns></returns>
+            public bool TryForbidden(out Fingerprint.ServerSdk.Model.ErrorResponse result)
+            {
+                result = null;
+
+                try
+                {
+                    result = Forbidden();
+                }
+                catch (Exception e)
+                {
+                    OnDeserializationErrorDefaultImplementation(e, (HttpStatusCode)403);
+                }
+
+                return result != null;
+            }
+
+            /// <summary>
+            /// Returns true if the response is 413 ContentTooLarge
+            /// </summary>
+            /// <returns></returns>
+            public bool IsContentTooLarge => 413 == (int)StatusCode;
+
+            /// <summary>
+            /// Deserializes the response if the response is 413 ContentTooLarge
+            /// </summary>
+            /// <returns></returns>
+            public Fingerprint.ServerSdk.Model.ErrorResponse ContentTooLarge()
+            {
+                // This logic may be modified with the AsModel.mustache template
+                return IsContentTooLarge
+                    ? System.Text.Json.JsonSerializer.Deserialize<Fingerprint.ServerSdk.Model.ErrorResponse>(RawContent, _jsonSerializerOptions)
+                    : default;
+            }
+
+            /// <summary>
+            /// Returns true if the response is 413 ContentTooLarge and the deserialized response is not null
+            /// </summary>
+            /// <param name="result"></param>
+            /// <returns></returns>
+            public bool TryContentTooLarge(out Fingerprint.ServerSdk.Model.ErrorResponse result)
+            {
+                result = null;
+
+                try
+                {
+                    result = ContentTooLarge();
+                }
+                catch (Exception e)
+                {
+                    OnDeserializationErrorDefaultImplementation(e, (HttpStatusCode)413);
+                }
+
+                return result != null;
+            }
+
+            /// <summary>
+            /// Returns true if the response is 422 UnprocessableContent
+            /// </summary>
+            /// <returns></returns>
+            public bool IsUnprocessableContent => 422 == (int)StatusCode;
+
+            /// <summary>
+            /// Deserializes the response if the response is 422 UnprocessableContent
+            /// </summary>
+            /// <returns></returns>
+            public Fingerprint.ServerSdk.Model.LabelSubmissionEventResult UnprocessableContent()
+            {
+                // This logic may be modified with the AsModel.mustache template
+                return IsUnprocessableContent
+                    ? System.Text.Json.JsonSerializer.Deserialize<Fingerprint.ServerSdk.Model.LabelSubmissionEventResult>(RawContent, _jsonSerializerOptions)
+                    : default;
+            }
+
+            /// <summary>
+            /// Returns true if the response is 422 UnprocessableContent and the deserialized response is not null
+            /// </summary>
+            /// <param name="result"></param>
+            /// <returns></returns>
+            public bool TryUnprocessableContent(out Fingerprint.ServerSdk.Model.LabelSubmissionEventResult result)
+            {
+                result = null;
+
+                try
+                {
+                    result = UnprocessableContent();
+                }
+                catch (Exception e)
+                {
+                    OnDeserializationErrorDefaultImplementation(e, (HttpStatusCode)422);
+                }
+
+                return result != null;
+            }
+
+            /// <summary>
+            /// Returns true if the response is 429 TooManyRequests
+            /// </summary>
+            /// <returns></returns>
+            public bool IsTooManyRequests => 429 == (int)StatusCode;
+
+            /// <summary>
+            /// Deserializes the response if the response is 429 TooManyRequests
+            /// </summary>
+            /// <returns></returns>
+            public Fingerprint.ServerSdk.Model.ErrorResponse TooManyRequests()
+            {
+                // This logic may be modified with the AsModel.mustache template
+                return IsTooManyRequests
+                    ? System.Text.Json.JsonSerializer.Deserialize<Fingerprint.ServerSdk.Model.ErrorResponse>(RawContent, _jsonSerializerOptions)
+                    : default;
+            }
+
+            /// <summary>
+            /// Returns true if the response is 429 TooManyRequests and the deserialized response is not null
+            /// </summary>
+            /// <param name="result"></param>
+            /// <returns></returns>
+            public bool TryTooManyRequests(out Fingerprint.ServerSdk.Model.ErrorResponse result)
+            {
+                result = null;
+
+                try
+                {
+                    result = TooManyRequests();
+                }
+                catch (Exception e)
+                {
+                    OnDeserializationErrorDefaultImplementation(e, (HttpStatusCode)429);
+                }
+
+                return result != null;
+            }
+
+            /// <summary>
+            /// Returns true if the response is 500 InternalServerError
+            /// </summary>
+            /// <returns></returns>
+            public bool IsInternalServerError => 500 == (int)StatusCode;
+
+            /// <summary>
+            /// Deserializes the response if the response is 500 InternalServerError
+            /// </summary>
+            /// <returns></returns>
+            public Fingerprint.ServerSdk.Model.ErrorResponse InternalServerError()
+            {
+                // This logic may be modified with the AsModel.mustache template
+                return IsInternalServerError
+                    ? System.Text.Json.JsonSerializer.Deserialize<Fingerprint.ServerSdk.Model.ErrorResponse>(RawContent, _jsonSerializerOptions)
+                    : default;
+            }
+
+            /// <summary>
+            /// Returns true if the response is 500 InternalServerError and the deserialized response is not null
+            /// </summary>
+            /// <param name="result"></param>
+            /// <returns></returns>
+            public bool TryInternalServerError(out Fingerprint.ServerSdk.Model.ErrorResponse result)
+            {
+                result = null;
+
+                try
+                {
+                    result = InternalServerError();
+                }
+                catch (Exception e)
+                {
+                    OnDeserializationErrorDefaultImplementation(e, (HttpStatusCode)500);
+                }
+
+                return result != null;
+            }
+
+            /// <summary>
+            /// Returns true if the response is 503 ServiceUnavailable
+            /// </summary>
+            /// <returns></returns>
+            public bool IsServiceUnavailable => 503 == (int)StatusCode;
+
+            /// <summary>
+            /// Deserializes the response if the response is 503 ServiceUnavailable
+            /// </summary>
+            /// <returns></returns>
+            public Fingerprint.ServerSdk.Model.ErrorResponse ServiceUnavailable()
+            {
+                // This logic may be modified with the AsModel.mustache template
+                return IsServiceUnavailable
+                    ? System.Text.Json.JsonSerializer.Deserialize<Fingerprint.ServerSdk.Model.ErrorResponse>(RawContent, _jsonSerializerOptions)
+                    : default;
+            }
+
+            /// <summary>
+            /// Returns true if the response is 503 ServiceUnavailable and the deserialized response is not null
+            /// </summary>
+            /// <param name="result"></param>
+            /// <returns></returns>
+            public bool TryServiceUnavailable(out Fingerprint.ServerSdk.Model.ErrorResponse result)
+            {
+                result = null;
+
+                try
+                {
+                    result = ServiceUnavailable();
+                }
+                catch (Exception e)
+                {
+                    OnDeserializationErrorDefaultImplementation(e, (HttpStatusCode)503);
+                }
+
+                return result != null;
+            }
+
+            private void OnDeserializationErrorDefaultImplementation(Exception exception, HttpStatusCode httpStatusCode)
+            {
+                bool suppressDefaultLog = false;
+                OnDeserializationError(ref suppressDefaultLog, exception, httpStatusCode);
+                if (!suppressDefaultLog)
+                    Logger.LogError(exception, "An error occurred while deserializing the {code} response.", httpStatusCode);
+            }
+
+            partial void OnDeserializationError(ref bool suppressDefaultLog, Exception exception, HttpStatusCode httpStatusCode);
+        }
+
         partial void FormatUpdateEvent(ref string eventId, EventUpdate eventUpdate);
 
         /// <summary>
@@ -3488,7 +6313,7 @@ namespace Fingerprint.ServerSdk.Api
         partial void OnErrorUpdateEvent(ref bool suppressDefaultLogLocalVar, Exception exceptionLocalVar, string pathFormatLocalVar, string pathLocalVar, string eventId, EventUpdate eventUpdate);
 
         /// <summary>
-        /// Update an event Change information in existing events specified by `event_id` or *flag suspicious events*.  When an event is created, it can be assigned `linked_id` and `tags` submitted through the JS agent parameters.  This information might not have been available on the client initially, so the Server API permits updating these attributes after the fact.  **Warning** You can only update events created within the last 10 days. Updating an older event returns HTTP 400 with the message `event is too old to be updated (> 10 days)`, even if your plan retains events for longer.  **Warning** Events created by the Automation Intelligence API (`POST /edge`) cannot be updated. Updating them returns HTTP 400.  **Warning** Trying to update an event immediately after creation may temporarily result in an  error (HTTP 409 Conflict. The event is not mutable yet.) as the event is fully propagated across our systems. In such a case, simply retry the request. 
+        /// Update an event Change information in existing events specified by `event_id` or *flag suspicious events*.  When an event is created, it can be assigned `linked_id` and `tags` submitted through the JavaScript agent parameters. This information might not have been available on the client initially, so the Server API permits updating these attributes after the fact.  **Warning** You can only update events created within the last 10 days. Updating an older event returns HTTP 400 with the message `event is too old to be updated (> 10 days)`, even if your plan retains events for longer.  **Warning** Events created by the Automation Intelligence API (`POST /edge`) cannot be updated. Updating them returns HTTP 400.  **Warning** Trying to update an event immediately after creation may temporarily result in an  error (HTTP 409 Conflict. The event is not mutable yet.) as the event is fully propagated across our systems. In such a case, simply retry the request. 
         /// </summary>
         /// <param name="eventId">The unique event [identifier](https://docs.fingerprint.com/reference/js-agent-get-function#event_id).</param>
         /// <param name="eventUpdate"></param>
@@ -3510,7 +6335,7 @@ namespace Fingerprint.ServerSdk.Api
         /// Update an event
         /// </summary>
         /// <remarks>
-        /// Change information in existing events specified by `event_id` or *flag suspicious events*.  When an event is created, it can be assigned `linked_id` and `tags` submitted through the JS agent parameters.  This information might not have been available on the client initially, so the Server API permits updating these attributes after the fact.  **Warning** You can only update events created within the last 10 days. Updating an older event returns HTTP 400 with the message `event is too old to be updated (> 10 days)`, even if your plan retains events for longer.  **Warning** Events created by the Automation Intelligence API (`POST /edge`) cannot be updated. Updating them returns HTTP 400.  **Warning** Trying to update an event immediately after creation may temporarily result in an  error (HTTP 409 Conflict. The event is not mutable yet.) as the event is fully propagated across our systems. In such a case, simply retry the request. 
+        /// Change information in existing events specified by `event_id` or *flag suspicious events*.  When an event is created, it can be assigned `linked_id` and `tags` submitted through the JavaScript agent parameters. This information might not have been available on the client initially, so the Server API permits updating these attributes after the fact.  **Warning** You can only update events created within the last 10 days. Updating an older event returns HTTP 400 with the message `event is too old to be updated (> 10 days)`, even if your plan retains events for longer.  **Warning** Events created by the Automation Intelligence API (`POST /edge`) cannot be updated. Updating them returns HTTP 400.  **Warning** Trying to update an event immediately after creation may temporarily result in an  error (HTTP 409 Conflict. The event is not mutable yet.) as the event is fully propagated across our systems. In such a case, simply retry the request. 
         /// </remarks>
         /// <exception cref="ApiException">Thrown when fails to make API call</exception>
         /// <param name="eventId">The unique event [identifier](https://docs.fingerprint.com/reference/js-agent-get-function#event_id).</param>

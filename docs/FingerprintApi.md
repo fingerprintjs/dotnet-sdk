@@ -6,7 +6,12 @@ All URIs are relative to `https://api.fpjs.io/v4`
 |--------|--------------|-------------|
 | [**DeleteVisitorData**](FingerprintApi.md#deletevisitordata) | **DELETE** /visitors/{visitor_id} | Delete a visitor ID |
 | [**GetEvent**](FingerprintApi.md#getevent) | **GET** /events/{event_id} | Get an event by event ID |
+| [**GetLabelSubmission**](FingerprintApi.md#getlabelsubmission) | **GET** /label-submissions/{source_id} | Get a label submission |
+| [**ListLabelSubmissions**](FingerprintApi.md#listlabelsubmissions) | **GET** /label-submissions | List label submissions |
 | [**SearchEvents**](FingerprintApi.md#searchevents) | **GET** /events | Search events |
+| [**StartFraudLabelsUpload**](FingerprintApi.md#startfraudlabelsupload) | **POST** /labels/upload | Start a Fraud Labels upload |
+| [**SubmitBulkFraudLabels**](FingerprintApi.md#submitbulkfraudlabels) | **POST** /labels/bulk | Submit a batch of Fraud Labels |
+| [**SubmitEventFraudLabels**](FingerprintApi.md#submiteventfraudlabels) | **POST** /labels | Submit Fraud Labels for an event |
 | [**UpdateEvent**](FingerprintApi.md#updateevent) | **PATCH** /events/{event_id} | Update an event |
 
 <a id="deletevisitordata"></a>
@@ -194,6 +199,193 @@ namespace GetEventExample
 | **500** | Workspace error. |  -  |
 | **503** | Service Temporarily Unavailable. |  -  |
 | **504** | Gateway Timeout. |  -  |
+
+[[Back to top]](#) [[Back to API list]](../../README.md#documentation-for-api-endpoints) [[Back to Model list]](../../README.md#documentation-for-models) [[Back to README]](../../README.md)
+
+<a id="getlabelsubmission"></a>
+# **GetLabelSubmission**
+> LabelSubmission GetLabelSubmission (string sourceId)
+
+Get a label submission
+
+Gets the status of an async label submission, made through `POST /labels/bulk`, `POST /labels/upload` or the
+Dashboard. Submission details are retained for 30 days.
+
+Poll until `status` is `completed` or `failed`. While the submission is `queued` or `running`, the totals and
+`errors` reflect the batches processed so far.
+
+`errors` maps an event ID to the problems found with that event. Problems not tied to a single event, such as an
+invalid file header or a row whose event ID couldn't be read, are listed in `submission_errors`. At most 25
+errors are kept for each error code, across both fields.
+
+Error codes for events and rows:
+- `invalid_event_id` - the event ID isn't a valid Fingerprint event ID.
+- `malformed_event_id` - the event ID can't be looked up.
+- `unknown_event_id` - no event with this ID exists in the workspace.
+- `event_too_old` - the event is older than the submission allows.
+- `duplicate_event_id` - the event appears more than once in the submission.
+- `duplicate_label` - a label is set more than once for the same event, or a CSV label column appears twice.
+- `unsupported_client_type` - the event is from a platform Fraud Score doesn't support.
+
+Error codes for CSV uploads only:
+- `file_too_large`, `too_many_rows` - the file exceeds the size or row limit.
+- `empty_file`, `invalid_header`, `unsupported_encoding`, `unsupported_file_format` - the file can't be read.
+- `unreadable_row`, `wrong_column_count`, `invalid_label_value`, `row_too_large` - a row can't be processed.
+
+Error code for the submission as a whole:
+- `events_not_written` - the submission failed before all its events were written. Submit them again.
+
+Fraud Score can also reject an event with its own error code.
+
+
+### Example
+```csharp
+using System.Diagnostics;
+using Microsoft.Extensions.Hosting;
+using Microsoft.Extensions.DependencyInjection;
+using Fingerprint.ServerSdk.Api;
+using Fingerprint.ServerSdk.Client;
+using Fingerprint.ServerSdk.Extensions;
+using Fingerprint.ServerSdk.Model;
+
+namespace GetLabelSubmissionExample
+{
+    public static async Task Main(string[] args)
+    {
+        var host = CreateHostBuilder(args).Build();
+        var api = host.Services.GetRequiredService<IFingerprintApi>();
+
+        var sourceId = 1786370416667.4gsLK5;  // string | The submission's ID, the `source_id` returned when it was submitted through `POST /labels/bulk` or `POST /labels/upload`, or listed by `GET /label-submissions`.
+
+        // Get a label submission
+        IGetLabelSubmissionApiResponse result = await api.GetLabelSubmissionAsync(sourceId);
+        Debug.WriteLine(result.Ok());
+    }
+
+    public static IHostBuilder CreateHostBuilder(string[] args) => Host.CreateDefaultBuilder(args)
+        .ConfigureApi((_, _, options) =>
+        {
+            BearerToken token = new("YOUR_API_KEY");
+            options.AddTokens(token);
+        });
+}
+```
+
+### Parameters
+
+| Name | Type | Description | Notes |
+|------|------|-------------|-------|
+| **sourceId** | **string** | The submission's ID, the `source_id` returned when it was submitted through `POST /labels/bulk` or `POST /labels/upload`, or listed by `GET /label-submissions`. |  |
+
+> [!WARNING]
+> #### Invalid values
+>
+> `sourceId` must not be empty, `.`, or `..`. The call throws an `ArgumentException` instead of sending a request.
+
+### Return type
+
+[**LabelSubmission**](LabelSubmission.md)
+
+### Authorization
+
+[bearerAuth](../README.md#bearerAuth)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **200** | OK. |  -  |
+| **403** | Forbidden. Access to this API is denied. |  -  |
+| **404** | Not found. The label submission does not exist. |  -  |
+| **429** | Too Many Requests. The request is throttled. |  -  |
+| **500** | Internal server error. |  -  |
+
+[[Back to top]](#) [[Back to API list]](../../README.md#documentation-for-api-endpoints) [[Back to Model list]](../../README.md#documentation-for-models) [[Back to README]](../../README.md)
+
+<a id="listlabelsubmissions"></a>
+# **ListLabelSubmissions**
+> LabelSubmissionSearch ListLabelSubmissions (List<LabelSubmissionStatus> status = null, int limit = null, string paginationKey = null)
+
+List label submissions
+
+Retrieves a collection of async label submissions, made through `POST /labels/bulk`, `POST /labels/upload` or the
+Dashboard. Submissions made through `POST /labels` are processed synchronously and aren't listed. Submission
+details are retained for 30 days.
+
+The list omits `errors`, and omits the totals for submissions that are still `queued` or `running`. Get a single
+submission by `source_id` for its in-progress totals and errors.
+
+
+### Example
+```csharp
+using System.Diagnostics;
+using Microsoft.Extensions.Hosting;
+using Microsoft.Extensions.DependencyInjection;
+using Fingerprint.ServerSdk.Api;
+using Fingerprint.ServerSdk.Client;
+using Fingerprint.ServerSdk.Extensions;
+using Fingerprint.ServerSdk.Model;
+
+namespace ListLabelSubmissionsExample
+{
+    public static async Task Main(string[] args)
+    {
+        var host = CreateHostBuilder(args).Build();
+        var api = host.Services.GetRequiredService<IFingerprintApi>();
+
+        var status = new List<LabelSubmissionStatus>(); // List<LabelSubmissionStatus> | Only include submissions with one of these statuses. Omit to include every status.  Multiple statuses can be provided using the repeated keys syntax. For example, `status=queued&status=running` will match submissions that are `queued` or `running`, and `status=completed&status=failed` the ones that have finished. Other notations like comma-separated or bracket notation are not supported.  (optional) 
+        var limit = 10;  // int | The maximum number of results returned. Defaults to 10, and must be no more than 100. (optional) 
+        var paginationKey = MTc4NjM3MDQxNjY2NzoxNzg2MzcwNDE2NjY3LjRnc0xLNQ;  // string | The opaque pagination key from a previous response, to get the next page of results.  (optional) 
+
+        // List label submissions
+        IListLabelSubmissionsApiResponse result = await api.ListLabelSubmissionsAsync(status, limit, paginationKey);
+        Debug.WriteLine(result.Ok());
+    }
+
+    public static IHostBuilder CreateHostBuilder(string[] args) => Host.CreateDefaultBuilder(args)
+        .ConfigureApi((_, _, options) =>
+        {
+            BearerToken token = new("YOUR_API_KEY");
+            options.AddTokens(token);
+        });
+}
+```
+
+### Parameters
+
+| Name | Type | Description | Notes |
+|------|------|-------------|-------|
+| **status** | [**List&lt;LabelSubmissionStatus&gt;**](LabelSubmissionStatus.md) | Only include submissions with one of these statuses. Omit to include every status.  Multiple statuses can be provided using the repeated keys syntax. For example, `status=queued&status=running` will match submissions that are `queued` or `running`, and `status=completed&status=failed` the ones that have finished. Other notations like comma-separated or bracket notation are not supported.  | [optional]  |
+| **limit** | **int** | The maximum number of results returned. Defaults to 10, and must be no more than 100. | [optional]  |
+| **paginationKey** | **string** | The opaque pagination key from a previous response, to get the next page of results.  | [optional]  |
+
+### Return type
+
+[**LabelSubmissionSearch**](LabelSubmissionSearch.md)
+
+### Authorization
+
+[bearerAuth](../README.md#bearerAuth)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **200** | OK. |  -  |
+| **400** | Bad request. A query parameter is not valid. |  -  |
+| **403** | Forbidden. Access to this API is denied. |  -  |
+| **429** | Too Many Requests. The request is throttled. |  -  |
+| **500** | Internal server error. |  -  |
 
 [[Back to top]](#) [[Back to API list]](../../README.md#documentation-for-api-endpoints) [[Back to Model list]](../../README.md#documentation-for-models) [[Back to README]](../../README.md)
 
@@ -406,6 +598,262 @@ namespace SearchEventsExample
 
 [[Back to top]](#) [[Back to API list]](../../README.md#documentation-for-api-endpoints) [[Back to Model list]](../../README.md#documentation-for-models) [[Back to README]](../../README.md)
 
+<a id="startfraudlabelsupload"></a>
+# **StartFraudLabelsUpload**
+> LabelSubmissionUploadDestination StartFraudLabelsUpload (LabelSubmissionUploadRequest labelSubmissionUploadRequest)
+
+Start a Fraud Labels upload
+
+Starts an asynchronous upload of Fraud Labels from a CSV file. The response contains an S3 presigned URL and the
+HTTP headers to send with it. Upload the file with a `PUT` request to `upload_url`, including every header in
+`upload_headers`. The URL is valid for 30 minutes and accepts exactly one file.
+
+After the upload, the file is processed asynchronously. Track its progress and results with
+`GET /label-submissions/{source_id}`, using the `source_id` from this response.
+
+The CSV file must be:
+- UTF-8 encoded and comma-separated, up to 100 MB. A larger file is deleted without being parsed, and the
+  submission fails with `file_too_large`.
+- At most 2,000,000 data rows, not counting the header. Rows beyond the limit are discarded and reported with
+  `too_many_rows`.
+- A header row whose first column is exactly `event_id`, followed by one or more label columns. Each label column
+  header is a label slug, for example `payment_fraud`. One of the label columns must be `non_fraud`, the confirmed
+  non-fraud label; a file without it fails with `invalid_header`. A label column can appear only once.
+- One row per event. Each label cell must be `1`, `true` or `yes` to apply the label, or `0`, `false` or `no` to
+  remove it, in any case. Empty cells are not allowed, and every row must set `non_fraud`.
+
+Events can be up to 180 days old. Rows with problems are skipped and counted in `total_unprocessable`; the rest of
+the file is still processed.
+
+
+### Example
+```csharp
+using System.Diagnostics;
+using Microsoft.Extensions.Hosting;
+using Microsoft.Extensions.DependencyInjection;
+using Fingerprint.ServerSdk.Api;
+using Fingerprint.ServerSdk.Client;
+using Fingerprint.ServerSdk.Extensions;
+using Fingerprint.ServerSdk.Model;
+
+namespace StartFraudLabelsUploadExample
+{
+    public static async Task Main(string[] args)
+    {
+        var host = CreateHostBuilder(args).Build();
+        var api = host.Services.GetRequiredService<IFingerprintApi>();
+
+        var labelSubmissionUploadRequest = new LabelSubmissionUploadRequest(); // LabelSubmissionUploadRequest | 
+
+        // Start a Fraud Labels upload
+        IStartFraudLabelsUploadApiResponse result = await api.StartFraudLabelsUploadAsync(labelSubmissionUploadRequest);
+        Debug.WriteLine(result.Ok());
+    }
+
+    public static IHostBuilder CreateHostBuilder(string[] args) => Host.CreateDefaultBuilder(args)
+        .ConfigureApi((_, _, options) =>
+        {
+            BearerToken token = new("YOUR_API_KEY");
+            options.AddTokens(token);
+        });
+}
+```
+
+### Parameters
+
+| Name | Type | Description | Notes |
+|------|------|-------------|-------|
+| **labelSubmissionUploadRequest** | [**LabelSubmissionUploadRequest**](LabelSubmissionUploadRequest.md) |  |  |
+
+### Return type
+
+[**LabelSubmissionUploadDestination**](LabelSubmissionUploadDestination.md)
+
+### Authorization
+
+[bearerAuth](../README.md#bearerAuth)
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
+ - **Accept**: application/json
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **200** | OK. |  -  |
+| **400** | Bad request. The request payload is not valid. |  -  |
+| **403** | Forbidden. Access to this API is denied. |  -  |
+| **413** | Bad request. The request payload is too large. |  -  |
+| **429** | Too Many Requests. The request is throttled. |  -  |
+| **500** | Internal server error. |  -  |
+
+[[Back to top]](#) [[Back to API list]](../../README.md#documentation-for-api-endpoints) [[Back to Model list]](../../README.md#documentation-for-models) [[Back to README]](../../README.md)
+
+<a id="submitbulkfraudlabels"></a>
+# **SubmitBulkFraudLabels**
+> LabelSubmissionBulkResult SubmitBulkFraudLabels (LabelSubmissionBulkRequest labelSubmissionBulkRequest)
+
+Submit a batch of Fraud Labels
+
+Submits a batch of label updates. Accepts event IDs up to six months old, and a maximum of 1,000 events at a
+time. The submission is processed asynchronously — a `202` response indicates the submitted data passed
+structural and semantic validation (fields are typed correctly, required fields are present, events are not too
+old). A `422` with `status: rejected` means nothing in the submission was queued; see `errors`.
+
+Track the queued submission's progress and per-event results with `GET /label-submissions/{source_id}`, using the
+`source_id` from the `202` response.
+
+The six-month limit is longer than the 30 days that `POST /labels` accepts, because bulk submissions look events
+up asynchronously in long-term storage instead of recent event storage. To label events older than 30 days, use
+this endpoint or a CSV upload.
+
+
+### Example
+```csharp
+using System.Diagnostics;
+using Microsoft.Extensions.Hosting;
+using Microsoft.Extensions.DependencyInjection;
+using Fingerprint.ServerSdk.Api;
+using Fingerprint.ServerSdk.Client;
+using Fingerprint.ServerSdk.Extensions;
+using Fingerprint.ServerSdk.Model;
+
+namespace SubmitBulkFraudLabelsExample
+{
+    public static async Task Main(string[] args)
+    {
+        var host = CreateHostBuilder(args).Build();
+        var api = host.Services.GetRequiredService<IFingerprintApi>();
+
+        var labelSubmissionBulkRequest = new LabelSubmissionBulkRequest(); // LabelSubmissionBulkRequest | 
+
+        // Submit a batch of Fraud Labels
+        ISubmitBulkFraudLabelsApiResponse result = await api.SubmitBulkFraudLabelsAsync(labelSubmissionBulkRequest);
+        Debug.WriteLine(result.Ok());
+    }
+
+    public static IHostBuilder CreateHostBuilder(string[] args) => Host.CreateDefaultBuilder(args)
+        .ConfigureApi((_, _, options) =>
+        {
+            BearerToken token = new("YOUR_API_KEY");
+            options.AddTokens(token);
+        });
+}
+```
+
+### Parameters
+
+| Name | Type | Description | Notes |
+|------|------|-------------|-------|
+| **labelSubmissionBulkRequest** | [**LabelSubmissionBulkRequest**](LabelSubmissionBulkRequest.md) |  |  |
+
+### Return type
+
+[**LabelSubmissionBulkResult**](LabelSubmissionBulkResult.md)
+
+### Authorization
+
+[bearerAuth](../README.md#bearerAuth)
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
+ - **Accept**: application/json
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **202** | Accepted. The submission passed validation and has been queued. |  -  |
+| **400** | Bad request. The request payload is not valid: a required field is missing or mistyped, or there are more than 1,000 events.  |  -  |
+| **403** | Forbidden. Access to this API is denied. |  -  |
+| **413** | Bad request. The request payload is too large. |  -  |
+| **422** | Unprocessable. The payload is well-formed, but some of its events can't be labelled (e.g. an `event_id` that's too old, or one that appears more than once). Nothing in the submission was queued: `status` is `rejected`, and `errors` describes every event at fault, so they can all be fixed at once.  |  -  |
+| **429** | Too Many Requests. The request is throttled. |  -  |
+| **500** | Internal server error. |  -  |
+
+[[Back to top]](#) [[Back to API list]](../../README.md#documentation-for-api-endpoints) [[Back to Model list]](../../README.md#documentation-for-models) [[Back to README]](../../README.md)
+
+<a id="submiteventfraudlabels"></a>
+# **SubmitEventFraudLabels**
+> LabelSubmissionEventResult SubmitEventFraudLabels (LabelSubmissionEventRequest labelSubmissionEventRequest)
+
+Submit Fraud Labels for an event
+
+Submits labels for a single event, no more than 30 days old. The submission is processed synchronously — a `200`
+response means the labels were stored (`status: applied`), or that the event already had them (`status:
+unchanged`). A `422` with `status: rejected` means the labels were not stored; see `errors`.
+
+
+### Example
+```csharp
+using System.Diagnostics;
+using Microsoft.Extensions.Hosting;
+using Microsoft.Extensions.DependencyInjection;
+using Fingerprint.ServerSdk.Api;
+using Fingerprint.ServerSdk.Client;
+using Fingerprint.ServerSdk.Extensions;
+using Fingerprint.ServerSdk.Model;
+
+namespace SubmitEventFraudLabelsExample
+{
+    public static async Task Main(string[] args)
+    {
+        var host = CreateHostBuilder(args).Build();
+        var api = host.Services.GetRequiredService<IFingerprintApi>();
+
+        var labelSubmissionEventRequest = new LabelSubmissionEventRequest(); // LabelSubmissionEventRequest | 
+
+        // Submit Fraud Labels for an event
+        ISubmitEventFraudLabelsApiResponse result = await api.SubmitEventFraudLabelsAsync(labelSubmissionEventRequest);
+        Debug.WriteLine(result.Ok());
+    }
+
+    public static IHostBuilder CreateHostBuilder(string[] args) => Host.CreateDefaultBuilder(args)
+        .ConfigureApi((_, _, options) =>
+        {
+            BearerToken token = new("YOUR_API_KEY");
+            options.AddTokens(token);
+        });
+}
+```
+
+### Parameters
+
+| Name | Type | Description | Notes |
+|------|------|-------------|-------|
+| **labelSubmissionEventRequest** | [**LabelSubmissionEventRequest**](LabelSubmissionEventRequest.md) |  |  |
+
+### Return type
+
+[**LabelSubmissionEventResult**](LabelSubmissionEventResult.md)
+
+### Authorization
+
+[bearerAuth](../README.md#bearerAuth)
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
+ - **Accept**: application/json
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **200** | OK. The labels were stored, or the event already had them. |  -  |
+| **400** | Bad request. The request payload is not valid: a required field is missing or mistyped.  |  -  |
+| **403** | Forbidden. Access to this API is denied. |  -  |
+| **413** | Bad request. The request payload is too large. |  -  |
+| **422** | Unprocessable. The payload is well-formed, but the event can't be labelled (e.g. its `event_id` is too old or doesn't exist, a label appears more than once, or the requested labels conflict with the event's current ones). Nothing was stored: `status` is `rejected`, and `errors` describes why.  |  -  |
+| **429** | Too Many Requests. The request is throttled. |  -  |
+| **500** | Internal server error. |  -  |
+| **503** | Service Temporarily Unavailable. Nothing was stored; the request can be retried as is.  |  -  |
+
+[[Back to top]](#) [[Back to API list]](../../README.md#documentation-for-api-endpoints) [[Back to Model list]](../../README.md#documentation-for-models) [[Back to README]](../../README.md)
+
 <a id="updateevent"></a>
 # **UpdateEvent**
 > void UpdateEvent (string eventId, EventUpdate eventUpdate)
@@ -414,7 +862,7 @@ Update an event
 
 Change information in existing events specified by `event_id` or *flag suspicious events*.
 
-When an event is created, it can be assigned `linked_id` and `tags` submitted through the JS agent parameters. 
+When an event is created, it can be assigned `linked_id` and `tags` submitted through the JavaScript agent parameters.
 This information might not have been available on the client initially, so the Server API permits updating these attributes after the fact.
 
 **Warning** You can only update events created within the last 10 days. Updating an older event returns HTTP 400 with the message `event is too old to be updated (> 10 days)`, even if your plan retains events for longer.

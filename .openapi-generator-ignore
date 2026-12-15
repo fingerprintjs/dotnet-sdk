@@ -13,3 +13,6 @@ docs/scripts/*
 
 # Introduced in 7.23.0, not relevant since our API doesn't support file upload
 src/Fingerprint.ServerSdk/Client/FileParameter.cs
+
+# Unit tests are split per path
+src/Fingerprint.ServerSdk.Test/Api/FingerprintApiTests.cs

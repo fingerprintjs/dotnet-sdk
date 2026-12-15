@@ -12,11 +12,15 @@ using System;
 using System.Collections.Generic;
 using System.IO;
 using System.Net;
+using System.Net.Http;
 using System.Text;
 using System.Text.Json;
+using System.Threading;
 using System.Threading.Tasks;
 using Microsoft.Extensions.Hosting;
+using Fingerprint.ServerSdk.Api;
 using Fingerprint.ServerSdk.Client;
+using Xunit;
 using Fingerprint.ServerSdk.Extensions;
 using Microsoft.Extensions.DependencyInjection;
 
@@ -30,11 +34,16 @@ namespace Fingerprint.ServerSdk.Test.Api
     }
 
     /// <summary>
-    ///  Base class for API tests
+    ///  Base class for API tests. Subclasses must be marked with <c>[Collection(ApiTestsBase.Collection)]</c>,
+    ///  because they all share the mock server port and can't run in parallel.
     /// </summary>
     public class ApiTestsBase : IDisposable
     {
+        public const string Collection = "MockServer";
+
         protected readonly IHost Host;
+
+        protected readonly IFingerprintApi Api;
 
         private HttpListener _mockServer;
         private WebHeaderCollection _mockResponseHeaders;
@@ -48,6 +57,7 @@ namespace Fingerprint.ServerSdk.Test.Api
         protected ApiTestsBase(string[] args)
         {
             Host = CreateHostBuilder(args).Build();
+            Api = Host.Services.GetRequiredService<IFingerprintApi>();
             StartServer();
         }
 
@@ -93,6 +103,11 @@ namespace Fingerprint.ServerSdk.Test.Api
             var path = Path.Combine(AppContext.BaseDirectory, "mocks", fileName);
             return File.ReadAllText(path);
         }
+
+        protected T ReadMockRequest<T>(string fileName) =>
+            JsonSerializer.Deserialize<T>(ReadMockFile(fileName), JsonOptions);
+
+        private JsonSerializerOptions JsonOptions => Host.Services.GetService<JsonSerializerOptions>();
 
         private async Task HandleConnection()
         {
@@ -154,6 +169,69 @@ namespace Fingerprint.ServerSdk.Test.Api
                 resp.Close();
             }
         }
+        #region Path parameter values
+
+        public static TheoryData<string, string> ConfinedValues => new TheoryData<string, string>
+        {
+            { "../events", "..%2Fevents" },
+            { "../../secret", "..%2F..%2Fsecret" },
+            { "a/../b", "a%2F..%2Fb" },
+            { "%2e%2e", "%252e%252e" },
+            { "test.com", "test.com" },
+            { "//test.com", "%2F%2Ftest.com" },
+            { "foo?ii=leaked", "foo%3Fii%3Dleaked" },
+            { "1708102555327.NLOjmg", "1708102555327.NLOjmg" },
+        };
+
+        public static TheoryData<string> RejectedValues => new TheoryData<string> { "", " ", ".", ".." };
+
+        /// <summary>
+        /// Records the request without sending it anywhere.
+        /// </summary>
+        protected sealed class RecordingHandler : HttpMessageHandler
+        {
+            private readonly string _responseBody;
+
+            public RecordingHandler(string responseBody)
+            {
+                _responseBody = responseBody;
+            }
+
+            public List<Uri> RequestUris { get; } = new List<Uri>();
+
+            protected override Task<HttpResponseMessage> SendAsync(HttpRequestMessage request,
+                CancellationToken cancellationToken)
+            {
+                RequestUris.Add(request.RequestUri);
+
+                return Task.FromResult(new HttpResponseMessage(HttpStatusCode.OK)
+                {
+                    Content = new StringContent(_responseBody, Encoding.UTF8, "application/json")
+                });
+            }
+        }
+
+        protected static IHost CreateRecordingHost(RecordingHandler handler) =>
+            Microsoft.Extensions.Hosting.Host.CreateDefaultBuilder(Array.Empty<string>())
+                .ConfigureFingerprint((_, _, options) =>
+                {
+                    options.BaseUrl = ServerUrl;
+                    options.AddTokens(new BearerToken("<token>", timeout: null));
+                    options.AddApiHttpClients(
+                        builder: b => b.ConfigurePrimaryHttpMessageHandler(() => handler));
+                })
+                .Build();
+
+        protected static void AssertRequestedSegment(RecordingHandler handler, string prefix, string encodedValue)
+        {
+            var requestUri = Assert.Single(handler.RequestUris);
+
+            Assert.Equal($"/{prefix}/{encodedValue}?ii=fingerprint-pro-server-api-dotnet-sdk%2f{ClientUtils.ClientVersion}",
+                requestUri.PathAndQuery);
+            Assert.Equal(new Uri(ServerUrl).Host, requestUri.Host);
+        }
+
+        #endregion
 
         public void Dispose()
         {

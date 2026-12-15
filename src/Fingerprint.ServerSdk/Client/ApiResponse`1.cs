@@ -319,6 +319,26 @@ namespace Fingerprint.ServerSdk.Client
     /// An interface for responses of type 
     /// </summary>
     /// <typeparam name="TType"></typeparam>
+    public interface IContentTooLarge<TType> : IApiResponse
+    {
+        /// <summary>
+        /// Deserializes the response if the response is ContentTooLarge
+        /// </summary>
+        /// <returns></returns>
+        TType ContentTooLarge();
+
+        /// <summary>
+        /// Returns true if the response is ContentTooLarge and the deserialized response is not null
+        /// </summary>
+        /// <param name="result"></param>
+        /// <returns></returns>
+        bool TryContentTooLarge(out TType result);
+    }
+
+    /// <summary>
+    /// An interface for responses of type 
+    /// </summary>
+    /// <typeparam name="TType"></typeparam>
     public interface IOk<TType> : IApiResponse
     {
         /// <summary>
@@ -353,6 +373,46 @@ namespace Fingerprint.ServerSdk.Client
         /// <param name="result"></param>
         /// <returns></returns>
         bool TryInternalServerError(out TType result);
+    }
+
+    /// <summary>
+    /// An interface for responses of type 
+    /// </summary>
+    /// <typeparam name="TType"></typeparam>
+    public interface IAccepted<TType> : IApiResponse
+    {
+        /// <summary>
+        /// Deserializes the response if the response is Accepted
+        /// </summary>
+        /// <returns></returns>
+        TType Accepted();
+
+        /// <summary>
+        /// Returns true if the response is Accepted and the deserialized response is not null
+        /// </summary>
+        /// <param name="result"></param>
+        /// <returns></returns>
+        bool TryAccepted(out TType result);
+    }
+
+    /// <summary>
+    /// An interface for responses of type 
+    /// </summary>
+    /// <typeparam name="TType"></typeparam>
+    public interface IUnprocessableContent<TType> : IApiResponse
+    {
+        /// <summary>
+        /// Deserializes the response if the response is UnprocessableContent
+        /// </summary>
+        /// <returns></returns>
+        TType UnprocessableContent();
+
+        /// <summary>
+        /// Returns true if the response is UnprocessableContent and the deserialized response is not null
+        /// </summary>
+        /// <param name="result"></param>
+        /// <returns></returns>
+        bool TryUnprocessableContent(out TType result);
     }
 
     /// <summary>

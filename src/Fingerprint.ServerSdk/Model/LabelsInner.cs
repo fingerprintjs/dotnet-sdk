@@ -35,14 +35,20 @@ namespace Fingerprint.ServerSdk.Model
         /// Initializes a new instance of the <see cref="LabelsInner" /> class.
         /// </summary>
         /// <param name="label">Customer-facing label name defined by the customer. (required).</param>
+        /// <param name="category">The fraud category of the label, chosen when the label was created, for example `payment_fraud` or `account_takeover`..</param>
         /// <param name="prediction">prediction.</param>
         /// <param name="mlScore">Raw model score between 0 and 1..</param>
+        /// <param name="varVersion">The version of the model that produced this prediction. Each label has a separate model for each platform (web, iOS and Android) with its own version, so compare versions only for the same label and platform..</param>
+        /// <param name="threshold">The threshold this prediction used. `prediction` is `true` when `ml_score` is greater than or equal to `threshold`. You can change the threshold for each label in the Dashboard..</param>
         [JsonConstructor]
-        public LabelsInner(string label, Option<bool?> prediction = default, Option<double?> mlScore = default)
+        public LabelsInner(string label, Option<string> category = default, Option<bool?> prediction = default, Option<double?> mlScore = default, Option<string> varVersion = default, Option<double?> threshold = default)
         {
             Label = label;
+            CategoryOption = category;
             PredictionOption = prediction;
             MlScoreOption = mlScore;
+            VarVersionOption = varVersion;
+            ThresholdOption = threshold;
             OnCreated();
         }
 
@@ -54,6 +60,20 @@ namespace Fingerprint.ServerSdk.Model
         /// <value>Customer-facing label name defined by the customer.</value>
         [JsonPropertyName("label")]
         public string Label { get; set; }
+
+        /// <summary>
+        /// Used to track the state of Category
+        /// </summary>
+        [JsonIgnore]
+        [global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
+        public Option<string> CategoryOption { get; private set; }
+
+        /// <summary>
+        /// The fraud category of the label, chosen when the label was created, for example `payment_fraud` or `account_takeover`.
+        /// </summary>
+        /// <value>The fraud category of the label, chosen when the label was created, for example `payment_fraud` or `account_takeover`.</value>
+        [JsonPropertyName("category")]
+        public string Category { get { return this.CategoryOption; } set { this.CategoryOption = new Option<string>(value); } }
 
         /// <summary>
         /// Used to track the state of Prediction
@@ -83,6 +103,34 @@ namespace Fingerprint.ServerSdk.Model
         public double? MlScore { get { return this.MlScoreOption; } set { this.MlScoreOption = new Option<double?>(value); } }
 
         /// <summary>
+        /// Used to track the state of VarVersion
+        /// </summary>
+        [JsonIgnore]
+        [global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
+        public Option<string> VarVersionOption { get; private set; }
+
+        /// <summary>
+        /// The version of the model that produced this prediction. Each label has a separate model for each platform (web, iOS and Android) with its own version, so compare versions only for the same label and platform.
+        /// </summary>
+        /// <value>The version of the model that produced this prediction. Each label has a separate model for each platform (web, iOS and Android) with its own version, so compare versions only for the same label and platform.</value>
+        [JsonPropertyName("version")]
+        public string VarVersion { get { return this.VarVersionOption; } set { this.VarVersionOption = new Option<string>(value); } }
+
+        /// <summary>
+        /// Used to track the state of Threshold
+        /// </summary>
+        [JsonIgnore]
+        [global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
+        public Option<double?> ThresholdOption { get; private set; }
+
+        /// <summary>
+        /// The threshold this prediction used. `prediction` is `true` when `ml_score` is greater than or equal to `threshold`. You can change the threshold for each label in the Dashboard.
+        /// </summary>
+        /// <value>The threshold this prediction used. `prediction` is `true` when `ml_score` is greater than or equal to `threshold`. You can change the threshold for each label in the Dashboard.</value>
+        [JsonPropertyName("threshold")]
+        public double? Threshold { get { return this.ThresholdOption; } set { this.ThresholdOption = new Option<double?>(value); } }
+
+        /// <summary>
         /// Returns the string presentation of the object
         /// </summary>
         /// <returns>String presentation of the object</returns>
@@ -91,8 +139,11 @@ namespace Fingerprint.ServerSdk.Model
             var sb = new StringBuilder();
             sb.Append("class LabelsInner {\n");
             sb.Append("  Label: ").Append(Label).Append("\n");
+            sb.Append("  Category: ").Append(Category).Append("\n");
             sb.Append("  Prediction: ").Append(Prediction).Append("\n");
             sb.Append("  MlScore: ").Append(MlScore).Append("\n");
+            sb.Append("  VarVersion: ").Append(VarVersion).Append("\n");
+            sb.Append("  Threshold: ").Append(Threshold).Append("\n");
             sb.Append("}\n");
             return sb.ToString();
         }
@@ -114,6 +165,18 @@ namespace Fingerprint.ServerSdk.Model
             if (this.MlScoreOption.IsSet && this.MlScoreOption.Value < (double)0)
             {
                 yield return new ValidationResult("Invalid value for MlScore, must be a value greater than or equal to 0.", new [] { "MlScore" });
+            }
+
+            // Threshold (double) maximum
+            if (this.ThresholdOption.IsSet && this.ThresholdOption.Value > (double)1)
+            {
+                yield return new ValidationResult("Invalid value for Threshold, must be a value less than or equal to 1.", new [] { "Threshold" });
+            }
+
+            // Threshold (double) minimum
+            if (this.ThresholdOption.IsSet && this.ThresholdOption.Value < (double)0)
+            {
+                yield return new ValidationResult("Invalid value for Threshold, must be a value greater than or equal to 0.", new [] { "Threshold" });
             }
 
             yield break;
@@ -143,8 +206,11 @@ namespace Fingerprint.ServerSdk.Model
             JsonTokenType startingTokenType = utf8JsonReader.TokenType;
 
             Option<string> label = default;
+            Option<string> category = default;
             Option<bool?> prediction = default;
             Option<double?> mlScore = default;
+            Option<string> varVersion = default;
+            Option<double?> threshold = default;
 
             while (utf8JsonReader.Read())
             {
@@ -164,11 +230,20 @@ namespace Fingerprint.ServerSdk.Model
                         case "label":
                             label = new Option<string>(utf8JsonReader.GetString());
                             break;
+                        case "category":
+                            category = new Option<string>(utf8JsonReader.GetString());
+                            break;
                         case "prediction":
                             prediction = new Option<bool?>(utf8JsonReader.TokenType == JsonTokenType.Null ? (bool?)null : utf8JsonReader.GetBoolean());
                             break;
                         case "ml_score":
                             mlScore = new Option<double?>(utf8JsonReader.TokenType == JsonTokenType.Null ? (double?)null : utf8JsonReader.GetDouble());
+                            break;
+                        case "version":
+                            varVersion = new Option<string>(utf8JsonReader.GetString());
+                            break;
+                        case "threshold":
+                            threshold = new Option<double?>(utf8JsonReader.TokenType == JsonTokenType.Null ? (double?)null : utf8JsonReader.GetDouble());
                             break;
                         default:
                             break;
@@ -182,13 +257,22 @@ namespace Fingerprint.ServerSdk.Model
             if (label.IsSet && label.Value == null)
                 throw new ArgumentNullException(nameof(label), "Property is not nullable for class LabelsInner.");
 
+            if (category.IsSet && category.Value == null)
+                throw new ArgumentNullException(nameof(category), "Property is not nullable for class LabelsInner.");
+
             if (prediction.IsSet && prediction.Value == null)
                 throw new ArgumentNullException(nameof(prediction), "Property is not nullable for class LabelsInner.");
 
             if (mlScore.IsSet && mlScore.Value == null)
                 throw new ArgumentNullException(nameof(mlScore), "Property is not nullable for class LabelsInner.");
 
-            return new LabelsInner(label.Value, prediction, mlScore);
+            if (varVersion.IsSet && varVersion.Value == null)
+                throw new ArgumentNullException(nameof(varVersion), "Property is not nullable for class LabelsInner.");
+
+            if (threshold.IsSet && threshold.Value == null)
+                throw new ArgumentNullException(nameof(threshold), "Property is not nullable for class LabelsInner.");
+
+            return new LabelsInner(label.Value, category, prediction, mlScore, varVersion, threshold);
         }
 
         /// <summary>
@@ -218,13 +302,28 @@ namespace Fingerprint.ServerSdk.Model
             if (labelsInner.Label == null)
                 throw new ArgumentNullException(nameof(labelsInner.Label), "Property is required for class LabelsInner.");
 
+            if (labelsInner.CategoryOption.IsSet && labelsInner.Category == null)
+                throw new ArgumentNullException(nameof(labelsInner.Category), "Property is required for class LabelsInner.");
+
+            if (labelsInner.VarVersionOption.IsSet && labelsInner.VarVersion == null)
+                throw new ArgumentNullException(nameof(labelsInner.VarVersion), "Property is required for class LabelsInner.");
+
             writer.WriteString("label", labelsInner.Label);
+
+            if (labelsInner.CategoryOption.IsSet)
+                writer.WriteString("category", labelsInner.Category);
 
             if (labelsInner.PredictionOption.IsSet)
                 writer.WriteBoolean("prediction", labelsInner.PredictionOption.Value.Value);
 
             if (labelsInner.MlScoreOption.IsSet)
                 writer.WriteNumber("ml_score", labelsInner.MlScoreOption.Value.Value);
+
+            if (labelsInner.VarVersionOption.IsSet)
+                writer.WriteString("version", labelsInner.VarVersion);
+
+            if (labelsInner.ThresholdOption.IsSet)
+                writer.WriteNumber("threshold", labelsInner.ThresholdOption.Value.Value);
         }
     }
 }
