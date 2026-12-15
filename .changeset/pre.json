@@ -4,5 +4,10 @@
   "initialVersions": {
     "fingerprint-server-dotnet-sdk": "8.11.1"
   },
-  "changesets": []
+  "changesets": [
+    "fingerprint-api-interface-methods",
+    "label-submissions-async",
+    "labels-endpoint",
+    "labels-smart-signal-fields"
+  ]
 }

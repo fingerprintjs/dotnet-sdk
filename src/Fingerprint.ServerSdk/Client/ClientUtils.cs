@@ -31,7 +31,7 @@ namespace Fingerprint.ServerSdk.Client
         /// <summary>
         /// .NET SDK Client Version
         /// </summary>
-        public const string ClientVersion = "8.11.1";
+        public const string ClientVersion = "8.12.0-test.0";
 
 
         /// <summary>

@@ -1,5 +1,14 @@
 # Fingerprint Server Dotnet SDK
 
+## 8.12.0-test.0
+
+### Minor Changes
+
+- **api**: `IFingerprintApi` has new Fraud Labels methods: `SubmitEventFraudLabelsAsync`, `SubmitBulkFraudLabelsAsync`, `StartFraudLabelsUploadAsync`, `ListLabelSubmissionsAsync`, `GetLabelSubmissionAsync`, plus their `OrDefaultAsync` variants. Custom implementations of `IFingerprintApi` (for example, hand-written test doubles) must add these methods. ([1d7fae2](https://github.com/fingerprintjs/dotnet-sdk/commit/1d7fae2644b2661237697b4cc1538c4d82e140f8))
+- **labels**: Add `POST /labels/bulk` and `POST /labels/upload` for async Fraud Label submissions, and `GET /label-submissions` / `GET /label-submissions/{source_id}` for tracking submission status ([a22a755](https://github.com/fingerprintjs/dotnet-sdk/commit/a22a75509c80f7bed9d8e225878a358db12800bb))
+- **labels**: Add `POST /labels` endpoint (`submitEventFraudLabels`) for submitting confirmed fraud outcomes on events ([a22a755](https://github.com/fingerprintjs/dotnet-sdk/commit/a22a75509c80f7bed9d8e225878a358db12800bb))
+- **events**: Add `category`, `version`, and `threshold` fields to `Labels` smart signal items ([a22a755](https://github.com/fingerprintjs/dotnet-sdk/commit/a22a75509c80f7bed9d8e225878a358db12800bb))
+
 ## 8.11.1
 
 ### Patch Changes
