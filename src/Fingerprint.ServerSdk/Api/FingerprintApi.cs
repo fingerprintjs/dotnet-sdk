@@ -85,7 +85,7 @@ namespace Fingerprint.ServerSdk.Api
         /// Get a label submission
         /// </summary>
         /// <remarks>
-        /// Gets the status of an async label submission, made through `POST /labels/bulk`, `POST /labels/upload` or the Dashboard. Submission details are retained for 30 days.  Poll until `status` is `completed` or `failed`. While the submission is `queued` or `running`, the totals and `errors` reflect the batches processed so far.  `errors` maps an event ID to the problems found with that event. Problems not tied to a single event, such as an invalid file header or a row whose event ID couldn't be read, are listed in `submission_errors`. At most 25 errors are kept for each error code, across both fields.  Error codes for events and rows: - `invalid_event_id` - the event ID isn't a valid Fingerprint event ID. - `malformed_event_id` - the event ID can't be looked up. - `unknown_event_id` - no event with this ID exists in the workspace. - `event_too_old` - the event is older than the submission allows. - `duplicate_event_id` - the event appears more than once in the submission. - `duplicate_label` - a label is set more than once for the same event, or a CSV label column appears twice. - `unsupported_client_type` - the event is from a platform Fraud Score doesn't support.  Error codes for CSV uploads only: - `file_too_large`, `too_many_rows` - the file exceeds the size or row limit. - `empty_file`, `invalid_header`, `unsupported_encoding`, `unsupported_file_format` - the file can't be read. - `unreadable_row`, `wrong_column_count`, `invalid_label_value`, `row_too_large` - a row can't be processed.  Error code for the submission as a whole: - `events_not_written` - the submission failed before all its events were written. Submit them again.  Fraud Score can also reject an event with its own error code. 
+        /// Gets the status of an async label submission, made through `POST /labels/bulk`, `POST /labels/upload` or the Dashboard. Submission details are retained for 30 days.  Poll until `status` is `completed`, `failed` or `expired`. While the submission is `queued` or `running`, the totals and `errors` reflect the batches processed so far.  `errors` maps an event ID to the problems found with that event. Problems not tied to a single event, such as an invalid file header or a row whose event ID couldn't be read, are listed in `submission_errors`. At most 25 errors are kept for each error code, across both fields.  Error codes for events and rows: - `invalid_event_id` - the event ID isn't a valid Fingerprint event ID. - `malformed_event_id` - the event ID can't be looked up. - `unknown_event_id` - no event with this ID exists in the workspace. - `event_too_old` - the event is older than the submission allows. - `duplicate_event_id` - the event appears more than once in the submission. - `duplicate_label` - a label is set more than once for the same event, or a CSV label column appears twice. - `unsupported_client_type` - the event is from a platform Fraud Score doesn't support.  Error codes for CSV uploads only: - `file_too_large`, `too_many_rows` - the file exceeds the size or row limit. - `empty_file`, `invalid_header`, `unsupported_encoding`, `unsupported_file_format` - the file can't be read. - `unreadable_row`, `wrong_column_count`, `invalid_label_value`, `row_too_large` - a row can't be processed.  Error code for the submission as a whole: - `events_not_written` - the submission failed before all its events were written. Submit them again.  Fraud Score can also reject an event with its own error code. 
         /// </remarks>
         /// <exception cref="ApiException">Thrown when fails to make API call</exception>
         /// <param name="sourceId">The submission's ID, the `source_id` returned when it was submitted through `POST /labels/bulk` or `POST /labels/upload`, or listed by `GET /label-submissions`.</param>
@@ -97,7 +97,7 @@ namespace Fingerprint.ServerSdk.Api
         /// Get a label submission
         /// </summary>
         /// <remarks>
-        /// Gets the status of an async label submission, made through `POST /labels/bulk`, `POST /labels/upload` or the Dashboard. Submission details are retained for 30 days.  Poll until `status` is `completed` or `failed`. While the submission is `queued` or `running`, the totals and `errors` reflect the batches processed so far.  `errors` maps an event ID to the problems found with that event. Problems not tied to a single event, such as an invalid file header or a row whose event ID couldn't be read, are listed in `submission_errors`. At most 25 errors are kept for each error code, across both fields.  Error codes for events and rows: - `invalid_event_id` - the event ID isn't a valid Fingerprint event ID. - `malformed_event_id` - the event ID can't be looked up. - `unknown_event_id` - no event with this ID exists in the workspace. - `event_too_old` - the event is older than the submission allows. - `duplicate_event_id` - the event appears more than once in the submission. - `duplicate_label` - a label is set more than once for the same event, or a CSV label column appears twice. - `unsupported_client_type` - the event is from a platform Fraud Score doesn't support.  Error codes for CSV uploads only: - `file_too_large`, `too_many_rows` - the file exceeds the size or row limit. - `empty_file`, `invalid_header`, `unsupported_encoding`, `unsupported_file_format` - the file can't be read. - `unreadable_row`, `wrong_column_count`, `invalid_label_value`, `row_too_large` - a row can't be processed.  Error code for the submission as a whole: - `events_not_written` - the submission failed before all its events were written. Submit them again.  Fraud Score can also reject an event with its own error code. 
+        /// Gets the status of an async label submission, made through `POST /labels/bulk`, `POST /labels/upload` or the Dashboard. Submission details are retained for 30 days.  Poll until `status` is `completed`, `failed` or `expired`. While the submission is `queued` or `running`, the totals and `errors` reflect the batches processed so far.  `errors` maps an event ID to the problems found with that event. Problems not tied to a single event, such as an invalid file header or a row whose event ID couldn't be read, are listed in `submission_errors`. At most 25 errors are kept for each error code, across both fields.  Error codes for events and rows: - `invalid_event_id` - the event ID isn't a valid Fingerprint event ID. - `malformed_event_id` - the event ID can't be looked up. - `unknown_event_id` - no event with this ID exists in the workspace. - `event_too_old` - the event is older than the submission allows. - `duplicate_event_id` - the event appears more than once in the submission. - `duplicate_label` - a label is set more than once for the same event, or a CSV label column appears twice. - `unsupported_client_type` - the event is from a platform Fraud Score doesn't support.  Error codes for CSV uploads only: - `file_too_large`, `too_many_rows` - the file exceeds the size or row limit. - `empty_file`, `invalid_header`, `unsupported_encoding`, `unsupported_file_format` - the file can't be read. - `unreadable_row`, `wrong_column_count`, `invalid_label_value`, `row_too_large` - a row can't be processed.  Error code for the submission as a whole: - `events_not_written` - the submission failed before all its events were written. Submit them again.  Fraud Score can also reject an event with its own error code. 
         /// </remarks>
         /// <param name="sourceId">The submission's ID, the `source_id` returned when it was submitted through `POST /labels/bulk` or `POST /labels/upload`, or listed by `GET /label-submissions`.</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
@@ -181,7 +181,7 @@ namespace Fingerprint.ServerSdk.Api
         /// Submit a batch of Fraud Labels
         /// </summary>
         /// <remarks>
-        /// Submits a batch of label updates. Accepts event IDs up to six months old, and a maximum of 1,000 events at a time. The submission is processed asynchronously — a `202` response indicates the submitted data passed structural and semantic validation (fields are typed correctly, required fields are present, events are not too old). A `422` with `status: rejected` means nothing in the submission was queued; see `errors`.  Track the queued submission's progress and per-event results with `GET /label-submissions/{source_id}`, using the `source_id` from the `202` response.  The six-month limit is longer than the 30 days that `POST /labels` accepts, because bulk submissions look events up asynchronously in long-term storage instead of recent event storage. To label events older than 30 days, use this endpoint or a CSV upload. 
+        /// Submits a batch of label updates. Accepts event IDs up to six months old, and a maximum of 1,000 events at a time. The submission is processed asynchronously — a `202` response indicates the submitted data passed structural and semantic validation (fields are typed correctly, required fields are present, events are not too old). A `422` means nothing in the submission was queued; its `label_submission_errors` says why.  Track the queued submission's progress and per-event results with `GET /label-submissions/{source_id}`, using the `source_id` from the `202` response.  The six-month limit is longer than the 30 days that `POST /labels` accepts, because bulk submissions look events up asynchronously in long-term storage instead of recent event storage. To label events older than 30 days, use this endpoint or a CSV upload. 
         /// </remarks>
         /// <exception cref="ApiException">Thrown when fails to make API call</exception>
         /// <param name="labelSubmissionBulkRequest"></param>
@@ -193,7 +193,7 @@ namespace Fingerprint.ServerSdk.Api
         /// Submit a batch of Fraud Labels
         /// </summary>
         /// <remarks>
-        /// Submits a batch of label updates. Accepts event IDs up to six months old, and a maximum of 1,000 events at a time. The submission is processed asynchronously — a `202` response indicates the submitted data passed structural and semantic validation (fields are typed correctly, required fields are present, events are not too old). A `422` with `status: rejected` means nothing in the submission was queued; see `errors`.  Track the queued submission's progress and per-event results with `GET /label-submissions/{source_id}`, using the `source_id` from the `202` response.  The six-month limit is longer than the 30 days that `POST /labels` accepts, because bulk submissions look events up asynchronously in long-term storage instead of recent event storage. To label events older than 30 days, use this endpoint or a CSV upload. 
+        /// Submits a batch of label updates. Accepts event IDs up to six months old, and a maximum of 1,000 events at a time. The submission is processed asynchronously — a `202` response indicates the submitted data passed structural and semantic validation (fields are typed correctly, required fields are present, events are not too old). A `422` means nothing in the submission was queued; its `label_submission_errors` says why.  Track the queued submission's progress and per-event results with `GET /label-submissions/{source_id}`, using the `source_id` from the `202` response.  The six-month limit is longer than the 30 days that `POST /labels` accepts, because bulk submissions look events up asynchronously in long-term storage instead of recent event storage. To label events older than 30 days, use this endpoint or a CSV upload. 
         /// </remarks>
         /// <param name="labelSubmissionBulkRequest"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
@@ -204,7 +204,7 @@ namespace Fingerprint.ServerSdk.Api
         /// Submit Fraud Labels for an event
         /// </summary>
         /// <remarks>
-        /// Submits labels for a single event, no more than 30 days old. The submission is processed synchronously — a `200` response means the labels were stored (`status: applied`), or that the event already had them (`status: unchanged`). A `422` with `status: rejected` means the labels were not stored; see `errors`. 
+        /// Submits labels for a single event, no more than 30 days old. The submission is processed synchronously — a `200` response means the labels were stored (`status: applied`), or that the event already had them (`status: unchanged`). A `422` means the labels were not stored; its `label_submission_errors` says why. 
         /// </remarks>
         /// <exception cref="ApiException">Thrown when fails to make API call</exception>
         /// <param name="labelSubmissionEventRequest"></param>
@@ -216,7 +216,7 @@ namespace Fingerprint.ServerSdk.Api
         /// Submit Fraud Labels for an event
         /// </summary>
         /// <remarks>
-        /// Submits labels for a single event, no more than 30 days old. The submission is processed synchronously — a `200` response means the labels were stored (`status: applied`), or that the event already had them (`status: unchanged`). A `422` with `status: rejected` means the labels were not stored; see `errors`. 
+        /// Submits labels for a single event, no more than 30 days old. The submission is processed synchronously — a `200` response means the labels were stored (`status: applied`), or that the event already had them (`status: unchanged`). A `422` means the labels were not stored; its `label_submission_errors` says why. 
         /// </remarks>
         /// <param name="labelSubmissionEventRequest"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
@@ -1473,7 +1473,7 @@ namespace Fingerprint.ServerSdk.Api
     /// <summary>
     /// The <see cref="ISubmitBulkFraudLabelsApiResponse"/>
     /// </summary>
-    public interface ISubmitBulkFraudLabelsApiResponse : Fingerprint.ServerSdk.Client.IApiResponse, IAccepted<Fingerprint.ServerSdk.Model.LabelSubmissionBulkResult>, IBadRequest<Fingerprint.ServerSdk.Model.ErrorResponse>, IForbidden<Fingerprint.ServerSdk.Model.ErrorResponse>, IContentTooLarge<Fingerprint.ServerSdk.Model.ErrorResponse>, IUnprocessableContent<Fingerprint.ServerSdk.Model.LabelSubmissionBulkResult>, ITooManyRequests<Fingerprint.ServerSdk.Model.ErrorResponse>, IInternalServerError<Fingerprint.ServerSdk.Model.ErrorResponse>
+    public interface ISubmitBulkFraudLabelsApiResponse : Fingerprint.ServerSdk.Client.IApiResponse, IAccepted<Fingerprint.ServerSdk.Model.LabelSubmissionBulkResult>, IBadRequest<Fingerprint.ServerSdk.Model.ErrorResponse>, IForbidden<Fingerprint.ServerSdk.Model.ErrorResponse>, IContentTooLarge<Fingerprint.ServerSdk.Model.ErrorResponse>, IUnprocessableContent<Fingerprint.ServerSdk.Model.LabelSubmissionRejectedError>, ITooManyRequests<Fingerprint.ServerSdk.Model.ErrorResponse>, IInternalServerError<Fingerprint.ServerSdk.Model.ErrorResponse>
     {
         /// <summary>
         /// Returns true if the response is 202 Accepted
@@ -1521,7 +1521,7 @@ namespace Fingerprint.ServerSdk.Api
     /// <summary>
     /// The <see cref="ISubmitEventFraudLabelsApiResponse"/>
     /// </summary>
-    public interface ISubmitEventFraudLabelsApiResponse : Fingerprint.ServerSdk.Client.IApiResponse, IOk<Fingerprint.ServerSdk.Model.LabelSubmissionEventResult>, IBadRequest<Fingerprint.ServerSdk.Model.ErrorResponse>, IForbidden<Fingerprint.ServerSdk.Model.ErrorResponse>, IContentTooLarge<Fingerprint.ServerSdk.Model.ErrorResponse>, IUnprocessableContent<Fingerprint.ServerSdk.Model.LabelSubmissionEventResult>, ITooManyRequests<Fingerprint.ServerSdk.Model.ErrorResponse>, IInternalServerError<Fingerprint.ServerSdk.Model.ErrorResponse>, IServiceUnavailable<Fingerprint.ServerSdk.Model.ErrorResponse>
+    public interface ISubmitEventFraudLabelsApiResponse : Fingerprint.ServerSdk.Client.IApiResponse, IOk<Fingerprint.ServerSdk.Model.LabelSubmissionEventResult>, IBadRequest<Fingerprint.ServerSdk.Model.ErrorResponse>, IForbidden<Fingerprint.ServerSdk.Model.ErrorResponse>, IContentTooLarge<Fingerprint.ServerSdk.Model.ErrorResponse>, IUnprocessableContent<Fingerprint.ServerSdk.Model.LabelSubmissionRejectedError>, ITooManyRequests<Fingerprint.ServerSdk.Model.ErrorResponse>, IInternalServerError<Fingerprint.ServerSdk.Model.ErrorResponse>, IServiceUnavailable<Fingerprint.ServerSdk.Model.ErrorResponse>
     {
         /// <summary>
         /// Returns true if the response is 200 Ok
@@ -2836,7 +2836,7 @@ namespace Fingerprint.ServerSdk.Api
         partial void OnErrorGetLabelSubmission(ref bool suppressDefaultLogLocalVar, Exception exceptionLocalVar, string pathFormatLocalVar, string pathLocalVar, string sourceId);
 
         /// <summary>
-        /// Get a label submission Gets the status of an async label submission, made through `POST /labels/bulk`, `POST /labels/upload` or the Dashboard. Submission details are retained for 30 days.  Poll until `status` is `completed` or `failed`. While the submission is `queued` or `running`, the totals and `errors` reflect the batches processed so far.  `errors` maps an event ID to the problems found with that event. Problems not tied to a single event, such as an invalid file header or a row whose event ID couldn't be read, are listed in `submission_errors`. At most 25 errors are kept for each error code, across both fields.  Error codes for events and rows: - `invalid_event_id` - the event ID isn't a valid Fingerprint event ID. - `malformed_event_id` - the event ID can't be looked up. - `unknown_event_id` - no event with this ID exists in the workspace. - `event_too_old` - the event is older than the submission allows. - `duplicate_event_id` - the event appears more than once in the submission. - `duplicate_label` - a label is set more than once for the same event, or a CSV label column appears twice. - `unsupported_client_type` - the event is from a platform Fraud Score doesn't support.  Error codes for CSV uploads only: - `file_too_large`, `too_many_rows` - the file exceeds the size or row limit. - `empty_file`, `invalid_header`, `unsupported_encoding`, `unsupported_file_format` - the file can't be read. - `unreadable_row`, `wrong_column_count`, `invalid_label_value`, `row_too_large` - a row can't be processed.  Error code for the submission as a whole: - `events_not_written` - the submission failed before all its events were written. Submit them again.  Fraud Score can also reject an event with its own error code. 
+        /// Get a label submission Gets the status of an async label submission, made through `POST /labels/bulk`, `POST /labels/upload` or the Dashboard. Submission details are retained for 30 days.  Poll until `status` is `completed`, `failed` or `expired`. While the submission is `queued` or `running`, the totals and `errors` reflect the batches processed so far.  `errors` maps an event ID to the problems found with that event. Problems not tied to a single event, such as an invalid file header or a row whose event ID couldn't be read, are listed in `submission_errors`. At most 25 errors are kept for each error code, across both fields.  Error codes for events and rows: - `invalid_event_id` - the event ID isn't a valid Fingerprint event ID. - `malformed_event_id` - the event ID can't be looked up. - `unknown_event_id` - no event with this ID exists in the workspace. - `event_too_old` - the event is older than the submission allows. - `duplicate_event_id` - the event appears more than once in the submission. - `duplicate_label` - a label is set more than once for the same event, or a CSV label column appears twice. - `unsupported_client_type` - the event is from a platform Fraud Score doesn't support.  Error codes for CSV uploads only: - `file_too_large`, `too_many_rows` - the file exceeds the size or row limit. - `empty_file`, `invalid_header`, `unsupported_encoding`, `unsupported_file_format` - the file can't be read. - `unreadable_row`, `wrong_column_count`, `invalid_label_value`, `row_too_large` - a row can't be processed.  Error code for the submission as a whole: - `events_not_written` - the submission failed before all its events were written. Submit them again.  Fraud Score can also reject an event with its own error code. 
         /// </summary>
         /// <param name="sourceId">The submission's ID, the `source_id` returned when it was submitted through `POST /labels/bulk` or `POST /labels/upload`, or listed by `GET /label-submissions`.</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
@@ -2857,7 +2857,7 @@ namespace Fingerprint.ServerSdk.Api
         /// Get a label submission
         /// </summary>
         /// <remarks>
-        /// Gets the status of an async label submission, made through `POST /labels/bulk`, `POST /labels/upload` or the Dashboard. Submission details are retained for 30 days.  Poll until `status` is `completed` or `failed`. While the submission is `queued` or `running`, the totals and `errors` reflect the batches processed so far.  `errors` maps an event ID to the problems found with that event. Problems not tied to a single event, such as an invalid file header or a row whose event ID couldn't be read, are listed in `submission_errors`. At most 25 errors are kept for each error code, across both fields.  Error codes for events and rows: - `invalid_event_id` - the event ID isn't a valid Fingerprint event ID. - `malformed_event_id` - the event ID can't be looked up. - `unknown_event_id` - no event with this ID exists in the workspace. - `event_too_old` - the event is older than the submission allows. - `duplicate_event_id` - the event appears more than once in the submission. - `duplicate_label` - a label is set more than once for the same event, or a CSV label column appears twice. - `unsupported_client_type` - the event is from a platform Fraud Score doesn't support.  Error codes for CSV uploads only: - `file_too_large`, `too_many_rows` - the file exceeds the size or row limit. - `empty_file`, `invalid_header`, `unsupported_encoding`, `unsupported_file_format` - the file can't be read. - `unreadable_row`, `wrong_column_count`, `invalid_label_value`, `row_too_large` - a row can't be processed.  Error code for the submission as a whole: - `events_not_written` - the submission failed before all its events were written. Submit them again.  Fraud Score can also reject an event with its own error code. 
+        /// Gets the status of an async label submission, made through `POST /labels/bulk`, `POST /labels/upload` or the Dashboard. Submission details are retained for 30 days.  Poll until `status` is `completed`, `failed` or `expired`. While the submission is `queued` or `running`, the totals and `errors` reflect the batches processed so far.  `errors` maps an event ID to the problems found with that event. Problems not tied to a single event, such as an invalid file header or a row whose event ID couldn't be read, are listed in `submission_errors`. At most 25 errors are kept for each error code, across both fields.  Error codes for events and rows: - `invalid_event_id` - the event ID isn't a valid Fingerprint event ID. - `malformed_event_id` - the event ID can't be looked up. - `unknown_event_id` - no event with this ID exists in the workspace. - `event_too_old` - the event is older than the submission allows. - `duplicate_event_id` - the event appears more than once in the submission. - `duplicate_label` - a label is set more than once for the same event, or a CSV label column appears twice. - `unsupported_client_type` - the event is from a platform Fraud Score doesn't support.  Error codes for CSV uploads only: - `file_too_large`, `too_many_rows` - the file exceeds the size or row limit. - `empty_file`, `invalid_header`, `unsupported_encoding`, `unsupported_file_format` - the file can't be read. - `unreadable_row`, `wrong_column_count`, `invalid_label_value`, `row_too_large` - a row can't be processed.  Error code for the submission as a whole: - `events_not_written` - the submission failed before all its events were written. Submit them again.  Fraud Score can also reject an event with its own error code. 
         /// </remarks>
         /// <exception cref="ApiException">Thrown when fails to make API call</exception>
         /// <param name="sourceId">The submission's ID, the `source_id` returned when it was submitted through `POST /labels/bulk` or `POST /labels/upload`, or listed by `GET /label-submissions`.</param>
@@ -5250,7 +5250,7 @@ namespace Fingerprint.ServerSdk.Api
         partial void OnErrorSubmitBulkFraudLabels(ref bool suppressDefaultLogLocalVar, Exception exceptionLocalVar, string pathFormatLocalVar, string pathLocalVar, LabelSubmissionBulkRequest labelSubmissionBulkRequest);
 
         /// <summary>
-        /// Submit a batch of Fraud Labels Submits a batch of label updates. Accepts event IDs up to six months old, and a maximum of 1,000 events at a time. The submission is processed asynchronously — a `202` response indicates the submitted data passed structural and semantic validation (fields are typed correctly, required fields are present, events are not too old). A `422` with `status: rejected` means nothing in the submission was queued; see `errors`.  Track the queued submission's progress and per-event results with `GET /label-submissions/{source_id}`, using the `source_id` from the `202` response.  The six-month limit is longer than the 30 days that `POST /labels` accepts, because bulk submissions look events up asynchronously in long-term storage instead of recent event storage. To label events older than 30 days, use this endpoint or a CSV upload. 
+        /// Submit a batch of Fraud Labels Submits a batch of label updates. Accepts event IDs up to six months old, and a maximum of 1,000 events at a time. The submission is processed asynchronously — a `202` response indicates the submitted data passed structural and semantic validation (fields are typed correctly, required fields are present, events are not too old). A `422` means nothing in the submission was queued; its `label_submission_errors` says why.  Track the queued submission's progress and per-event results with `GET /label-submissions/{source_id}`, using the `source_id` from the `202` response.  The six-month limit is longer than the 30 days that `POST /labels` accepts, because bulk submissions look events up asynchronously in long-term storage instead of recent event storage. To label events older than 30 days, use this endpoint or a CSV upload. 
         /// </summary>
         /// <param name="labelSubmissionBulkRequest"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
@@ -5271,7 +5271,7 @@ namespace Fingerprint.ServerSdk.Api
         /// Submit a batch of Fraud Labels
         /// </summary>
         /// <remarks>
-        /// Submits a batch of label updates. Accepts event IDs up to six months old, and a maximum of 1,000 events at a time. The submission is processed asynchronously — a `202` response indicates the submitted data passed structural and semantic validation (fields are typed correctly, required fields are present, events are not too old). A `422` with `status: rejected` means nothing in the submission was queued; see `errors`.  Track the queued submission's progress and per-event results with `GET /label-submissions/{source_id}`, using the `source_id` from the `202` response.  The six-month limit is longer than the 30 days that `POST /labels` accepts, because bulk submissions look events up asynchronously in long-term storage instead of recent event storage. To label events older than 30 days, use this endpoint or a CSV upload. 
+        /// Submits a batch of label updates. Accepts event IDs up to six months old, and a maximum of 1,000 events at a time. The submission is processed asynchronously — a `202` response indicates the submitted data passed structural and semantic validation (fields are typed correctly, required fields are present, events are not too old). A `422` means nothing in the submission was queued; its `label_submission_errors` says why.  Track the queued submission's progress and per-event results with `GET /label-submissions/{source_id}`, using the `source_id` from the `202` response.  The six-month limit is longer than the 30 days that `POST /labels` accepts, because bulk submissions look events up asynchronously in long-term storage instead of recent event storage. To label events older than 30 days, use this endpoint or a CSV upload. 
         /// </remarks>
         /// <exception cref="ApiException">Thrown when fails to make API call</exception>
         /// <param name="labelSubmissionBulkRequest"></param>
@@ -5580,11 +5580,11 @@ namespace Fingerprint.ServerSdk.Api
             /// Deserializes the response if the response is 422 UnprocessableContent
             /// </summary>
             /// <returns></returns>
-            public Fingerprint.ServerSdk.Model.LabelSubmissionBulkResult UnprocessableContent()
+            public Fingerprint.ServerSdk.Model.LabelSubmissionRejectedError UnprocessableContent()
             {
                 // This logic may be modified with the AsModel.mustache template
                 return IsUnprocessableContent
-                    ? System.Text.Json.JsonSerializer.Deserialize<Fingerprint.ServerSdk.Model.LabelSubmissionBulkResult>(RawContent, _jsonSerializerOptions)
+                    ? System.Text.Json.JsonSerializer.Deserialize<Fingerprint.ServerSdk.Model.LabelSubmissionRejectedError>(RawContent, _jsonSerializerOptions)
                     : default;
             }
 
@@ -5593,7 +5593,7 @@ namespace Fingerprint.ServerSdk.Api
             /// </summary>
             /// <param name="result"></param>
             /// <returns></returns>
-            public bool TryUnprocessableContent(out Fingerprint.ServerSdk.Model.LabelSubmissionBulkResult result)
+            public bool TryUnprocessableContent(out Fingerprint.ServerSdk.Model.LabelSubmissionRejectedError result)
             {
                 result = null;
 
@@ -5758,7 +5758,7 @@ namespace Fingerprint.ServerSdk.Api
         partial void OnErrorSubmitEventFraudLabels(ref bool suppressDefaultLogLocalVar, Exception exceptionLocalVar, string pathFormatLocalVar, string pathLocalVar, LabelSubmissionEventRequest labelSubmissionEventRequest);
 
         /// <summary>
-        /// Submit Fraud Labels for an event Submits labels for a single event, no more than 30 days old. The submission is processed synchronously — a `200` response means the labels were stored (`status: applied`), or that the event already had them (`status: unchanged`). A `422` with `status: rejected` means the labels were not stored; see `errors`. 
+        /// Submit Fraud Labels for an event Submits labels for a single event, no more than 30 days old. The submission is processed synchronously — a `200` response means the labels were stored (`status: applied`), or that the event already had them (`status: unchanged`). A `422` means the labels were not stored; its `label_submission_errors` says why. 
         /// </summary>
         /// <param name="labelSubmissionEventRequest"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
@@ -5779,7 +5779,7 @@ namespace Fingerprint.ServerSdk.Api
         /// Submit Fraud Labels for an event
         /// </summary>
         /// <remarks>
-        /// Submits labels for a single event, no more than 30 days old. The submission is processed synchronously — a `200` response means the labels were stored (`status: applied`), or that the event already had them (`status: unchanged`). A `422` with `status: rejected` means the labels were not stored; see `errors`. 
+        /// Submits labels for a single event, no more than 30 days old. The submission is processed synchronously — a `200` response means the labels were stored (`status: applied`), or that the event already had them (`status: unchanged`). A `422` means the labels were not stored; its `label_submission_errors` says why. 
         /// </remarks>
         /// <exception cref="ApiException">Thrown when fails to make API call</exception>
         /// <param name="labelSubmissionEventRequest"></param>
@@ -6088,11 +6088,11 @@ namespace Fingerprint.ServerSdk.Api
             /// Deserializes the response if the response is 422 UnprocessableContent
             /// </summary>
             /// <returns></returns>
-            public Fingerprint.ServerSdk.Model.LabelSubmissionEventResult UnprocessableContent()
+            public Fingerprint.ServerSdk.Model.LabelSubmissionRejectedError UnprocessableContent()
             {
                 // This logic may be modified with the AsModel.mustache template
                 return IsUnprocessableContent
-                    ? System.Text.Json.JsonSerializer.Deserialize<Fingerprint.ServerSdk.Model.LabelSubmissionEventResult>(RawContent, _jsonSerializerOptions)
+                    ? System.Text.Json.JsonSerializer.Deserialize<Fingerprint.ServerSdk.Model.LabelSubmissionRejectedError>(RawContent, _jsonSerializerOptions)
                     : default;
             }
 
@@ -6101,7 +6101,7 @@ namespace Fingerprint.ServerSdk.Api
             /// </summary>
             /// <param name="result"></param>
             /// <returns></returns>
-            public bool TryUnprocessableContent(out Fingerprint.ServerSdk.Model.LabelSubmissionEventResult result)
+            public bool TryUnprocessableContent(out Fingerprint.ServerSdk.Model.LabelSubmissionRejectedError result)
             {
                 result = null;
 

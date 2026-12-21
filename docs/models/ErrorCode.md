@@ -25,4 +25,7 @@ Error code:
 * `ruleset_not_found` - The specified ruleset was not found. It never existed or it has been deleted.
 * `label_submission_not_found` - The specified label submission was not found. It never existed, or it is
   older than the 30 days submissions are retained for.
+* `label_submission_rejected` - The label submission is well-formed, but it contains events that can't be
+  labeled, so it was rejected in full: nothing was stored or queued. See `label_submission_errors` for the
+  reasons for each event.
 

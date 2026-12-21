@@ -43,6 +43,7 @@ docs/models/LabelSubmissionEventOutcome.md
 docs/models/LabelSubmissionEventRequest.md
 docs/models/LabelSubmissionEventResult.md
 docs/models/LabelSubmissionLabel.md
+docs/models/LabelSubmissionRejectedError.md
 docs/models/LabelSubmissionSearch.md
 docs/models/LabelSubmissionStatus.md
 docs/models/LabelSubmissionUploadDestination.md
@@ -75,6 +76,7 @@ docs/models/Velocity.md
 docs/models/VelocityData.md
 docs/models/VpnConfidence.md
 docs/models/VpnMethods.md
+docs/models/VpnOriginCountryConfidence.md
 docs/models/WebGlBasics.md
 docs/models/WebGlExtensions.md
 docs/models/WebhookValidation.md
@@ -145,6 +147,7 @@ src/Fingerprint.ServerSdk/Model/LabelSubmissionEventOutcome.cs
 src/Fingerprint.ServerSdk/Model/LabelSubmissionEventRequest.cs
 src/Fingerprint.ServerSdk/Model/LabelSubmissionEventResult.cs
 src/Fingerprint.ServerSdk/Model/LabelSubmissionLabel.cs
+src/Fingerprint.ServerSdk/Model/LabelSubmissionRejectedError.cs
 src/Fingerprint.ServerSdk/Model/LabelSubmissionSearch.cs
 src/Fingerprint.ServerSdk/Model/LabelSubmissionStatus.cs
 src/Fingerprint.ServerSdk/Model/LabelSubmissionUploadDestination.cs
@@ -176,6 +179,7 @@ src/Fingerprint.ServerSdk/Model/Velocity.cs
 src/Fingerprint.ServerSdk/Model/VelocityData.cs
 src/Fingerprint.ServerSdk/Model/VpnConfidence.cs
 src/Fingerprint.ServerSdk/Model/VpnMethods.cs
+src/Fingerprint.ServerSdk/Model/VpnOriginCountryConfidence.cs
 src/Fingerprint.ServerSdk/Model/WebGlBasics.cs
 src/Fingerprint.ServerSdk/Model/WebGlExtensions.cs
 src/Fingerprint.ServerSdk/README.md

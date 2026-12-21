@@ -116,6 +116,7 @@ namespace Fingerprint.ServerSdk.Client
             _jsonOptions.Converters.Add(new LabelSubmissionEventRequestJsonConverter());
             _jsonOptions.Converters.Add(new LabelSubmissionEventResultJsonConverter());
             _jsonOptions.Converters.Add(new LabelSubmissionLabelJsonConverter());
+            _jsonOptions.Converters.Add(new LabelSubmissionRejectedErrorJsonConverter());
             _jsonOptions.Converters.Add(new LabelSubmissionSearchJsonConverter());
             _jsonOptions.Converters.Add(new LabelSubmissionStatusJsonConverter());
             _jsonOptions.Converters.Add(new LabelSubmissionStatusNullableJsonConverter());
@@ -160,6 +161,8 @@ namespace Fingerprint.ServerSdk.Client
             _jsonOptions.Converters.Add(new VpnConfidenceJsonConverter());
             _jsonOptions.Converters.Add(new VpnConfidenceNullableJsonConverter());
             _jsonOptions.Converters.Add(new VpnMethodsJsonConverter());
+            _jsonOptions.Converters.Add(new VpnOriginCountryConfidenceJsonConverter());
+            _jsonOptions.Converters.Add(new VpnOriginCountryConfidenceNullableJsonConverter());
             _jsonOptions.Converters.Add(new WebGlBasicsJsonConverter());
             _jsonOptions.Converters.Add(new WebGlExtensionsJsonConverter());
             JsonSerializerOptionsProvider jsonSerializerOptionsProvider = new JsonSerializerOptionsProvider(_jsonOptions);

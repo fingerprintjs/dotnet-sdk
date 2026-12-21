@@ -25,9 +25,9 @@ using Fingerprint.ServerSdk.Client;
 namespace Fingerprint.ServerSdk.Model
 {
     /// <summary>
-    /// The result of labelling the event: * `applied` - The labels were stored, changing the event's labelled state. * `unchanged` - The event's labelled state already matched every submitted label, nothing was changed. * `rejected` - The labels could not be stored, and the event's labelled state is unchanged. See `errors`. 
+    /// The result of labeling the event: * `applied` - The labels were stored, changing the event's labeled state. * `unchanged` - The event's labeled state already matched every submitted label, nothing was changed. 
     /// </summary>
-    /// <value>The result of labelling the event: * `applied` - The labels were stored, changing the event's labelled state. * `unchanged` - The event's labelled state already matched every submitted label, nothing was changed. * `rejected` - The labels could not be stored, and the event's labelled state is unchanged. See `errors`. </value>
+    /// <value>The result of labeling the event: * `applied` - The labels were stored, changing the event's labeled state. * `unchanged` - The event's labeled state already matched every submitted label, nothing was changed. </value>
     public enum LabelSubmissionEventOutcome
     {
         /// <summary>
@@ -39,11 +39,6 @@ namespace Fingerprint.ServerSdk.Model
         /// Enum Unchanged for value: unchanged
         /// </summary>
         Unchanged = 2,
-
-        /// <summary>
-        /// Enum Rejected for value: rejected
-        /// </summary>
-        Rejected = 3,
 
         /// <summary>
         /// Catch-all value used when the API returns an enum value that this version of the SDK does not recognize. Upgrade the SDK to a version that supports the value.
@@ -69,9 +64,6 @@ namespace Fingerprint.ServerSdk.Model
             if (value.Equals("unchanged"))
                 return LabelSubmissionEventOutcome.Unchanged;
 
-            if (value.Equals("rejected"))
-                return LabelSubmissionEventOutcome.Rejected;
-
             throw new NotImplementedException($"Could not convert value to type LabelSubmissionEventOutcome: '{value}'");
         }
 
@@ -87,9 +79,6 @@ namespace Fingerprint.ServerSdk.Model
 
             if (value.Equals("unchanged"))
                 return LabelSubmissionEventOutcome.Unchanged;
-
-            if (value.Equals("rejected"))
-                return LabelSubmissionEventOutcome.Rejected;
 
             return LabelSubmissionEventOutcome.UnsupportedValueSdkUpgradeRequired;
         }
@@ -107,9 +96,6 @@ namespace Fingerprint.ServerSdk.Model
 
             if (value == LabelSubmissionEventOutcome.Unchanged)
                 return "unchanged";
-
-            if (value == LabelSubmissionEventOutcome.Rejected)
-                return "rejected";
 
             // Serialize the catch-all value rather than throwing, so models holding an enum value
             // this SDK version does not support can still be re-serialized. The original (unsupported)

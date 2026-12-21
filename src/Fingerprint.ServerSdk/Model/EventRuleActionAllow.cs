@@ -36,14 +36,16 @@ namespace Fingerprint.ServerSdk.Model
         /// </summary>
         /// <param name="rulesetId">The ID of the evaluated ruleset. (required).</param>
         /// <param name="type">type (required).</param>
+        /// <param name="rulesetUpdatedAt">When the ruleset was last updated in the Dashboard, as an RFC 3339 timestamp in UTC with millisecond precision. Ruleset updates take effect asynchronously, so a recently updated ruleset may still use its previous configuration for a short time..</param>
         /// <param name="ruleId">The ID of the rule that matched the identification event..</param>
         /// <param name="ruleExpression">The expression of the rule that matched the identification event..</param>
         /// <param name="requestHeaderModifications">requestHeaderModifications.</param>
         [JsonConstructor]
-        public EventRuleActionAllow(string rulesetId, RuleActionType type, Option<string> ruleId = default, Option<string> ruleExpression = default, Option<RequestHeaderModifications> requestHeaderModifications = default)
+        public EventRuleActionAllow(string rulesetId, RuleActionType type, Option<string> rulesetUpdatedAt = default, Option<string> ruleId = default, Option<string> ruleExpression = default, Option<RequestHeaderModifications> requestHeaderModifications = default)
         {
             RulesetId = rulesetId;
             Type = type;
+            RulesetUpdatedAtOption = rulesetUpdatedAt;
             RuleIdOption = ruleId;
             RuleExpressionOption = ruleExpression;
             RequestHeaderModificationsOption = requestHeaderModifications;
@@ -64,6 +66,20 @@ namespace Fingerprint.ServerSdk.Model
         /// <value>The ID of the evaluated ruleset.</value>
         [JsonPropertyName("ruleset_id")]
         public string RulesetId { get; set; }
+
+        /// <summary>
+        /// Used to track the state of RulesetUpdatedAt
+        /// </summary>
+        [JsonIgnore]
+        [global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
+        public Option<string> RulesetUpdatedAtOption { get; private set; }
+
+        /// <summary>
+        /// When the ruleset was last updated in the Dashboard, as an RFC 3339 timestamp in UTC with millisecond precision. Ruleset updates take effect asynchronously, so a recently updated ruleset may still use its previous configuration for a short time.
+        /// </summary>
+        /// <value>When the ruleset was last updated in the Dashboard, as an RFC 3339 timestamp in UTC with millisecond precision. Ruleset updates take effect asynchronously, so a recently updated ruleset may still use its previous configuration for a short time.</value>
+        [JsonPropertyName("ruleset_updated_at")]
+        public string RulesetUpdatedAt { get { return this.RulesetUpdatedAtOption; } set { this.RulesetUpdatedAtOption = new Option<string>(value); } }
 
         /// <summary>
         /// Used to track the state of RuleId
@@ -116,6 +132,7 @@ namespace Fingerprint.ServerSdk.Model
             sb.Append("class EventRuleActionAllow {\n");
             sb.Append("  RulesetId: ").Append(RulesetId).Append("\n");
             sb.Append("  Type: ").Append(Type).Append("\n");
+            sb.Append("  RulesetUpdatedAt: ").Append(RulesetUpdatedAt).Append("\n");
             sb.Append("  RuleId: ").Append(RuleId).Append("\n");
             sb.Append("  RuleExpression: ").Append(RuleExpression).Append("\n");
             sb.Append("  RequestHeaderModifications: ").Append(RequestHeaderModifications).Append("\n");
@@ -158,6 +175,7 @@ namespace Fingerprint.ServerSdk.Model
 
             Option<string> rulesetId = default;
             Option<RuleActionType?> type = default;
+            Option<string> rulesetUpdatedAt = default;
             Option<string> ruleId = default;
             Option<string> ruleExpression = default;
             Option<RequestHeaderModifications> requestHeaderModifications = default;
@@ -184,6 +202,9 @@ namespace Fingerprint.ServerSdk.Model
                             string typeRawValue = utf8JsonReader.GetString();
                             if (typeRawValue != null)
                                 type = new Option<RuleActionType?>(RuleActionTypeValueConverter.FromStringOrDefault(typeRawValue));
+                            break;
+                        case "ruleset_updated_at":
+                            rulesetUpdatedAt = new Option<string>(utf8JsonReader.GetString());
                             break;
                         case "rule_id":
                             ruleId = new Option<string>(utf8JsonReader.GetString());
@@ -212,6 +233,9 @@ namespace Fingerprint.ServerSdk.Model
             if (type.IsSet && type.Value == null)
                 throw new ArgumentNullException(nameof(type), "Property is not nullable for class EventRuleActionAllow.");
 
+            if (rulesetUpdatedAt.IsSet && rulesetUpdatedAt.Value == null)
+                throw new ArgumentNullException(nameof(rulesetUpdatedAt), "Property is not nullable for class EventRuleActionAllow.");
+
             if (ruleId.IsSet && ruleId.Value == null)
                 throw new ArgumentNullException(nameof(ruleId), "Property is not nullable for class EventRuleActionAllow.");
 
@@ -221,7 +245,7 @@ namespace Fingerprint.ServerSdk.Model
             if (requestHeaderModifications.IsSet && requestHeaderModifications.Value == null)
                 throw new ArgumentNullException(nameof(requestHeaderModifications), "Property is not nullable for class EventRuleActionAllow.");
 
-            return new EventRuleActionAllow(rulesetId.Value, type.Value.Value, ruleId, ruleExpression, requestHeaderModifications);
+            return new EventRuleActionAllow(rulesetId.Value, type.Value.Value, rulesetUpdatedAt, ruleId, ruleExpression, requestHeaderModifications);
         }
 
         /// <summary>
@@ -251,6 +275,9 @@ namespace Fingerprint.ServerSdk.Model
             if (eventRuleActionAllow.RulesetId == null)
                 throw new ArgumentNullException(nameof(eventRuleActionAllow.RulesetId), "Property is required for class EventRuleActionAllow.");
 
+            if (eventRuleActionAllow.RulesetUpdatedAtOption.IsSet && eventRuleActionAllow.RulesetUpdatedAt == null)
+                throw new ArgumentNullException(nameof(eventRuleActionAllow.RulesetUpdatedAt), "Property is required for class EventRuleActionAllow.");
+
             if (eventRuleActionAllow.RuleIdOption.IsSet && eventRuleActionAllow.RuleId == null)
                 throw new ArgumentNullException(nameof(eventRuleActionAllow.RuleId), "Property is required for class EventRuleActionAllow.");
 
@@ -264,6 +291,9 @@ namespace Fingerprint.ServerSdk.Model
 
             var typeRawValue = RuleActionTypeValueConverter.ToJsonValue(eventRuleActionAllow.Type);
             writer.WriteString("type", typeRawValue);
+
+            if (eventRuleActionAllow.RulesetUpdatedAtOption.IsSet)
+                writer.WriteString("ruleset_updated_at", eventRuleActionAllow.RulesetUpdatedAt);
 
             if (eventRuleActionAllow.RuleIdOption.IsSet)
                 writer.WriteString("rule_id", eventRuleActionAllow.RuleId);

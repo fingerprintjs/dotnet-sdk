@@ -167,6 +167,8 @@ namespace Fingerprint.ServerSdk.Client
                 return TamperingConfidenceValueConverter.ToJsonValue(tamperingConfidence);
             if (obj is VpnConfidence vpnConfidence)
                 return VpnConfidenceValueConverter.ToJsonValue(vpnConfidence);
+            if (obj is VpnOriginCountryConfidence vpnOriginCountryConfidence)
+                return VpnOriginCountryConfidenceValueConverter.ToJsonValue(vpnOriginCountryConfidence);
             if (obj is ICollection collection)
             {
                 List<string> entries = new List<string>();

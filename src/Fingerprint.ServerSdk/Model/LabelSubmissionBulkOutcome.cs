@@ -25,20 +25,15 @@ using Fingerprint.ServerSdk.Client;
 namespace Fingerprint.ServerSdk.Model
 {
     /// <summary>
-    /// The status of the submission: * `queued` - Passed structural and semantic validation and has been queued for asynchronous processing. * `rejected` - Failed validation. Nothing in the submission was queued or processed. See `errors`. 
+    /// The status of the submission: * `queued` - Passed structural and semantic validation and has been queued for asynchronous processing. 
     /// </summary>
-    /// <value>The status of the submission: * `queued` - Passed structural and semantic validation and has been queued for asynchronous processing. * `rejected` - Failed validation. Nothing in the submission was queued or processed. See `errors`. </value>
+    /// <value>The status of the submission: * `queued` - Passed structural and semantic validation and has been queued for asynchronous processing. </value>
     public enum LabelSubmissionBulkOutcome
     {
         /// <summary>
         /// Enum Queued for value: queued
         /// </summary>
         Queued = 1,
-
-        /// <summary>
-        /// Enum Rejected for value: rejected
-        /// </summary>
-        Rejected = 2,
 
         /// <summary>
         /// Catch-all value used when the API returns an enum value that this version of the SDK does not recognize. Upgrade the SDK to a version that supports the value.
@@ -61,9 +56,6 @@ namespace Fingerprint.ServerSdk.Model
             if (value.Equals("queued"))
                 return LabelSubmissionBulkOutcome.Queued;
 
-            if (value.Equals("rejected"))
-                return LabelSubmissionBulkOutcome.Rejected;
-
             throw new NotImplementedException($"Could not convert value to type LabelSubmissionBulkOutcome: '{value}'");
         }
 
@@ -76,9 +68,6 @@ namespace Fingerprint.ServerSdk.Model
         {
             if (value.Equals("queued"))
                 return LabelSubmissionBulkOutcome.Queued;
-
-            if (value.Equals("rejected"))
-                return LabelSubmissionBulkOutcome.Rejected;
 
             return LabelSubmissionBulkOutcome.UnsupportedValueSdkUpgradeRequired;
         }
@@ -93,9 +82,6 @@ namespace Fingerprint.ServerSdk.Model
         {
             if (value == LabelSubmissionBulkOutcome.Queued)
                 return "queued";
-
-            if (value == LabelSubmissionBulkOutcome.Rejected)
-                return "rejected";
 
             // Serialize the catch-all value rather than throwing, so models holding an enum value
             // this SDK version does not support can still be re-serialized. The original (unsupported)

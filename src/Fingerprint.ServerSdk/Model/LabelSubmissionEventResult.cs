@@ -38,15 +38,13 @@ namespace Fingerprint.ServerSdk.Model
         /// <param name="sourceType">How the labels were submitted. Always `server_api` for `POST /labels`. See `source_type` on `GET /label-submissions/{source_id}` for every value. (required).</param>
         /// <param name="eventId">The event ID that was labelled. (required).</param>
         /// <param name="status">status (required).</param>
-        /// <param name="errors">The reasons the labels were rejected. Omitted unless `status` is `rejected`..</param>
         [JsonConstructor]
-        public LabelSubmissionEventResult(string sourceId, string sourceType, string eventId, LabelSubmissionEventOutcome status, Option<List<LabelSubmissionError>> errors = default)
+        public LabelSubmissionEventResult(string sourceId, string sourceType, string eventId, LabelSubmissionEventOutcome status)
         {
             SourceId = sourceId;
             SourceType = sourceType;
             EventId = eventId;
             Status = status;
-            ErrorsOption = errors;
             OnCreated();
         }
 
@@ -80,20 +78,6 @@ namespace Fingerprint.ServerSdk.Model
         public string EventId { get; set; }
 
         /// <summary>
-        /// Used to track the state of Errors
-        /// </summary>
-        [JsonIgnore]
-        [global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
-        public Option<List<LabelSubmissionError>> ErrorsOption { get; private set; }
-
-        /// <summary>
-        /// The reasons the labels were rejected. Omitted unless `status` is `rejected`.
-        /// </summary>
-        /// <value>The reasons the labels were rejected. Omitted unless `status` is `rejected`.</value>
-        [JsonPropertyName("errors")]
-        public List<LabelSubmissionError> Errors { get { return this.ErrorsOption; } set { this.ErrorsOption = new Option<List<LabelSubmissionError>>(value); } }
-
-        /// <summary>
         /// Returns the string presentation of the object
         /// </summary>
         /// <returns>String presentation of the object</returns>
@@ -105,7 +89,6 @@ namespace Fingerprint.ServerSdk.Model
             sb.Append("  SourceType: ").Append(SourceType).Append("\n");
             sb.Append("  EventId: ").Append(EventId).Append("\n");
             sb.Append("  Status: ").Append(Status).Append("\n");
-            sb.Append("  Errors: ").Append(Errors).Append("\n");
             sb.Append("}\n");
             return sb.ToString();
         }
@@ -147,7 +130,6 @@ namespace Fingerprint.ServerSdk.Model
             Option<string> sourceType = default;
             Option<string> eventId = default;
             Option<LabelSubmissionEventOutcome?> status = default;
-            Option<List<LabelSubmissionError>> errors = default;
 
             while (utf8JsonReader.Read())
             {
@@ -177,9 +159,6 @@ namespace Fingerprint.ServerSdk.Model
                             string statusRawValue = utf8JsonReader.GetString();
                             if (statusRawValue != null)
                                 status = new Option<LabelSubmissionEventOutcome?>(LabelSubmissionEventOutcomeValueConverter.FromStringOrDefault(statusRawValue));
-                            break;
-                        case "errors":
-                            errors = new Option<List<LabelSubmissionError>>(JsonSerializer.Deserialize<List<LabelSubmissionError>>(ref utf8JsonReader, jsonSerializerOptions));
                             break;
                         default:
                             break;
@@ -211,10 +190,7 @@ namespace Fingerprint.ServerSdk.Model
             if (status.IsSet && status.Value == null)
                 throw new ArgumentNullException(nameof(status), "Property is not nullable for class LabelSubmissionEventResult.");
 
-            if (errors.IsSet && errors.Value == null)
-                throw new ArgumentNullException(nameof(errors), "Property is not nullable for class LabelSubmissionEventResult.");
-
-            return new LabelSubmissionEventResult(sourceId.Value, sourceType.Value, eventId.Value, status.Value.Value, errors);
+            return new LabelSubmissionEventResult(sourceId.Value, sourceType.Value, eventId.Value, status.Value.Value);
         }
 
         /// <summary>
@@ -250,9 +226,6 @@ namespace Fingerprint.ServerSdk.Model
             if (labelSubmissionEventResult.EventId == null)
                 throw new ArgumentNullException(nameof(labelSubmissionEventResult.EventId), "Property is required for class LabelSubmissionEventResult.");
 
-            if (labelSubmissionEventResult.ErrorsOption.IsSet && labelSubmissionEventResult.Errors == null)
-                throw new ArgumentNullException(nameof(labelSubmissionEventResult.Errors), "Property is required for class LabelSubmissionEventResult.");
-
             writer.WriteString("source_id", labelSubmissionEventResult.SourceId);
 
             writer.WriteString("source_type", labelSubmissionEventResult.SourceType);
@@ -261,12 +234,6 @@ namespace Fingerprint.ServerSdk.Model
 
             var statusRawValue = LabelSubmissionEventOutcomeValueConverter.ToJsonValue(labelSubmissionEventResult.Status);
             writer.WriteString("status", statusRawValue);
-
-            if (labelSubmissionEventResult.ErrorsOption.IsSet)
-            {
-                writer.WritePropertyName("errors");
-                JsonSerializer.Serialize(writer, labelSubmissionEventResult.Errors, jsonSerializerOptions);
-            }
         }
     }
 }

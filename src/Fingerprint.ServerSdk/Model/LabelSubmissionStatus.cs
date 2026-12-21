@@ -25,9 +25,9 @@ using Fingerprint.ServerSdk.Client;
 namespace Fingerprint.ServerSdk.Model
 {
     /// <summary>
-    /// The status of the submission being processed: * `queued` - Accepted, but not yet picked up for processing. * `running` - Being parsed and recorded. * `completed` - Finished processing. Individual events may still have been rejected or rows left unprocessable — see `total_rejected` and `total_unprocessable`. * `failed` - Could not be processed at all (e.g. the upload wasn't a valid CSV). 
+    /// The status of the submission being processed: * `queued` - Accepted, but not yet picked up for processing. * `running` - Being parsed and recorded. * `completed` - Finished processing. Individual events may still have been rejected or rows left unprocessable — see `total_rejected` and `total_unprocessable`. * `failed` - Could not be processed at all (e.g. the upload wasn't a valid CSV). * `expired` - No file was uploaded before the upload URL expired. Nothing was processed; request a new upload URL to try again. 
     /// </summary>
-    /// <value>The status of the submission being processed: * `queued` - Accepted, but not yet picked up for processing. * `running` - Being parsed and recorded. * `completed` - Finished processing. Individual events may still have been rejected or rows left unprocessable — see `total_rejected` and `total_unprocessable`. * `failed` - Could not be processed at all (e.g. the upload wasn't a valid CSV). </value>
+    /// <value>The status of the submission being processed: * `queued` - Accepted, but not yet picked up for processing. * `running` - Being parsed and recorded. * `completed` - Finished processing. Individual events may still have been rejected or rows left unprocessable — see `total_rejected` and `total_unprocessable`. * `failed` - Could not be processed at all (e.g. the upload wasn't a valid CSV). * `expired` - No file was uploaded before the upload URL expired. Nothing was processed; request a new upload URL to try again. </value>
     public enum LabelSubmissionStatus
     {
         /// <summary>
@@ -49,6 +49,11 @@ namespace Fingerprint.ServerSdk.Model
         /// Enum Failed for value: failed
         /// </summary>
         Failed = 4,
+
+        /// <summary>
+        /// Enum Expired for value: expired
+        /// </summary>
+        Expired = 5,
 
         /// <summary>
         /// Catch-all value used when the API returns an enum value that this version of the SDK does not recognize. Upgrade the SDK to a version that supports the value.
@@ -80,6 +85,9 @@ namespace Fingerprint.ServerSdk.Model
             if (value.Equals("failed"))
                 return LabelSubmissionStatus.Failed;
 
+            if (value.Equals("expired"))
+                return LabelSubmissionStatus.Expired;
+
             throw new NotImplementedException($"Could not convert value to type LabelSubmissionStatus: '{value}'");
         }
 
@@ -101,6 +109,9 @@ namespace Fingerprint.ServerSdk.Model
 
             if (value.Equals("failed"))
                 return LabelSubmissionStatus.Failed;
+
+            if (value.Equals("expired"))
+                return LabelSubmissionStatus.Expired;
 
             return LabelSubmissionStatus.UnsupportedValueSdkUpgradeRequired;
         }
@@ -124,6 +135,9 @@ namespace Fingerprint.ServerSdk.Model
 
             if (value == LabelSubmissionStatus.Failed)
                 return "failed";
+
+            if (value == LabelSubmissionStatus.Expired)
+                return "expired";
 
             // Serialize the catch-all value rather than throwing, so models holding an enum value
             // this SDK version does not support can still be re-serialized. The original (unsupported)

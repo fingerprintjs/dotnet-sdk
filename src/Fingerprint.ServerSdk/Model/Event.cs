@@ -95,6 +95,7 @@ namespace Fingerprint.ServerSdk.Model
         /// <param name="vpnMlScore">Machine learning–based VPN score, represented as a floating-point value between 0 and 1 (inclusive), with up to three decimal places of precision. A higher score means a higher confidence in the positive `vpn` detection result. This Smart Signal is currently in beta and only available to select customers. If you are interested, please [contact our support team](https://fingerprint.com/support/). .</param>
         /// <param name="vpnOriginTimezone">Local timezone which is used in timezone_mismatch method. .</param>
         /// <param name="vpnOriginCountry">Country of the request (Android SDK version >= 2.4.0, iOS SDK version >= 2.9.0, JavaScript agent >= 3.12.9 / 4.0.2), ISO 3166 format or unknown. .</param>
+        /// <param name="vpnOriginCountryConfidence">vpnOriginCountryConfidence.</param>
         /// <param name="vpnMethods">vpnMethods.</param>
         /// <param name="highActivityDevice">Flag indicating if the request came from a high-activity visitor..</param>
         /// <param name="rareDevice">`true` if the device is considered rare based on its combination of hardware and software attributes.  A device is classified as rare if it falls within the top 99.9 percentile (lowest-frequency segment) of observed traffic,  or if its configuration has not been previously seen (`not_seen`). > This Smart Signal is currently in beta and only available to select customers. If you are interested, please [contact our support team](https://fingerprint.com/support/). .</param>
@@ -102,7 +103,7 @@ namespace Fingerprint.ServerSdk.Model
         /// <param name="rawDeviceAttributes">rawDeviceAttributes.</param>
         /// <param name="labels">Fraud Score predictions for this event, one item per label with an active Fraud Score model in your workspace. Each item returns a prediction (true or false) for a specific label, based on a machine learning score from a model trained on the fraud labels you submitted. Use predictions as one input to your fraud decisions, alongside your own investigation, rather than as the only basis for decisions that significantly affect your users. Available only to workspaces with Fraud Score enabled. .</param>
         [JsonConstructor]
-        public Event(string eventId, long timestamp, Option<EventSource?> source = default, Option<IncrementalIdentificationStatus?> incrementalIdentificationStatus = default, Option<string> linkedId = default, Option<string> environmentId = default, Option<bool?> suspect = default, Option<SDK> sdk = default, Option<bool?> replayed = default, Option<Identification> identification = default, Option<SupplementaryIDHighRecall> supplementaryIdHighRecall = default, Option<Dictionary<string, Object>> tags = default, Option<string> url = default, Option<string> bundleId = default, Option<string> packageName = default, Option<string> ipAddress = default, Option<string> userAgent = default, Option<string> device = default, Option<string> os = default, Option<string> osVersion = default, Option<string> clientReferrer = default, Option<BrowserDetails> browserDetails = default, Option<Proximity> proximity = default, Option<bool?> activeCall = default, Option<BotResult?> bot = default, Option<string> botType = default, Option<BotInfo> botInfo = default, Option<bool?> clonedApp = default, Option<bool?> compromisedDeviceIntegrity = default, Option<bool?> developerTools = default, Option<DeviceDetails> deviceDetails = default, Option<bool?> emulator = default, Option<long?> factoryResetTimestamp = default, Option<bool?> frida = default, Option<IPBlockList> ipBlocklist = default, Option<IPInfo> ipInfo = default, Option<bool?> proxy = default, Option<ProxyConfidence?> proxyConfidence = default, Option<ProxyDetails> proxyDetails = default, Option<double?> proxyMlScore = default, Option<bool?> incognito = default, Option<bool?> jailbroken = default, Option<bool?> locationSpoofing = default, Option<bool?> mitmAttack = default, Option<bool?> privacySettings = default, Option<bool?> rootApps = default, Option<EventRuleAction> ruleAction = default, Option<bool?> simulator = default, Option<int?> suspectScore = default, Option<bool?> tampering = default, Option<TamperingConfidence?> tamperingConfidence = default, Option<double?> tamperingMlScore = default, Option<TamperingDetails> tamperingDetails = default, Option<Velocity> velocity = default, Option<bool?> virtualMachine = default, Option<double?> virtualMachineMlScore = default, Option<bool?> vpn = default, Option<VpnConfidence?> vpnConfidence = default, Option<double?> vpnMlScore = default, Option<string> vpnOriginTimezone = default, Option<string> vpnOriginCountry = default, Option<VpnMethods> vpnMethods = default, Option<bool?> highActivityDevice = default, Option<bool?> rareDevice = default, Option<RareDevicePercentileBucket?> rareDevicePercentileBucket = default, Option<RawDeviceAttributes> rawDeviceAttributes = default, Option<List<LabelsInner>> labels = default)
+        public Event(string eventId, long timestamp, Option<EventSource?> source = default, Option<IncrementalIdentificationStatus?> incrementalIdentificationStatus = default, Option<string> linkedId = default, Option<string> environmentId = default, Option<bool?> suspect = default, Option<SDK> sdk = default, Option<bool?> replayed = default, Option<Identification> identification = default, Option<SupplementaryIDHighRecall> supplementaryIdHighRecall = default, Option<Dictionary<string, Object>> tags = default, Option<string> url = default, Option<string> bundleId = default, Option<string> packageName = default, Option<string> ipAddress = default, Option<string> userAgent = default, Option<string> device = default, Option<string> os = default, Option<string> osVersion = default, Option<string> clientReferrer = default, Option<BrowserDetails> browserDetails = default, Option<Proximity> proximity = default, Option<bool?> activeCall = default, Option<BotResult?> bot = default, Option<string> botType = default, Option<BotInfo> botInfo = default, Option<bool?> clonedApp = default, Option<bool?> compromisedDeviceIntegrity = default, Option<bool?> developerTools = default, Option<DeviceDetails> deviceDetails = default, Option<bool?> emulator = default, Option<long?> factoryResetTimestamp = default, Option<bool?> frida = default, Option<IPBlockList> ipBlocklist = default, Option<IPInfo> ipInfo = default, Option<bool?> proxy = default, Option<ProxyConfidence?> proxyConfidence = default, Option<ProxyDetails> proxyDetails = default, Option<double?> proxyMlScore = default, Option<bool?> incognito = default, Option<bool?> jailbroken = default, Option<bool?> locationSpoofing = default, Option<bool?> mitmAttack = default, Option<bool?> privacySettings = default, Option<bool?> rootApps = default, Option<EventRuleAction> ruleAction = default, Option<bool?> simulator = default, Option<int?> suspectScore = default, Option<bool?> tampering = default, Option<TamperingConfidence?> tamperingConfidence = default, Option<double?> tamperingMlScore = default, Option<TamperingDetails> tamperingDetails = default, Option<Velocity> velocity = default, Option<bool?> virtualMachine = default, Option<double?> virtualMachineMlScore = default, Option<bool?> vpn = default, Option<VpnConfidence?> vpnConfidence = default, Option<double?> vpnMlScore = default, Option<string> vpnOriginTimezone = default, Option<string> vpnOriginCountry = default, Option<VpnOriginCountryConfidence?> vpnOriginCountryConfidence = default, Option<VpnMethods> vpnMethods = default, Option<bool?> highActivityDevice = default, Option<bool?> rareDevice = default, Option<RareDevicePercentileBucket?> rareDevicePercentileBucket = default, Option<RawDeviceAttributes> rawDeviceAttributes = default, Option<List<LabelsInner>> labels = default)
         {
             EventId = eventId;
             Timestamp = timestamp;
@@ -165,6 +166,7 @@ namespace Fingerprint.ServerSdk.Model
             VpnMlScoreOption = vpnMlScore;
             VpnOriginTimezoneOption = vpnOriginTimezone;
             VpnOriginCountryOption = vpnOriginCountry;
+            VpnOriginCountryConfidenceOption = vpnOriginCountryConfidence;
             VpnMethodsOption = vpnMethods;
             HighActivityDeviceOption = highActivityDevice;
             RareDeviceOption = rareDevice;
@@ -253,6 +255,19 @@ namespace Fingerprint.ServerSdk.Model
         /// </summary>
         [JsonPropertyName("vpn_confidence")]
         public VpnConfidence? VpnConfidence { get { return this.VpnConfidenceOption; } set { this.VpnConfidenceOption = new Option<VpnConfidence?>(value); } }
+
+        /// <summary>
+        /// Used to track the state of VpnOriginCountryConfidence
+        /// </summary>
+        [JsonIgnore]
+        [global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
+        public Option<VpnOriginCountryConfidence?> VpnOriginCountryConfidenceOption { get; private set; }
+
+        /// <summary>
+        /// Gets or Sets VpnOriginCountryConfidence
+        /// </summary>
+        [JsonPropertyName("vpn_origin_country_confidence")]
+        public VpnOriginCountryConfidence? VpnOriginCountryConfidence { get { return this.VpnOriginCountryConfidenceOption; } set { this.VpnOriginCountryConfidenceOption = new Option<VpnOriginCountryConfidence?>(value); } }
 
         /// <summary>
         /// Used to track the state of RareDevicePercentileBucket
@@ -1147,6 +1162,7 @@ namespace Fingerprint.ServerSdk.Model
             sb.Append("  VpnMlScore: ").Append(VpnMlScore).Append("\n");
             sb.Append("  VpnOriginTimezone: ").Append(VpnOriginTimezone).Append("\n");
             sb.Append("  VpnOriginCountry: ").Append(VpnOriginCountry).Append("\n");
+            sb.Append("  VpnOriginCountryConfidence: ").Append(VpnOriginCountryConfidence).Append("\n");
             sb.Append("  VpnMethods: ").Append(VpnMethods).Append("\n");
             sb.Append("  HighActivityDevice: ").Append(HighActivityDevice).Append("\n");
             sb.Append("  RareDevice: ").Append(RareDevice).Append("\n");
@@ -1299,6 +1315,7 @@ namespace Fingerprint.ServerSdk.Model
             Option<double?> vpnMlScore = default;
             Option<string> vpnOriginTimezone = default;
             Option<string> vpnOriginCountry = default;
+            Option<VpnOriginCountryConfidence?> vpnOriginCountryConfidence = default;
             Option<VpnMethods> vpnMethods = default;
             Option<bool?> highActivityDevice = default;
             Option<bool?> rareDevice = default;
@@ -1516,6 +1533,11 @@ namespace Fingerprint.ServerSdk.Model
                         case "vpn_origin_country":
                             vpnOriginCountry = new Option<string>(utf8JsonReader.GetString());
                             break;
+                        case "vpn_origin_country_confidence":
+                            string vpnOriginCountryConfidenceRawValue = utf8JsonReader.GetString();
+                            if (vpnOriginCountryConfidenceRawValue != null)
+                                vpnOriginCountryConfidence = new Option<VpnOriginCountryConfidence?>(VpnOriginCountryConfidenceValueConverter.FromStringOrDefault(vpnOriginCountryConfidenceRawValue));
+                            break;
                         case "vpn_methods":
                             vpnMethods = new Option<VpnMethods>(JsonSerializer.Deserialize<VpnMethods>(ref utf8JsonReader, jsonSerializerOptions));
                             break;
@@ -1731,6 +1753,9 @@ namespace Fingerprint.ServerSdk.Model
             if (vpnOriginCountry.IsSet && vpnOriginCountry.Value == null)
                 throw new ArgumentNullException(nameof(vpnOriginCountry), "Property is not nullable for class Event.");
 
+            if (vpnOriginCountryConfidence.IsSet && vpnOriginCountryConfidence.Value == null)
+                throw new ArgumentNullException(nameof(vpnOriginCountryConfidence), "Property is not nullable for class Event.");
+
             if (vpnMethods.IsSet && vpnMethods.Value == null)
                 throw new ArgumentNullException(nameof(vpnMethods), "Property is not nullable for class Event.");
 
@@ -1749,7 +1774,7 @@ namespace Fingerprint.ServerSdk.Model
             if (labels.IsSet && labels.Value == null)
                 throw new ArgumentNullException(nameof(labels), "Property is not nullable for class Event.");
 
-            return new Event(eventId.Value, timestamp.Value.Value, source, incrementalIdentificationStatus, linkedId, environmentId, suspect, sdk, replayed, identification, supplementaryIdHighRecall, tags, url, bundleId, packageName, ipAddress, userAgent, device, os, osVersion, clientReferrer, browserDetails, proximity, activeCall, bot, botType, botInfo, clonedApp, compromisedDeviceIntegrity, developerTools, deviceDetails, emulator, factoryResetTimestamp, frida, ipBlocklist, ipInfo, proxy, proxyConfidence, proxyDetails, proxyMlScore, incognito, jailbroken, locationSpoofing, mitmAttack, privacySettings, rootApps, ruleAction, simulator, suspectScore, tampering, tamperingConfidence, tamperingMlScore, tamperingDetails, velocity, virtualMachine, virtualMachineMlScore, vpn, vpnConfidence, vpnMlScore, vpnOriginTimezone, vpnOriginCountry, vpnMethods, highActivityDevice, rareDevice, rareDevicePercentileBucket, rawDeviceAttributes, labels);
+            return new Event(eventId.Value, timestamp.Value.Value, source, incrementalIdentificationStatus, linkedId, environmentId, suspect, sdk, replayed, identification, supplementaryIdHighRecall, tags, url, bundleId, packageName, ipAddress, userAgent, device, os, osVersion, clientReferrer, browserDetails, proximity, activeCall, bot, botType, botInfo, clonedApp, compromisedDeviceIntegrity, developerTools, deviceDetails, emulator, factoryResetTimestamp, frida, ipBlocklist, ipInfo, proxy, proxyConfidence, proxyDetails, proxyMlScore, incognito, jailbroken, locationSpoofing, mitmAttack, privacySettings, rootApps, ruleAction, simulator, suspectScore, tampering, tamperingConfidence, tamperingMlScore, tamperingDetails, velocity, virtualMachine, virtualMachineMlScore, vpn, vpnConfidence, vpnMlScore, vpnOriginTimezone, vpnOriginCountry, vpnOriginCountryConfidence, vpnMethods, highActivityDevice, rareDevice, rareDevicePercentileBucket, rawDeviceAttributes, labels);
         }
 
         /// <summary>
@@ -2093,6 +2118,11 @@ namespace Fingerprint.ServerSdk.Model
             if (varEvent.VpnOriginCountryOption.IsSet)
                 writer.WriteString("vpn_origin_country", varEvent.VpnOriginCountry);
 
+            if (varEvent.VpnOriginCountryConfidenceOption.IsSet)
+            {
+                var vpnOriginCountryConfidenceRawValue = VpnOriginCountryConfidenceValueConverter.ToJsonValue(varEvent.VpnOriginCountryConfidence.Value);
+                writer.WriteString("vpn_origin_country_confidence", vpnOriginCountryConfidenceRawValue);
+            }
             if (varEvent.VpnMethodsOption.IsSet)
             {
                 writer.WritePropertyName("vpn_methods");
