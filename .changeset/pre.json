@@ -5,9 +5,11 @@
     "fingerprint-server-dotnet-sdk": "8.11.1"
   },
   "changesets": [
+    "event-rule-action-ruleset-updated-at",
     "fingerprint-api-interface-methods",
     "label-submissions-async",
     "labels-endpoint",
-    "labels-smart-signal-fields"
+    "labels-smart-signal-fields",
+    "vpn-origin-country-confidence"
   ]
 }
