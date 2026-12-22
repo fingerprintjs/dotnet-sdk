@@ -52,7 +52,6 @@ namespace Fingerprint.ServerSdk.Test.Api
                 Assert.Equal("1786370416667.4gsLK5", model.SourceId);
                 Assert.Equal("server_api", model.SourceType);
                 Assert.Equal("1735401600000.AbCdEf", model.EventId);
-                Assert.Null(model.Errors);
             });
         }
 
@@ -67,9 +66,11 @@ namespace Fingerprint.ServerSdk.Test.Api
             {
                 Assert.True(response.IsUnprocessableContent);
                 var model = response.UnprocessableContent();
-                Assert.IsType<LabelSubmissionEventResult>(model);
-                Assert.Equal(LabelSubmissionEventOutcome.Rejected, model.Status);
-                var error = Assert.Single(model.Errors);
+                Assert.IsType<LabelSubmissionRejectedError>(model);
+                Assert.Equal(ErrorCode.LabelSubmissionRejected, model.Error.Code);
+                Assert.Equal("1786370416667.4gsLK5", model.SourceId);
+                Assert.Single(model.LabelSubmissionErrors);
+                var error = Assert.Single(model.LabelSubmissionErrors["1735401600000.AbCdEf"]);
                 Assert.Equal("event_too_old", error.Code);
                 Assert.Equal("event is older than 30 days", error.Message);
             });

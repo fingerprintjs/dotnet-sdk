@@ -87,6 +87,16 @@ namespace Fingerprint.ServerSdk.Test.Api
         }
 
         [Fact]
+        public async Task ListLabelSubmissionsAsyncExpiredStatusFilterTest()
+        {
+            SetupMockResponse("labels/label_submissions_200.json");
+
+            await Api.ListLabelSubmissionsAsync(new List<LabelSubmissionStatus> { LabelSubmissionStatus.Expired });
+
+            Assert.Equal("expired", Assert.Single(Requests).Request.QueryString["status"]);
+        }
+
+        [Fact]
         public async Task ListLabelSubmissionsAsync400ErrorTest()
         {
             SetupMockResponse("errors/400_label_submission_status_invalid.json");

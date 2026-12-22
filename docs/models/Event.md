@@ -71,6 +71,7 @@ Name | Type | Description | Notes
 **VpnMlScore** | **double** | Machine learning–based VPN score, represented as a floating-point value between 0 and 1 (inclusive), with up to three decimal places of precision. A higher score means a higher confidence in the positive `vpn` detection result. This Smart Signal is currently in beta and only available to select customers. If you are interested, please [contact our support team](https://fingerprint.com/support/).  | [optional] 
 **VpnOriginTimezone** | **string** | Local timezone which is used in timezone_mismatch method.  | [optional] 
 **VpnOriginCountry** | **string** | Country of the request (Android SDK version >= 2.4.0, iOS SDK version >= 2.9.0, JavaScript agent >= 3.12.9 / 4.0.2), ISO 3166 format or unknown.  | [optional] 
+**VpnOriginCountryConfidence** | **VpnOriginCountryConfidence** |  | [optional] 
 **VpnMethods** | [**VpnMethods**](VpnMethods.md) |  | [optional] 
 **HighActivityDevice** | **bool** | Flag indicating if the request came from a high-activity visitor. | [optional] 
 **RareDevice** | **bool** | `true` if the device is considered rare based on its combination of hardware and software attributes.  A device is classified as rare if it falls within the top 99.9 percentile (lowest-frequency segment) of observed traffic,  or if its configuration has not been previously seen (`not_seen`). > This Smart Signal is currently in beta and only available to select customers. If you are interested, please [contact our support team](https://fingerprint.com/support/).  | [optional] 

@@ -200,6 +200,73 @@ namespace Fingerprint.ServerSdk.Test.Api
             Assert.True(response.Ok().CompromisedDeviceIntegrity);
         }
 
+        [Theory]
+        [InlineData("low", VpnOriginCountryConfidence.Low)]
+        [InlineData("medium", VpnOriginCountryConfidence.Medium)]
+        [InlineData("high", VpnOriginCountryConfidence.High)]
+        [InlineData("some_future_value", VpnOriginCountryConfidence.UnsupportedValueSdkUpgradeRequired)]
+        public async Task GetEventWithVpnOriginCountryConfidenceAsyncTest(string value, VpnOriginCountryConfidence expected)
+        {
+            var json = ReadMockFile("events/get_event_200.json")
+                .Replace("\"vpn_origin_country_confidence\": \"high\"", $"\"vpn_origin_country_confidence\": \"{value}\"");
+            SetupMockResponseFromString(json);
+
+            var response = await Api.GetEventAsync("1708102555327.NLOjmg");
+
+            Assert.Equal(expected, response.Ok().VpnOriginCountryConfidence);
+        }
+
+        [Fact]
+        public async Task GetEventWithoutVpnOriginCountryConfidenceAsyncTest()
+        {
+            var json = ReadMockFile("events/get_event_200.json")
+                .Replace("\"vpn_origin_country_confidence\": \"high\"", "\"unrelated_field\": false");
+            SetupMockResponseFromString(json);
+
+            var response = await Api.GetEventAsync("1708102555327.NLOjmg");
+
+            var model = response.Ok();
+            Assert.False(model.VpnOriginCountryConfidenceOption.IsSet);
+            Assert.Null(model.VpnOriginCountryConfidence);
+        }
+
+        [Fact]
+        public async Task GetEventWithRulesetUpdatedAtAsyncTest()
+        {
+            SetupMockResponse("events/get_event_ruleset_200.json");
+
+            var response = await Api.GetEventAsync("1708102555327.NLOjmg", "rs_b1k1blhqpOX3kU");
+
+            Assert.Equal("2026-01-01T12:30:00.123Z", response.Ok().RuleAction.EventRuleActionBlock.RulesetUpdatedAt);
+        }
+
+        [Fact]
+        public async Task GetEventWithRulesetUpdatedAtAllowActionAsyncTest()
+        {
+            var json = ReadMockFile("events/get_event_ruleset_200.json")
+                .Replace("\"type\": \"block\"", "\"type\": \"allow\"");
+            SetupMockResponseFromString(json);
+
+            var response = await Api.GetEventAsync("1708102555327.NLOjmg", "rs_b1k1blhqpOX3kU");
+
+            Assert.Equal("2026-01-01T12:30:00.123Z", response.Ok().RuleAction.EventRuleActionAllow.RulesetUpdatedAt);
+        }
+
+        [Fact]
+        public async Task GetEventWithoutRulesetUpdatedAtAsyncTest()
+        {
+            var json = ReadMockFile("events/get_event_ruleset_200.json")
+                .Replace("\"ruleset_updated_at\"", "\"unrelated_field\"");
+            SetupMockResponseFromString(json);
+
+            var response = await Api.GetEventAsync("1708102555327.NLOjmg", "rs_b1k1blhqpOX3kU");
+
+            var action = response.Ok().RuleAction.EventRuleActionBlock;
+            Assert.Equal("rs_b1k1blhqpOX3kU", action.RulesetId);
+            Assert.False(action.RulesetUpdatedAtOption.IsSet);
+            Assert.Null(action.RulesetUpdatedAt);
+        }
+
         /// <summary>
         /// Test UpdateEvent
         /// </summary>

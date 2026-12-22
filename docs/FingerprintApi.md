@@ -211,8 +211,8 @@ Get a label submission
 Gets the status of an async label submission, made through `POST /labels/bulk`, `POST /labels/upload` or the
 Dashboard. Submission details are retained for 30 days.
 
-Poll until `status` is `completed` or `failed`. While the submission is `queued` or `running`, the totals and
-`errors` reflect the batches processed so far.
+Poll until `status` is `completed`, `failed` or `expired`. While the submission is `queued` or `running`, the
+totals and `errors` reflect the batches processed so far.
 
 `errors` maps an event ID to the problems found with that event. Problems not tied to a single event, such as an
 invalid file header or a row whose event ID couldn't be read, are listed in `submission_errors`. At most 25
@@ -700,7 +700,7 @@ Submit a batch of Fraud Labels
 Submits a batch of label updates. Accepts event IDs up to six months old, and a maximum of 1,000 events at a
 time. The submission is processed asynchronously — a `202` response indicates the submitted data passed
 structural and semantic validation (fields are typed correctly, required fields are present, events are not too
-old). A `422` with `status: rejected` means nothing in the submission was queued; see `errors`.
+old). A `422` means nothing in the submission was queued; its `label_submission_errors` says why.
 
 Track the queued submission's progress and per-event results with `GET /label-submissions/{source_id}`, using the
 `source_id` from the `202` response.
@@ -770,7 +770,7 @@ namespace SubmitBulkFraudLabelsExample
 | **400** | Bad request. The request payload is not valid: a required field is missing or mistyped, or there are more than 1,000 events.  |  -  |
 | **403** | Forbidden. Access to this API is denied. |  -  |
 | **413** | Bad request. The request payload is too large. |  -  |
-| **422** | Unprocessable. The payload is well-formed, but some of its events can't be labelled (e.g. an `event_id` that's too old, or one that appears more than once). Nothing in the submission was queued: `status` is `rejected`, and `errors` describes every event at fault, so they can all be fixed at once.  |  -  |
+| **422** | Unprocessable. The payload is well-formed, but some of its events can't be labeled (e.g. an `event_id` that's too old, or one that appears more than once). Nothing in the submission was queued. The body describes the specific error for each label update.  |  -  |
 | **429** | Too Many Requests. The request is throttled. |  -  |
 | **500** | Internal server error. |  -  |
 
@@ -784,7 +784,7 @@ Submit Fraud Labels for an event
 
 Submits labels for a single event, no more than 30 days old. The submission is processed synchronously — a `200`
 response means the labels were stored (`status: applied`), or that the event already had them (`status:
-unchanged`). A `422` with `status: rejected` means the labels were not stored; see `errors`.
+unchanged`). A `422` means the labels were not stored; its `label_submission_errors` says why.
 
 
 ### Example
@@ -847,7 +847,7 @@ namespace SubmitEventFraudLabelsExample
 | **400** | Bad request. The request payload is not valid: a required field is missing or mistyped.  |  -  |
 | **403** | Forbidden. Access to this API is denied. |  -  |
 | **413** | Bad request. The request payload is too large. |  -  |
-| **422** | Unprocessable. The payload is well-formed, but the event can't be labelled (e.g. its `event_id` is too old or doesn't exist, a label appears more than once, or the requested labels conflict with the event's current ones). Nothing was stored: `status` is `rejected`, and `errors` describes why.  |  -  |
+| **422** | Unprocessable. The payload is well-formed, but the event can't be labeled (e.g. its `event_id` is too old or doesn't exist, a label appears more than once, or the requested labels conflict with the event's current ones). Nothing was stored. The body lists the reasons the event couldn't be labeled.  |  -  |
 | **429** | Too Many Requests. The request is throttled. |  -  |
 | **500** | Internal server error. |  -  |
 | **503** | Service Temporarily Unavailable. Nothing was stored; the request can be retried as is.  |  -  |

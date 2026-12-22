@@ -37,7 +37,7 @@ namespace Fingerprint.ServerSdk.Model
         /// <param name="sourceId">The ID of this submission. (required).</param>
         /// <param name="sourceType">How the labels were submitted. Always `server_api` for `POST /labels/bulk`. See `source_type` on `GET /label-submissions/{source_id}` for every value. (required).</param>
         /// <param name="status">status (required).</param>
-        /// <param name="errors">Map of Event IDs to the reasons they were rejected. Omitted when `status` is `queued`..</param>
+        /// <param name="errors">Map of event IDs to the reasons they were rejected..</param>
         [JsonConstructor]
         public LabelSubmissionBulkResult(string sourceId, string sourceType, LabelSubmissionBulkOutcome status, Option<Dictionary<string, List<LabelSubmissionError>>> errors = default)
         {
@@ -78,9 +78,9 @@ namespace Fingerprint.ServerSdk.Model
         public Option<Dictionary<string, List<LabelSubmissionError>>> ErrorsOption { get; private set; }
 
         /// <summary>
-        /// Map of Event IDs to the reasons they were rejected. Omitted when `status` is `queued`.
+        /// Map of event IDs to the reasons they were rejected.
         /// </summary>
-        /// <value>Map of Event IDs to the reasons they were rejected. Omitted when `status` is `queued`.</value>
+        /// <value>Map of event IDs to the reasons they were rejected.</value>
         [JsonPropertyName("errors")]
         public Dictionary<string, List<LabelSubmissionError>> Errors { get { return this.ErrorsOption; } set { this.ErrorsOption = new Option<Dictionary<string, List<LabelSubmissionError>>>(value); } }
 

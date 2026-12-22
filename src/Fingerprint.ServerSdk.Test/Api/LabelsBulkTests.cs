@@ -67,12 +67,13 @@ namespace Fingerprint.ServerSdk.Test.Api
             {
                 Assert.True(response.IsUnprocessableContent);
                 var model = response.UnprocessableContent();
-                Assert.IsType<LabelSubmissionBulkResult>(model);
-                Assert.Equal(LabelSubmissionBulkOutcome.Rejected, model.Status);
-                Assert.Equal(2, model.Errors.Count);
-                var tooOld = Assert.Single(model.Errors["1735401600000.AbCdEf"]);
+                Assert.IsType<LabelSubmissionRejectedError>(model);
+                Assert.Equal(ErrorCode.LabelSubmissionRejected, model.Error.Code);
+                Assert.Equal("1786370416667.4gsLK5", model.SourceId);
+                Assert.Equal(2, model.LabelSubmissionErrors.Count);
+                var tooOld = Assert.Single(model.LabelSubmissionErrors["1735401600000.AbCdEf"]);
                 Assert.Equal("event_too_old", tooOld.Code);
-                var duplicate = Assert.Single(model.Errors["1786370410000.Zq8RtY"]);
+                var duplicate = Assert.Single(model.LabelSubmissionErrors["1786370410000.Zq8RtY"]);
                 Assert.Equal("duplicate_event_id", duplicate.Code);
             });
         }

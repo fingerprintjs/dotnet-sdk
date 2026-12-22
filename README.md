@@ -190,7 +190,7 @@ if (response.TryOk(out var result))
 }
 else if (response.TryUnprocessableContent(out var rejected))
 {
-    foreach (var error in rejected.Errors ?? [])
+    foreach (var error in rejected.LabelSubmissionErrors.Values.SelectMany(errors => errors))
     {
         Console.WriteLine($"Rejected: {error.Code} - {error.Message}");
     }
@@ -385,6 +385,7 @@ Class | Method | HTTP request | Description
  - [Model.LabelSubmissionEventRequest](docs/models/LabelSubmissionEventRequest.md)
  - [Model.LabelSubmissionEventResult](docs/models/LabelSubmissionEventResult.md)
  - [Model.LabelSubmissionLabel](docs/models/LabelSubmissionLabel.md)
+ - [Model.LabelSubmissionRejectedError](docs/models/LabelSubmissionRejectedError.md)
  - [Model.LabelSubmissionSearch](docs/models/LabelSubmissionSearch.md)
  - [Model.LabelSubmissionStatus](docs/models/LabelSubmissionStatus.md)
  - [Model.LabelSubmissionUploadDestination](docs/models/LabelSubmissionUploadDestination.md)
@@ -416,6 +417,7 @@ Class | Method | HTTP request | Description
  - [Model.VelocityData](docs/models/VelocityData.md)
  - [Model.VpnConfidence](docs/models/VpnConfidence.md)
  - [Model.VpnMethods](docs/models/VpnMethods.md)
+ - [Model.VpnOriginCountryConfidence](docs/models/VpnOriginCountryConfidence.md)
  - [Model.WebGlBasics](docs/models/WebGlBasics.md)
  - [Model.WebGlExtensions](docs/models/WebGlExtensions.md)
 
