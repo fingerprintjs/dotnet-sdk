@@ -154,7 +154,7 @@ public static class Program
 
         if (response.TryUnprocessableContent(out var rejected))
         {
-            Console.WriteLine($"SubmitEventFraudLabelsAsync rejected: {JsonSerializer.Serialize(rejected.Errors)}");
+            Console.WriteLine($"SubmitEventFraudLabelsAsync rejected: {JsonSerializer.Serialize(rejected.LabelSubmissionErrors)}");
             return;
         }
 
