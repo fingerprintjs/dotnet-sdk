@@ -1,5 +1,12 @@
 # Fingerprint Server Dotnet SDK
 
+## 8.12.0-test.1
+
+### Minor Changes
+
+- **events**: Add `ruleset_updated_at` to `EventRuleAction` ([ed66301](https://github.com/fingerprintjs/dotnet-sdk/commit/ed66301fdd21d305b7b86be1bcaf0616b28d1a3f))
+- **events**: Add `vpn_origin_country_confidence` to `Event` (browser events only) ([ed66301](https://github.com/fingerprintjs/dotnet-sdk/commit/ed66301fdd21d305b7b86be1bcaf0616b28d1a3f))
+
 ## 8.12.0-test.0
 
 ### Minor Changes
